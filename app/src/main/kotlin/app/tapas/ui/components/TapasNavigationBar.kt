@@ -27,10 +27,11 @@ fun TapasNavigationBar(
     selected: TopLevelDestination,
     onSelect: (TopLevelDestination) -> Unit,
     modifier: Modifier = Modifier,
+    destinations: List<TopLevelDestination> = TopLevelDestination.entries,
 ) {
     val scheme = MaterialTheme.colorScheme
     NavigationBar(modifier = modifier, containerColor = TapasTheme.colors.ground, tonalElevation = 0.dp) {
-        TopLevelDestination.entries.forEach { dest ->
+        destinations.forEach { dest ->
             NavigationBarItem(
                 selected = dest == selected,
                 onClick = { onSelect(dest) },
