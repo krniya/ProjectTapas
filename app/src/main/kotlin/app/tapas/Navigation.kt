@@ -1,6 +1,7 @@
 package app.tapas
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -16,12 +17,13 @@ import app.tapas.ui.insights.InsightsRoute
 import app.tapas.ui.manage.ManageHabitsRoute
 import app.tapas.ui.settings.BackupAndAbout
 import app.tapas.ui.settings.SettingsRoute
+import app.tapas.ui.settings.WidgetsSection
 import app.tapas.ui.today.TodayRoute
 
 private val Tabs = TopLevelDestination.entries
 
 @Composable
-fun MainNavigation() {
+fun MainNavigation(openTab: String? = null, onTabOpened: () -> Unit = {}) {
     val backStack = rememberNavBackStack(TodayKey)
     fun back() {
         if (backStack.size > 1) backStack.removeLastOrNull()
@@ -41,6 +43,11 @@ fun MainNavigation() {
         TapasNavigationBar(current, ::selectTab, destinations = Tabs)
     }
     val openHabit: (Long) -> Unit = { backStack.add(DetailKey(it)) }
+    // A tab requested from outside the app (the Heatmap widget opens History).
+    LaunchedEffect(openTab) {
+        if (openTab == MainActivity.TAB_HISTORY) selectTab(TopLevelDestination.History)
+        if (openTab != null) onTabOpened()
+    }
 
     NavDisplay(
         backStack = backStack,
@@ -72,7 +79,10 @@ fun MainNavigation() {
                 HabitEditorRoute(key.habitId, onDone = ::back)
             }
             entry<SettingsKey> {
-                SettingsRoute(onBack = ::back, onHabits = { backStack.add(ManageKey) }) { BackupAndAbout(java.time.LocalDate.now()) }
+                SettingsRoute(onBack = ::back, onHabits = { backStack.add(ManageKey) }) {
+                    WidgetsSection()
+                    BackupAndAbout(java.time.LocalDate.now())
+                }
             }
             entry<ManageKey> {
                 ManageHabitsRoute(onBack = ::back, onOpenHabit = openHabit)

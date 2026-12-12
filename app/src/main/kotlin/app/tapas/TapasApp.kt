@@ -15,7 +15,10 @@ import app.tapas.platform.TimerController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import app.tapas.widget.TapasWidgets
+import app.tapas.widget.publishWidgetPreviews
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -46,6 +49,25 @@ class AppContainer(app: Application) {
         )
     }
 
+    /**
+     * Keeps home screen widgets current: any change to habits, entries, rest, settings or the
+     * timer (from the app, a notification or a widget) redraws them. Debounced so a burst of
+     * writes is one redraw.
+     */
+    @OptIn(kotlinx.coroutines.FlowPreview::class)
+    fun watchWidgets(app: Application) {
+        appScope.launch {
+            combine(habits.activeHabits, habits.logs, habits.rests, settings.settings, timer.running) { a, b, c, d, e -> listOf(a, b, c, d, e) }
+                .distinctUntilChanged()
+                .debounce(300)
+                .collect { runCatching { TapasWidgets.updateAll(app) } }
+        }
+        appScope.launch {
+            val version = runCatching { app.packageManager.getPackageInfo(app.packageName, 0).lastUpdateTime }.getOrDefault(0L)
+            publishWidgetPreviews(app, version)
+        }
+    }
+
     /** Keeps alarms in step with reminders, habits and settings for as long as the process lives. */
     fun watchAlarms() {
         appScope.launch {
@@ -53,7 +75,10 @@ class AppContainer(app: Application) {
                 Triple(reminders, active.map { it.id }.toSet(), s.eveningSummaryMinute.takeIf { s.eveningSummary })
             }
                 .distinctUntilChanged()
-                .collect { (reminders, active, summary) -> scheduler.syncAll(reminders, active, summary) }
+                .collect { (reminders, active, summary) ->
+                    scheduler.syncAll(reminders, active, summary)
+                    scheduler.scheduleMidnight()
+                }
         }
     }
 }
@@ -67,5 +92,6 @@ class TapasApp : Application() {
         container = AppContainer(this)
         container.notifier.createChannels()
         container.watchAlarms()
+        container.watchWidgets(this)
     }
 }

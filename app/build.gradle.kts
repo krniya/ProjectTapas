@@ -115,6 +115,9 @@ dependencies {
   // Backup files
   implementation(libs.kotlinx.serialization.json)
 
+  // Home screen widgets
+  implementation(libs.androidx.glance.appwidget)
+
   // Drag-to-reorder
   implementation(libs.reorderable)
 

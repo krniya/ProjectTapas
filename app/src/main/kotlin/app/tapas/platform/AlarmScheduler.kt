@@ -45,6 +45,12 @@ class AlarmScheduler(private val context: Context, private val time: TimeSource)
         setAt(ReminderRules.nextFire(minuteOfDay, time.now(), time.zone()), pending(AlarmReceiver.ACTION_SUMMARY, "tapas://summary")!!)
     }
 
+    /** Just after local midnight: widgets roll over to the new day even when the app isn't running. */
+    fun scheduleMidnight() {
+        val at = app.tapas.core.time.nextMidnight(time.now(), time.zone()).toInstant().plusSeconds(30)
+        setAt(at, pending(AlarmReceiver.ACTION_MIDNIGHT, "tapas://midnight")!!)
+    }
+
     fun scheduleTimerTarget(habitId: Long, at: Instant) =
         setAt(at, pending(AlarmReceiver.ACTION_TIMER_TARGET, "tapas://timer", habitId)!!)
 

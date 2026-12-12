@@ -11,6 +11,7 @@ import app.tapas.domain.DayPlanner
 import app.tapas.domain.GoalType
 import app.tapas.domain.ReminderRules
 import app.tapas.domain.scheduleOn
+import app.tapas.widget.TapasWidgets
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -33,6 +34,7 @@ class AlarmReceiver : BroadcastReceiver() {
         const val ACTION_REMINDER = "app.tapas.REMINDER"
         const val ACTION_SUMMARY = "app.tapas.SUMMARY"
         const val ACTION_TIMER_TARGET = "app.tapas.TIMER_TARGET"
+        const val ACTION_MIDNIGHT = "app.tapas.MIDNIGHT"
         const val EXTRA_ID = "id"
     }
 
@@ -58,6 +60,10 @@ class AlarmReceiver : BroadcastReceiver() {
                 if (open.isNotEmpty()) c.notifier.summary(open)
             }
             ACTION_TIMER_TARGET -> c.timer.onTargetReached(intent.getLongExtra(EXTRA_ID, -1))
+            ACTION_MIDNIGHT -> {
+                c.scheduler.scheduleMidnight()
+                TapasWidgets.updateAll(context)
+            }
         }
     }
 }
@@ -110,6 +116,8 @@ class ActionReceiver : BroadcastReceiver() {
 class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) = work(context) { c ->
         c.syncAlarms()
+        c.scheduler.scheduleMidnight()
         c.timer.restore()
+        TapasWidgets.updateAll(context)
     }
 }

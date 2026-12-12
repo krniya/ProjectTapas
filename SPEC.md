@@ -213,8 +213,10 @@ Each phase ends with a build that **compiles, passes tests and installs on your 
 | **4. Insights** | Weekly and monthly reviews, trend charts (custom Canvas), completion % periods. Review calculator tests. | Swipe through weeks and months and compare totals. |
 | **5. Backup, settings & polish** | JSON export/import with validation, settings screen, onboarding, animation pass, full accessibility audit, R8 release build, app icon. | Export, wipe the app, import and everything returns. Install the release build. |
 
+### Built after v1
+- **Home screen widgets** (Glance): *Today* (4×3, resizable) with tick, +1 and timer Start/Pause, and a live system chronometer while a timer runs. *Heatmap* (4×2, resizable) fits as many recent weeks as the size allows, shows this week's share kept, and opens History. Both follow light and dark, redraw on any data change and roll over at midnight. Settings offers "Add to home screen". Ideas not built yet: a 2×2 mala ring and a single-habit widget.
+
 ### Later ideas (not in v1)
-- Home-screen **widgets** (today checklist and mini heatmap) with Glance
 - Categories/areas and time-of-day sections
 - Limit-type goals ("stay under N")
 - Mood / daily journal

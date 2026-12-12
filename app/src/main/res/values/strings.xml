@@ -316,4 +316,18 @@
     <string name="welcome_point_2">Plan rest days ahead for illness or travel. They don\'t break a streak.</string>
     <string name="welcome_point_3">Everything stays on this phone. No account, no internet.</string>
     <string name="welcome_begin">Begin</string>
+
+    <!-- Widgets -->
+    <string name="widget_today_name">Today</string>
+    <string name="widget_today_description">Keep today\'s habits from the home screen: tick, add one or time them.</string>
+    <string name="widget_heatmap_name">Heatmap</string>
+    <string name="widget_heatmap_picker_description">Your recent weeks of practice as beads. Tap to open History.</string>
+    <string name="widget_no_habits">Add your first habit in Tapas</string>
+    <string name="widget_of_minutes_running">of %d min, running</string>
+    <string name="widget_week_rate">%d%% kept this week</string>
+    <string name="widget_week_new">A new week</string>
+    <string name="widget_heatmap_description">Heatmap of the last %1$d weeks. %2$s. Opens History.</string>
+    <string name="widgets_section">Home screen widgets</string>
+    <string name="widget_add">Add</string>
+    <string name="widget_add_named">Add the %s widget to your home screen</string>
 </resources>

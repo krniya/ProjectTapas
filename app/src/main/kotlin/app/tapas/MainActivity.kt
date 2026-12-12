@@ -11,6 +11,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import app.tapas.ui.welcome.WelcomeScreen
 import kotlinx.coroutines.launch
@@ -21,10 +23,23 @@ import app.tapas.data.ThemeMode
 import app.tapas.ui.theme.TapasTheme
 
 class MainActivity : ComponentActivity() {
+    companion object {
+        /** Which tab to open, e.g. from the Heatmap widget. */
+        const val EXTRA_TAB = "tab"
+        const val TAB_HISTORY = "history"
+    }
+
     private val container get() = (application as TapasApp).container
+    private var openTab by mutableStateOf<String?>(null)
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        openTab = intent.getStringExtra(EXTRA_TAB)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) openTab = intent.getStringExtra(EXTRA_TAB)
         enableEdgeToEdge()
         setContent {
             val settings by container.settings.settings.collectAsStateWithLifecycle(Settings())
@@ -51,7 +66,7 @@ class MainActivity : ComponentActivity() {
                     when (welcomed) {
                         null -> Unit
                         false -> WelcomeScreen(onBegin = { scope.launch { container.settings.setWelcomed() } })
-                        true -> MainNavigation()
+                        true -> MainNavigation(openTab = openTab, onTabOpened = { openTab = null })
                     }
                 }
             }
