@@ -14,6 +14,7 @@ abstract class TapasDatabase : RoomDatabase() {
     abstract fun habitDao(): HabitDao
     abstract fun entryDao(): EntryDao
     abstract fun restDao(): RestDao
+    abstract fun reminderDao(): ReminderDao
 
     companion object {
         fun create(context: Context): TapasDatabase =

@@ -178,4 +178,50 @@
     <string name="total_units">%1$d %2$s</string>
     <string name="past_year">The past year</string>
     <string name="archived_on">Archived on %s</string>
+
+    <!-- Phase 3: notifications and timers -->
+    <string name="channel_reminders">Habit reminders</string>
+    <string name="channel_summary">Evening summary</string>
+    <string name="channel_timer">Running timer</string>
+    <string name="channel_timer_done">Timer goal reached</string>
+    <string name="notif_not_yet">Not done yet today</string>
+    <string name="notif_action_done">Done</string>
+    <string name="notif_action_add_one">Add one</string>
+    <string name="notif_action_start_timer">Start timer</string>
+    <plurals name="notif_summary_title">
+        <item quantity="one">%d habit still open today</item>
+        <item quantity="other">%d habits still open today</item>
+    </plurals>
+    <string name="notif_timer_goal">Goal: %d min today</string>
+    <string name="notif_target_reached">%s: goal reached</string>
+    <string name="notif_target_reached_body">%d minutes done today. The timer keeps running until you pause it.</string>
+    <string name="timer_resume">Start</string>
+    <string name="timer_saved">%1$s paused, %2$d min saved</string>
+    <string name="minutes_running">%1$s of %2$d min, running</string>
+    <string name="start_timer_named">Start timer, %s</string>
+    <string name="pause_timer_named">Pause timer and save, %s</string>
+
+    <!-- Reminders in the editor -->
+    <string name="section_reminders">Reminders</string>
+    <string name="reminders_none">No reminders. Add a time to get a nudge on days this habit is due.</string>
+    <string name="add_reminder">Add reminder</string>
+    <string name="remove_reminder">Remove reminder at %s</string>
+    <string name="reminder_note">Reminders stay quiet once the habit is done, on rest days and on days it isn\'t due.</string>
+    <string name="pick_time">Pick a time</string>
+    <string name="notifications_off">Notifications are off for Tapas, so reminders won\'t appear.</string>
+    <string name="open_notification_settings">Turn on</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_week_start">Week starts on</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="evening_summary">Evening summary</string>
+    <string name="evening_summary_desc">One note at %s listing anything still open. Stays quiet when the day is done.</string>
+    <string name="evening_summary_time">Change time</string>
+    <string name="settings_habits">Your habits</string>
+    <string name="settings_habits_desc">Reorder, archive and restore</string>
 </resources>

@@ -13,3 +13,5 @@ import kotlinx.serialization.Serializable
 @Serializable data class EditorKey(val habitId: Long? = null) : NavKey
 
 @Serializable data object ManageKey : NavKey
+
+@Serializable data object SettingsKey : NavKey

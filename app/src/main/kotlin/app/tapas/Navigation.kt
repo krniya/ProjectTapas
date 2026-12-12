@@ -13,6 +13,7 @@ import app.tapas.ui.detail.HabitDetailRoute
 import app.tapas.ui.editor.HabitEditorRoute
 import app.tapas.ui.history.HistoryRoute
 import app.tapas.ui.manage.ManageHabitsRoute
+import app.tapas.ui.settings.SettingsRoute
 import app.tapas.ui.today.TodayRoute
 
 /** Top-level tabs available so far; Insights joins in phase 4. */
@@ -48,7 +49,7 @@ fun MainNavigation() {
                 TodayRoute(
                     onAddHabit = { backStack.add(EditorKey()) },
                     onOpenHabit = openHabit,
-                    onManage = { backStack.add(ManageKey) },
+                    onManage = { backStack.add(SettingsKey) },
                     onOpenHistory = { selectTab(TopLevelDestination.History) },
                     bottomBar = { bottomBar(TopLevelDestination.Today) },
                 )
@@ -61,6 +62,9 @@ fun MainNavigation() {
             }
             entry<EditorKey> { key ->
                 HabitEditorRoute(key.habitId, onDone = ::back)
+            }
+            entry<SettingsKey> {
+                SettingsRoute(onBack = ::back, onHabits = { backStack.add(ManageKey) })
             }
             entry<ManageKey> {
                 ManageHabitsRoute(onBack = ::back, onOpenHabit = openHabit)

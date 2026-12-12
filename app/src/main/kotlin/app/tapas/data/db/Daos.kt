@@ -88,3 +88,27 @@ interface RestDao {
     @Query("SELECT * FROM rest_period WHERE id = :id")
     suspend fun get(id: Long): RestPeriodEntity?
 }
+
+@Dao
+interface ReminderDao {
+    @Query("SELECT * FROM reminder ORDER BY habitId, minuteOfDay")
+    fun observeAll(): Flow<List<ReminderEntity>>
+
+    @Query("SELECT * FROM reminder WHERE id = :id")
+    suspend fun get(id: Long): ReminderEntity?
+
+    @Query("SELECT * FROM reminder WHERE habitId = :habitId ORDER BY minuteOfDay")
+    suspend fun forHabit(habitId: Long): List<ReminderEntity>
+
+    @Query("DELETE FROM reminder WHERE habitId = :habitId")
+    suspend fun deleteForHabit(habitId: Long)
+
+    @Insert
+    suspend fun insertAll(reminders: List<ReminderEntity>)
+
+    @Transaction
+    suspend fun replaceForHabit(habitId: Long, minutes: List<Int>) {
+        deleteForHabit(habitId)
+        insertAll(minutes.distinct().sorted().map { ReminderEntity(habitId = habitId, minuteOfDay = it, enabled = true) })
+    }
+}
