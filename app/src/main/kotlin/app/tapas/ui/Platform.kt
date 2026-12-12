@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -26,12 +27,15 @@ import java.util.Locale
 /** Notification permission, asked for in context. [granted] refreshes when the app resumes. */
 class NotificationPermission(val granted: Boolean, val request: () -> Unit, val openSettings: () -> Unit)
 
-private fun Context.notificationsAllowed() =
+private fun Context.notificationsAllowed() = runCatching {
     ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED &&
         NotificationManagerCompat.from(this).areNotificationsEnabled()
+}.getOrDefault(false)
 
 @Composable
 fun rememberNotificationPermission(): NotificationPermission {
+    // Previews have no notification service: behave as if permission were granted.
+    if (LocalInspectionMode.current) return NotificationPermission(granted = true, request = {}, openSettings = {})
     val context = LocalContext.current
     var granted by remember { mutableStateOf(context.notificationsAllowed()) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted = context.notificationsAllowed() }

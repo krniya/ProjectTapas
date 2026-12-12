@@ -107,14 +107,17 @@ class TimerAndAlarmTest {
         repo.setValue(id, mon, 40 * 60) // 40 of 60 already done
         timer.start(id)
         val alarms = shadowOf(context.getSystemService(AlarmManager::class.java))
-        val next = alarms.scheduledAlarms.single()
+        // Only look at the timer's own alarm: the app may also have reminders or a summary scheduled.
+        fun timerAlarms() = alarms.scheduledAlarms.filter { a -> a.operation?.let { shadowOf(it).savedIntent.action } == AlarmReceiver.ACTION_TIMER_TARGET }
+        val next = timerAlarms().single()
         assertEquals(clock.instant.plusSeconds(20 * 60).toEpochMilli(), next.triggerAtTime)
         timer.pause()
-        assertEquals(0, alarms.scheduledAlarms.size)
+        assertEquals(0, timerAlarms().size)
     }
 
     @Test fun remindersAndSummaryAreScheduledAtTheirNextWallClockTime() = runTest {
         val alarms = shadowOf(context.getSystemService(AlarmManager::class.java))
+        alarms.scheduledAlarms.toList().forEach { a -> a.operation?.let { context.getSystemService(AlarmManager::class.java).cancel(it) } }
         scheduler.syncAll(listOf(Reminder(1, 10, 8 * 60), Reminder(2, 99, 9 * 60)), activeHabitIds = setOf(10L), summaryMinute = 21 * 60)
         val times = alarms.scheduledAlarms.map { it.triggerAtTime }.sorted()
         // 08:00 Tuesday for the reminder (it's already 23:40 Monday) and 21:00 Tuesday for the summary;
@@ -132,6 +135,7 @@ class TimerAndAlarmTest {
 
     @Test fun rescheduleReplacesRatherThanStacks() = runTest {
         val alarms = shadowOf(context.getSystemService(AlarmManager::class.java))
+        alarms.scheduledAlarms.toList().forEach { a -> a.operation?.let { context.getSystemService(AlarmManager::class.java).cancel(it) } }
         repeat(3) { scheduler.scheduleReminder(Reminder(5, 10, 7 * 60)) }
         assertEquals(1, alarms.scheduledAlarms.size)
     }

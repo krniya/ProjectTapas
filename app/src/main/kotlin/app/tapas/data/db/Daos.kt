@@ -46,6 +46,14 @@ interface HabitDao {
     @Query("DELETE FROM habit WHERE id = :id")
     suspend fun delete(id: Long)
 
+    /** Removes every habit; schedules, entries, reminders and habit rests go with them. */
+    @Query("DELETE FROM habit")
+    suspend fun deleteAll()
+
+    @Transaction
+    @Query("SELECT * FROM habit ORDER BY sortOrder, id")
+    suspend fun all(): List<HabitWithSchedules>
+
     /** One schedule version per habit per day: editing twice in a day replaces that day's version. */
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun putSchedule(schedule: HabitScheduleEntity)
@@ -67,6 +75,12 @@ interface EntryDao {
     @Upsert
     suspend fun upsert(entry: EntryEntity)
 
+    @Insert
+    suspend fun insertAll(entries: List<EntryEntity>)
+
+    @Query("SELECT * FROM entry ORDER BY habitId, date")
+    suspend fun all(): List<EntryEntity>
+
     @Query("DELETE FROM entry WHERE habitId = :habitId AND date = :date")
     suspend fun delete(habitId: Long, date: Int)
 }
@@ -78,6 +92,15 @@ interface RestDao {
 
     @Insert
     suspend fun insert(rest: RestPeriodEntity): Long
+
+    @Insert
+    suspend fun insertAll(rests: List<RestPeriodEntity>)
+
+    @Query("DELETE FROM rest_period")
+    suspend fun deleteAll()
+
+    @Query("SELECT * FROM rest_period ORDER BY startDate")
+    suspend fun all(): List<RestPeriodEntity>
 
     @Query("DELETE FROM rest_period WHERE id = :id")
     suspend fun delete(id: Long)
@@ -96,6 +119,9 @@ interface ReminderDao {
 
     @Query("SELECT * FROM reminder WHERE id = :id")
     suspend fun get(id: Long): ReminderEntity?
+
+    @Query("SELECT * FROM reminder ORDER BY habitId, minuteOfDay")
+    suspend fun all(): List<ReminderEntity>
 
     @Query("SELECT * FROM reminder WHERE habitId = :habitId ORDER BY minuteOfDay")
     suspend fun forHabit(habitId: Long): List<ReminderEntity>

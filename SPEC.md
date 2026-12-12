@@ -3,7 +3,7 @@
 > *Tapas (तपस्)*: Sanskrit for disciplined effort, the heat of steady practice.
 > A fully offline daily tracker for habits, counts and time.
 
-Status: **Approved v1**. Phase 1 built on branch `alpha`. Last updated 2026-12-12.
+Status: **Approved v1**. All five phases built on branch `alpha`. Last updated 2026-12-12.
 
 ---
 
@@ -94,7 +94,7 @@ A bottom navigation bar with **Today · History · Insights**, and Settings reac
 | **Insights** | Segmented Week / Month with a review summary, per-habit bars and trend charts. |
 | **Rest days** | Plan a rest range (all habits or one), and list or cancel upcoming ones. |
 | **Settings** | Appearance, week start, notifications, backup & restore, manage archived habits, about/licences. |
-| **Onboarding** (first launch) | 2–3 screens: what Tapas is, create your first habit, optional notification permission. |
+| **Welcome** (first launch) | One screen: what Tapas is, strict streaks with rest, and privacy. The first habit is created from Today's empty state, and notification permission is asked in context when a feature first needs it. |
 
 Every screen gets `@Preview`s for light and dark, at default and large font scale.
 

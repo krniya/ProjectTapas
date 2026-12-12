@@ -30,6 +30,11 @@ class SettingsRepository(context: Context) {
     private val themeKey = stringPreferencesKey("theme")
     private val summaryKey = booleanPreferencesKey("evening_summary")
     private val summaryMinuteKey = intPreferencesKey("evening_summary_minute")
+    private val welcomedKey = booleanPreferencesKey("welcomed")
+
+    /** Whether the one-time welcome screen has been seen. */
+    val welcomed: Flow<Boolean> = store.data.map { it[welcomedKey] ?: false }
+    suspend fun setWelcomed() = store.edit { it[welcomedKey] = true }
 
     val settings: Flow<Settings> = store.data.map { prefs ->
         Settings(
@@ -38,6 +43,14 @@ class SettingsRepository(context: Context) {
             eveningSummary = prefs[summaryKey] ?: false,
             eveningSummaryMinute = prefs[summaryMinuteKey]?.coerceIn(0, 1439) ?: 21 * 60,
         )
+    }
+
+    /** Replaces every setting at once (used by restore). */
+    suspend fun replace(settings: Settings) = store.edit {
+        it[weekStartKey] = settings.weekStart.name
+        it[themeKey] = settings.theme.name
+        it[summaryKey] = settings.eveningSummary
+        it[summaryMinuteKey] = settings.eveningSummaryMinute.coerceIn(0, 1439)
     }
 
     suspend fun setWeekStart(day: DayOfWeek) = store.edit { it[weekStartKey] = day.name }

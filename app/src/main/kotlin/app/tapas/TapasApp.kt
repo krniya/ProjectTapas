@@ -7,6 +7,7 @@ import app.tapas.core.time.TimeSource
 import app.tapas.data.HabitRepository
 import app.tapas.data.SettingsRepository
 import app.tapas.data.TimerStore
+import app.tapas.data.backup.BackupManager
 import app.tapas.data.db.TapasDatabase
 import app.tapas.platform.AlarmScheduler
 import app.tapas.platform.Notifier
@@ -30,6 +31,10 @@ class AppContainer(app: Application) {
     val notifier: Notifier by lazy { Notifier(app) }
     val scheduler: AlarmScheduler by lazy { AlarmScheduler(app, time) }
     val timer: TimerController by lazy { TimerController(TimerStore(app), habits, time, notifier, scheduler) }
+    val backup: BackupManager by lazy {
+        val version = runCatching { app.packageManager.getPackageInfo(app.packageName, 0).versionName }.getOrNull() ?: ""
+        BackupManager(database, settings, time, version)
+    }
 
     /** Puts every reminder and the evening summary alarm in place from the stored data. */
     suspend fun syncAlarms() {

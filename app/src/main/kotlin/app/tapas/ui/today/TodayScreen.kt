@@ -176,7 +176,8 @@ fun TodayScreen(
             item(key = "top") {
                 Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     TapasMark(Modifier.weight(1f))
-                    if (state.hasHabits) {
+                    // Always reachable: on a new phone, Settings is where "Restore from a file" lives.
+                    run {
                         FilledTonalIconButton(
                             onClick = actions.onManage,
                             modifier = Modifier.size(48.dp),

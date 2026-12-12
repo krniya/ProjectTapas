@@ -14,6 +14,7 @@ import app.tapas.ui.editor.HabitEditorRoute
 import app.tapas.ui.history.HistoryRoute
 import app.tapas.ui.insights.InsightsRoute
 import app.tapas.ui.manage.ManageHabitsRoute
+import app.tapas.ui.settings.BackupAndAbout
 import app.tapas.ui.settings.SettingsRoute
 import app.tapas.ui.today.TodayRoute
 
@@ -71,7 +72,7 @@ fun MainNavigation() {
                 HabitEditorRoute(key.habitId, onDone = ::back)
             }
             entry<SettingsKey> {
-                SettingsRoute(onBack = ::back, onHabits = { backStack.add(ManageKey) })
+                SettingsRoute(onBack = ::back, onHabits = { backStack.add(ManageKey) }) { BackupAndAbout(java.time.LocalDate.now()) }
             }
             entry<ManageKey> {
                 ManageHabitsRoute(onBack = ::back, onOpenHabit = openHabit)

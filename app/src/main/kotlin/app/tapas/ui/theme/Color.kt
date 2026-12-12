@@ -23,6 +23,8 @@ internal val Indigo200 = Color(0xFFC9D0E2)
 internal val Indigo100 = Color(0xFFDDE1EA)
 internal val Indigo50 = Color(0xFFE4E7EE)
 internal val Turmeric = Color(0xFFE0A21B)
+/** Turmeric deep enough for a 3:1 graphic on the light ground (rest rings are information, not decoration). */
+internal val TurmericDeep = Color(0xFFA86F00)
 internal val Madder = Color(0xFFA8322D)
 
 // Dark ("night practice")
@@ -79,7 +81,7 @@ internal val LightTapasColors = TapasColors(
     beadOutline = Indigo500,
     guru = Turmeric,
     onGuru = Ink,
-    rest = Turmeric,
+    rest = TurmericDeep,
     mark = Indigo700,
 )
 
