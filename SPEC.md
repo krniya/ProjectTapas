@@ -1,0 +1,234 @@
+# Tapas — Product & Technical Spec
+
+> *Tapas (तपस्)*: Sanskrit for disciplined effort, the heat of steady practice.
+> A fully offline daily tracker for habits, counts and time.
+
+Status: **Draft v1, awaiting approval**. Last updated 2026-12-12.
+
+---
+
+## 1. Principles
+
+1. **Offline and private by construction.** No login, backend, analytics or ads, and no `INTERNET` permission (stripped from the merged manifest and verified at build time). Data leaves the phone only when you export a file yourself.
+2. **Honest record.** Strict streaks, a limited edit window and planned rest days. The app supports discipline and doesn't let you game it.
+3. **One-tap daily use.** Logging today takes one tap (yes/no), one tap per increment (counts) or one tap to start (timers).
+4. **Calm, warm and distinctive.** A meditative look with Tapas's own palette, not a stock Material template. The visual direction is settled in Step 3 and recorded in `DESIGN.md`.
+
+---
+
+## 2. Features
+
+### 2.1 Habits
+| Aspect | v1 behaviour |
+|---|---|
+| **Goal types** | **Yes/No**: done or not. **Number target**: reach N units, e.g. 8 glasses or 20 pages, with a custom unit label. **Duration**: reach N minutes, logged with the built-in timer or entered by hand. |
+| **Frequency** | **Every day**, **specific weekdays** (e.g. Mon/Wed/Fri) or **N times per week** (flexible days). |
+| **Identity** | Name, icon (curated symbol set), accent color from the Tapas palette, optional short description ("why"). |
+| **Organisation** | Drag-to-reorder. **Archive** hides a habit and keeps its history, which stays visible in the overall heatmap. Delete is permanent and asks for confirmation. |
+| **Schedule changes** | Changing the frequency or target applies **from today forward**. Past days are judged by the schedule that was active then (see `habit_schedule` in §4). |
+
+### 2.2 Logging & editing
+- Today screen: tap to toggle Yes/No, **+ / −** steppers for counts (long-press opens exact entry), and a **start/stop timer** or manual minutes entry for durations.
+- **Edit window: today plus the previous 7 days.** Older days are read-only and show a lock hint.
+- An optional one-line **note** per habit per day.
+- Overshooting is allowed (12/8 glasses). Value is stored as-is, and progress is capped at 100% for scoring.
+
+### 2.3 Streaks & rest days
+- **Strict streaks.** A due day that isn't completed breaks the streak.
+- **Today is pending.** An incomplete today never breaks a streak until the day is over.
+- **Planned rest days.** You can mark a date range as rest (illness, travel), for **all habits or one habit**, but only for **today or future dates** so rest can't excuse a miss after the fact. Rest days neither break nor extend a streak.
+- **Weekly habits (N/week)** keep streaks in **weeks**: a week counts if the target N was met. The current week is pending. Rest days inside a week lower that week's required N proportionally (rounded down, minimum 0).
+- Per habit, the app shows the **current streak**, **best streak** and **completion %** (completed due days / due days, rest excluded).
+
+### 2.4 Heatmaps
+| View | Where | Cell value |
+|---|---|---|
+| **Compact strip** | Top of Today | Last ~12–16 weeks of the overall score |
+| **Overall year** | History tab | Overall daily score (below) |
+| **Per-habit year** | Habit detail | That habit's daily progress (0–100%, partial for number/duration) |
+| **Month calendar** | History tab (toggle) and Habit detail | Same values, as a month grid with day numbers. Tapping an editable day opens its log sheet |
+
+- **Overall daily score** = mean progress across habits **due** that day (rest excluded). For an N/week habit, a logged day counts as one completed due day, and an unlogged day is excluded so it neither helps nor hurts.
+- Score maps to **5 intensity levels** (none, 1–25, 26–50, 51–99, 100%). A **distinct mark** shows rest days, and days before a habit existed are blank, never "missed".
+- Cells are ≥ 12dp visually, and scrubbing or tapping a cell shows a date+value tooltip. Each week column carries a TalkBack summary (see §6).
+- Week start (Mon/Sun) comes from settings.
+
+### 2.5 Timers
+- One running timer at a time. Starting another asks to stop the first.
+- The timer state is a **start timestamp** persisted in DataStore, not a counting loop, so it survives process death, reboot and leaving the app.
+- An **ongoing notification** with a live chronometer has **Pause / Stop** actions. When the target is reached, the app alerts once and keeps counting.
+- When the timer stops, the elapsed time is added to the entry for the **date the timer started**. A session that crosses midnight is credited to its start day.
+
+### 2.6 Reminders & notifications
+- **Per-habit reminders**: one or more times, fired only on due days and skipped if already complete. They carry a **"Done" action** (Yes/No) or **"+1"** (count).
+- **Evening summary**: one notification at a time you choose, listing habits still open today. Skipped if everything is done.
+- **Running-timer notification** (§2.5).
+- Inexact alarms with a short window (`setWindow`) mean no exact-alarm permission is needed. Reminders are rescheduled on boot, time or timezone change and app update.
+- Permissions: `POST_NOTIFICATIONS` (requested in context the first time you add a reminder) and `RECEIVE_BOOT_COMPLETED`.
+
+### 2.7 Insights
+- **Habit detail**: current/best streak, completion % (30 days, 1 year, all time), totals (units or minutes), year heatmap, month calendar and trend chart.
+- **Weekly review**: completion per habit for the selected week, best and worst day, delta vs. the previous week, plus totals for count and duration habits. Swipe between weeks.
+- **Monthly review**: the same per month, plus a **trend line** of the daily overall score.
+- **Trend charts**: bar charts by week or month of units or minutes, and a line chart of the completion rate. Drawn with a custom Compose `Canvas` (no chart library) so they match the design.
+
+### 2.8 Backup & settings
+- **Export**: the system file picker (SAF `CreateDocument`) writes a single versioned **JSON** file (`tapas-backup-YYYY-MM-DD.json`) containing all habits, schedules, entries, rest periods, reminders and settings.
+- **Import**: opening a file validates it fully (schema version, referential integrity) **before** touching data, shows a summary ("12 habits, 2,340 entries"), then **replaces** all data inside a single transaction after confirmation. Reminders are rescheduled.
+- Android Auto Backup is **disabled** (`allowBackup=false` plus data extraction rules) so nothing syncs to any cloud implicitly.
+- **Settings (DataStore)**: theme (system/light/dark), week start, evening summary on/off and time, haptics on/off, and a per-type notification overview.
+
+---
+
+## 3. Screens & navigation
+
+A bottom navigation bar with **Today · History · Insights**, and Settings reached from the top-app-bar icon.
+
+| Screen | Contents |
+|---|---|
+| **Today** | Date header (swipe or arrows move back through the 7-day edit window), compact heatmap strip, a "X of Y done" progress ring, a list of due habits (cards with inline controls), a collapsed "Not due today" section, and a FAB to add a habit. |
+| **Habit editor** (full-screen sheet) | Name, icon, color, goal type with target and unit, frequency, reminders, description. A live preview card. |
+| **Habit detail** | Header with streak flame-equivalent, stats row, per-habit year heatmap, month calendar, trend chart, and notes list. Menu: edit, rest days, archive, delete. |
+| **Day log sheet** | A bottom sheet for any editable date. Shows all habits due that day with controls and notes. |
+| **History** | Overall year heatmap (year switcher) ↔ month calendar toggle, plus a list of rest periods. |
+| **Insights** | Segmented Week / Month with a review summary, per-habit bars and trend charts. |
+| **Rest days** | Plan a rest range (all habits or one), and list or cancel upcoming ones. |
+| **Settings** | Appearance, week start, notifications, backup & restore, manage archived habits, about/licences. |
+| **Onboarding** (first launch) | 2–3 screens: what Tapas is, create your first habit, optional notification permission. |
+
+Every screen gets `@Preview`s for light and dark, at default and large font scale.
+
+---
+
+## 4. Data model
+
+All dates are stored as **`LocalDate` epoch days (Int)**, which don't depend on timezone. A day is the **local calendar date at the moment of logging** (§5.3).
+
+```text
+habit
+  id               Long PK
+  name             String
+  description      String?
+  icon             String        // key into curated icon set
+  color            String        // key into Tapas palette (not raw ARGB → theme-safe)
+  goalType         YES_NO | COUNT | DURATION
+  unit             String?       // "glasses", "pages" (COUNT only)
+  sortOrder        Int
+  createdOn        Int  (epochDay)
+  archivedOn       Int? (epochDay)
+
+habit_schedule                    // versioned: schedule/target history
+  id               Long PK
+  habitId          FK → habit (cascade)
+  effectiveFrom    Int  (epochDay)   // unique (habitId, effectiveFrom)
+  frequency        DAILY | WEEKDAYS | TIMES_PER_WEEK
+  weekdayMask      Int               // bit 0 = Mon … bit 6 = Sun (WEEKDAYS)
+  timesPerWeek     Int?              // 1..7 (TIMES_PER_WEEK)
+  target           Int               // YES_NO: 1, COUNT: units, DURATION: seconds
+
+entry
+  habitId          FK → habit (cascade)
+  date             Int  (epochDay)   // PK (habitId, date)
+  value            Int               // YES_NO: 0/1, COUNT: units, DURATION: seconds
+  note             String?
+  updatedAt        Long (epoch millis, audit only)
+
+rest_period
+  id               Long PK
+  habitId          FK? → habit (null = all habits)
+  startDate        Int  (epochDay)
+  endDate          Int  (epochDay, inclusive)
+  reason           String?
+
+reminder
+  id               Long PK
+  habitId          FK → habit (cascade)
+  minuteOfDay      Int   // 0..1439, local wall-clock time
+  enabled          Boolean
+```
+
+**DataStore (Preferences)**: `theme`, `weekStart`, `eveningSummaryEnabled`, `eveningSummaryMinute`, `haptics`, `onboardingDone`, and the `runningTimer` state (habitId, startedAtEpochMillis, startedOnEpochDay, accumulatedSeconds for pause).
+
+Room uses **exported schemas** with migration tests from v1 onward.
+
+---
+
+## 5. Architecture
+
+### 5.1 Stack
+- **Kotlin**, **Jetpack Compose**, **Material 3**, single-activity, **edge-to-edge**.
+- **Navigation 3** (type-safe back stack and adaptive scenes later).
+- **Hilt** for DI. **Room** with KSP. **DataStore Preferences**. **kotlinx.serialization** for the backup JSON.
+- **Coroutines + Flow** throughout, and **WorkManager** only where needed (none planned in v1; alarms use `AlarmManager`).
+- Gradle Kotlin DSL with a version catalog and the latest stable AGP, Kotlin and Compose BOM at build time. `minSdk 31` (Android 12), `targetSdk` and `compileSdk` latest stable.
+- **No network-capable dependencies.** The merged manifest is checked in CI/Gradle for `android.permission.INTERNET` (build fails if present).
+
+### 5.2 Layers (MVVM, unidirectional data flow)
+```
+ui/        Screen composables ← UiState (immutable)    → UiEvent → ViewModel
+           ViewModel: StateFlow<UiState>, combines repository Flows
+domain/    Pure Kotlin, no Android: ScheduleResolver, StreakCalculator,
+           ProgressScorer, HeatmapBuilder, ReviewCalculator, EditWindowPolicy
+data/      Room DAOs + entities, DataStore, repositories, BackupSerializer
+platform/  Notifications, AlarmScheduler, TimerController, BootReceiver
+core/      Clock abstraction (TimeSource: now(), zone()), DayTicker
+```
+Single module with package boundaries in v1. All date math lives in `domain/` and takes an injected **`TimeSource`** so tests control "now" and the timezone.
+
+### 5.3 Date & time rules (unit tested)
+- "Today" = `LocalDate.now(timeSource.zone())`. A **`DayTicker`** Flow emits the current date and re-emits at local midnight and on `ACTION_DATE_CHANGED`, `ACTION_TIME_CHANGED` and `ACTION_TIMEZONE_CHANGED`, and when the app resumes. All screens derive from it, so the UI rolls over live at midnight.
+- Entries are keyed by local date at the time of logging. **Travel doesn't rewrite history**: a day logged in Tokyo stays that date after flying to London.
+- Timezone shifts can make "today" jump forward or back (e.g. westward travel replays a date). Streaks and the edit window always use the current local date, and a repeated date simply reuses its existing entry.
+- DST: date math uses `LocalDate` only (never "now minus 24h"), so 23- or 25-hour days have no effect.
+- Timers credit the **start date**. Reminder times are wall-clock local times, recomputed after a timezone change.
+
+### 5.4 Testing strategy
+- **Unit tests (JVM)** for all `domain/` logic, with a table of edge cases: midnight rollover, 23:59 → 00:00 logging, timezone change mid-streak (east and west), DST transitions, missed days, rest at start/middle/end of a streak, schedule change mid-streak, N/week across week boundaries and week-start setting, habit created mid-week, archived habits, overshoot, and the edit-window boundary (day 7 vs. day 8).
+- **Room DAO tests** (in-memory, Robolectric), **migration tests**, and **backup round-trip tests** (export → import → identical).
+- **ViewModel tests** with Turbine and a fake `TimeSource`.
+- **Compose UI tests** for the critical flow: create a habit → log → streak shows.
+- **Accessibility**: contrast checks on palette tokens (WCAG AA 4.5:1 text, 3:1 non-text including heatmap level steps), ≥ 48dp touch targets, `contentDescription`/semantics on every control and heatmap, tested with TalkBack and at 200% font scale.
+
+---
+
+## 6. Accessibility commitments
+- Heatmap levels are distinguishable by **lightness step**, not hue alone. Rest days use a distinct glyph/pattern, not only color.
+- TalkBack reads heatmap cells as e.g. *"Tuesday 3 March: 3 of 4 habits, 75%"* and weeks as grouped summaries so it isn't 365 swipes.
+- All controls ≥ 48×48dp. Steppers and toggles expose state ("Water, 5 of 8 glasses").
+- Motion respects the system *Remove animations* setting.
+
+---
+
+## 7. Phased plan
+
+**Step 3 (before any code): design.** Present 2–3 visual directions. You pick one, and I record it in `DESIGN.md` and build the Compose theme plus the core components (habit card, heatmap, stepper, progress ring) with previews.
+
+Each phase ends with a build that **compiles, passes tests and installs on your phone**, plus instructions for testing it. I then wait for you.
+
+| Phase | Scope | You can test |
+|---|---|---|
+| **1. Foundation & Today** | Project scaffold, theme, Room (habit, schedule, entry), DataStore, `TimeSource`/`DayTicker`. Habit editor (all 3 goal types, all 3 frequencies, manual duration entry), Today screen with inline logging, 7-day back-navigation, reorder, archive/delete. Domain: schedule resolver, progress, **streaks**, edit window, with full unit tests. Manifest INTERNET guard. | Create habits, log today and past days, see streaks update, leave it running past midnight. |
+| **2. Heatmaps & history** | Compact strip, overall year, per-habit year, month calendars, habit detail screen with stats, rest periods (plan/cancel, streak integration), day log sheet. Heatmap and rest-day unit tests. | Browse history, plan a rest day, check heatmap accuracy and TalkBack readout. |
+| **3. Timers & notifications** | Timestamp-based timer with ongoing notification, per-habit reminders with Done/+1 actions, evening summary, boot/timezone rescheduling, permission flow. | Start a timer, lock the phone, finish from the notification. Receive reminders. |
+| **4. Insights** | Weekly and monthly reviews, trend charts (custom Canvas), completion % periods. Review calculator tests. | Swipe through weeks and months and compare totals. |
+| **5. Backup, settings & polish** | JSON export/import with validation, settings screen, onboarding, animation pass, full accessibility audit, R8 release build, app icon. | Export, wipe the app, import and everything returns. Install the release build. |
+
+### Later ideas (not in v1)
+- Home-screen **widgets** (today checklist and mini heatmap) with Glance
+- Categories/areas and time-of-day sections
+- Limit-type goals ("stay under N")
+- Mood / daily journal
+- Optional automatic local backup to a chosen folder
+- "Day starts at" setting (e.g. 3 AM for night owls)
+- Tablet/foldable adaptive layouts (two-pane via Navigation 3 scenes)
+- Optional app lock, CSV export, Material You toggle
+- Wear OS companion
+
+---
+
+## 8. Open questions
+None blocking. Defaults chosen for you, which you can change:
+1. **Week starts Monday** by default (setting available).
+2. **Edit window = today plus 7 previous days.** Rest days can be planned for today or the future only.
+3. **Timer sessions crossing midnight** credit the start date.
+4. **Import replaces** all data, with no merge.
