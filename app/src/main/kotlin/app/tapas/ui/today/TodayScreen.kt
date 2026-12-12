@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -115,8 +116,11 @@ fun TodayScreen(state: TodayUiState, actions: TodayActions) {
         containerColor = MaterialTheme.colorScheme.background,
         floatingActionButton = {
             if (state.hasHabits) {
+                val label = stringResource(R.string.new_habit)
                 ExtendedFloatingActionButton(
                     onClick = actions.onAddHabit,
+                    // The FAB's text isn't exposed to accessibility services on its own (seen on API 36).
+                    modifier = Modifier.semantics { contentDescription = label },
                     icon = { Icon(TapasIcons.Plus, contentDescription = null) },
                     text = { Text(stringResource(R.string.new_habit)) },
                     containerColor = MaterialTheme.colorScheme.primary,
@@ -147,7 +151,7 @@ fun TodayScreen(state: TodayUiState, actions: TodayActions) {
                     }
                 }
             }
-            item(key = "header") { DateBar(state, actions) }
+            item(key = "header") { DateBar(state, actions, showArrows = state.hasHabits) }
             if (!state.hasHabits) {
                 item(key = "empty") { EmptyState(actions.onAddHabit) }
                 return@LazyColumn
@@ -213,7 +217,7 @@ fun TodayScreen(state: TodayUiState, actions: TodayActions) {
 }
 
 @Composable
-private fun DateBar(state: TodayUiState, actions: TodayActions) {
+private fun DateBar(state: TodayUiState, actions: TodayActions, showArrows: Boolean) {
     val date = state.date
     val weekday = date.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault())
     val relative = when (state.daysBack) {
@@ -225,11 +229,13 @@ private fun DateBar(state: TodayUiState, actions: TodayActions) {
     Column(Modifier.padding(start = 12.dp, top = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             DayHeader(weekday, "$formatted, ${relative.lowercase()}", Modifier.weight(1f).semantics { heading() })
-            IconButton(onClick = actions.onPrevious, enabled = state.canGoBack, modifier = Modifier.size(48.dp)) {
-                Icon(TapasIcons.Back, contentDescription = stringResource(R.string.previous_day))
-            }
-            IconButton(onClick = actions.onNext, enabled = state.canGoForward, modifier = Modifier.size(48.dp)) {
-                Icon(TapasIcons.Forward, contentDescription = stringResource(R.string.next_day))
+            if (showArrows) {
+                IconButton(onClick = actions.onPrevious, enabled = state.canGoBack, modifier = Modifier.size(48.dp)) {
+                    Icon(TapasIcons.Back, contentDescription = stringResource(R.string.previous_day))
+                }
+                IconButton(onClick = actions.onNext, enabled = state.canGoForward, modifier = Modifier.size(48.dp)) {
+                    Icon(TapasIcons.Forward, contentDescription = stringResource(R.string.next_day))
+                }
             }
         }
         if (state.daysBack > 0) {
@@ -323,7 +329,8 @@ private fun EmptyState(onAdd: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        MalaStrand(listOf(0f, 0f, 0f), Modifier.width(180.dp))
+        // Decorative only: hidden from TalkBack so it doesn't announce "0 of 3 habits kept".
+        MalaStrand(listOf(0f, 0f, 0f), Modifier.width(180.dp).clearAndSetSemantics {})
         Text(stringResource(R.string.empty_title), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
         Text(
             stringResource(R.string.empty_body),
