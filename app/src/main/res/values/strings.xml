@@ -17,25 +17,105 @@
         <item quantity="other">Today: %1$d of %2$d habits kept, %3$d in progress</item>
     </plurals>
 
-    <!-- Design showcase (replaced by the real Today screen in phase 1) -->
-    <string name="showcase_day">Saturday</string>
-    <string name="showcase_subtitle">12 December, the 214th day of practice</string>
-    <string name="showcase_kept">%1$d of %2$d</string>
-    <string name="showcase_heatmap_caption">The last 16 weeks</string>
-    <string name="showcase_meditate">Meditate</string>
-    <string name="showcase_meditate_status">21 days unbroken</string>
-    <string name="showcase_water">Water</string>
-    <string name="showcase_water_status">%1$d of 8 glasses</string>
-    <string name="showcase_water_less">Remove a glass</string>
-    <string name="showcase_water_more">Add a glass</string>
-    <string name="showcase_study">Study</string>
-    <string name="showcase_study_status">%1$s of 60 min</string>
-    <string name="showcase_study_status_running">%1$s of 60 min, running</string>
-    <string name="showcase_stretch">Stretch</string>
-    <string name="showcase_stretch_status">Mon, Wed and Fri</string>
     <string name="timer_start">Start</string>
     <string name="timer_pause">Pause</string>
     <string name="timer_running">Running</string>
     <string name="timer_paused">Paused</string>
     <string name="open_details">Open details</string>
+
+    <!-- Today -->
+    <string name="manage_habits">Manage habits</string>
+    <string name="today_label">Today</string>
+    <string name="yesterday_label">Yesterday</string>
+    <plurals name="days_ago">
+        <item quantity="one">%d day ago</item>
+        <item quantity="other">%d days ago</item>
+    </plurals>
+    <string name="previous_day">Previous day</string>
+    <string name="next_day">Next day</string>
+    <string name="back_to_today">Back to today</string>
+    <string name="kept_of">%1$d of %2$d kept</string>
+    <string name="nothing_due">Nothing is due on this day.</string>
+    <string name="not_due_section">Not due (%d)</string>
+    <string name="new_habit">New habit</string>
+    <string name="empty_title">Begin a practice</string>
+    <string name="empty_body">Add the first habit you want to keep. Tapas will count the days with you.</string>
+    <string name="empty_action">Add a habit</string>
+    <string name="resting">Resting</string>
+    <string name="not_yet">Not yet</string>
+    <string name="not_kept">Not kept</string>
+    <string name="kept">Kept</string>
+    <plurals name="streak_days">
+        <item quantity="one">%d day unbroken</item>
+        <item quantity="other">%d days unbroken</item>
+    </plurals>
+    <plurals name="streak_weeks">
+        <item quantity="one">%d week unbroken</item>
+        <item quantity="other">%d weeks unbroken</item>
+    </plurals>
+    <string name="week_progress">%1$d of %2$d this week</string>
+    <string name="count_progress">%1$d of %2$d %3$s</string>
+    <string name="count_unit_default">times</string>
+    <string name="minutes_progress">%1$d of %2$d min</string>
+    <string name="with_streak">%1$s, %2$s</string>
+    <string name="add_amount">Add %s</string>
+    <string name="remove_amount">Remove %s</string>
+    <string name="five_minutes">5 minutes</string>
+    <string name="one_unit">one</string>
+    <string name="set_exact_value">Set exact amount</string>
+    <string name="habit_checkbox">%1$s, %2$s</string>
+
+    <!-- Value dialog -->
+    <string name="value_dialog_title">%s</string>
+    <string name="value_dialog_minutes">Minutes</string>
+    <string name="value_dialog_amount">Amount</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Editor -->
+    <string name="editor_new_title">New habit</string>
+    <string name="editor_edit_title">Edit habit</string>
+    <string name="close">Close</string>
+    <string name="field_name">Name</string>
+    <string name="field_name_error">Give the habit a name</string>
+    <string name="field_why">Why (optional)</string>
+    <string name="section_goal">Goal</string>
+    <string name="goal_yes_no">Yes or no</string>
+    <string name="goal_count">Number</string>
+    <string name="goal_duration">Time</string>
+    <string name="goal_locked">The goal type can\'t change once a habit exists, because past entries were recorded in it.</string>
+    <string name="field_target">Target</string>
+    <string name="field_target_error">Enter a whole number from 1 to 9999</string>
+    <string name="field_unit">Unit, e.g. glasses</string>
+    <string name="field_minutes">Minutes per day</string>
+    <string name="section_frequency">How often</string>
+    <string name="freq_daily">Every day</string>
+    <string name="freq_weekdays">Some days</string>
+    <string name="freq_weekly">Per week</string>
+    <string name="weekdays_error">Pick at least one day</string>
+    <string name="times_per_week">%d times a week</string>
+    <string name="once_a_week">Once a week</string>
+    <string name="fewer">Fewer</string>
+    <string name="more">More</string>
+    <string name="schedule_change_note">Schedule changes apply from today. Past days keep the rules they had.</string>
+    <string name="preview_label">Preview</string>
+    <string name="archive">Archive</string>
+    <string name="archive_note">Archived habits leave Today but keep their history.</string>
+    <string name="delete">Delete</string>
+    <string name="delete_title">Delete %s?</string>
+    <string name="delete_body">This removes the habit and every entry for it. It can\'t be undone. Archive it instead to keep the history.</string>
+    <string name="delete_confirm">Delete for good</string>
+
+    <!-- Manage -->
+    <string name="manage_title">Your habits</string>
+    <string name="back">Back</string>
+    <string name="manage_hint">Drag the handle to change the order on Today.</string>
+    <string name="drag_handle">Reorder %s</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="archived_section">Archived</string>
+    <string name="restore">Restore</string>
+    <string name="restore_named">Restore %s</string>
+    <string name="freq_summary_daily">Every day</string>
+    <string name="freq_summary_weekly">%d times a week</string>
 </resources>

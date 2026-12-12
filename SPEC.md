@@ -3,7 +3,7 @@
 > *Tapas (तपस्)*: Sanskrit for disciplined effort, the heat of steady practice.
 > A fully offline daily tracker for habits, counts and time.
 
-Status: **Draft v1, awaiting approval**. Last updated 2026-12-12.
+Status: **Approved v1**. Phase 1 built on branch `alpha`. Last updated 2026-12-12.
 
 ---
 
@@ -23,7 +23,7 @@ Status: **Draft v1, awaiting approval**. Last updated 2026-12-12.
 |---|---|
 | **Goal types** | **Yes/No**: done or not. **Number target**: reach N units, e.g. 8 glasses or 20 pages, with a custom unit label. **Duration**: reach N minutes, logged with the built-in timer or entered by hand. |
 | **Frequency** | **Every day**, **specific weekdays** (e.g. Mon/Wed/Fri) or **N times per week** (flexible days). |
-| **Identity** | Name, icon (curated symbol set), accent color from the Tapas palette, optional short description ("why"). |
+| **Identity** | Name and optional short description ("why"). Icon and colour keys are stored in the schema, but v1 doesn't show them: in the Mala design, beads carry state, so per-habit colours would compete. |
 | **Organisation** | Drag-to-reorder. **Archive** hides a habit and keeps its history, which stays visible in the overall heatmap. Delete is permanent and asks for confirmation. |
 | **Schedule changes** | Changing the frequency or target applies **from today forward**. Past days are judged by the schedule that was active then (see `habit_schedule` in §4). |
 
@@ -158,7 +158,7 @@ Room uses **exported schemas** with migration tests from v1 onward.
 ### 5.1 Stack
 - **Kotlin**, **Jetpack Compose**, **Material 3**, single-activity, **edge-to-edge**.
 - **Navigation 3** (type-safe back stack and adaptive scenes later).
-- **Hilt** for DI. **Room** with KSP. **DataStore Preferences**. **kotlinx.serialization** for the backup JSON.
+- **Manual DI** (a small `AppContainer`; Hilt was dropped as unnecessary build risk on AGP 9). **Room** with KSP. **DataStore Preferences**. **kotlinx.serialization** for the backup JSON.
 - **Coroutines + Flow** throughout, and **WorkManager** only where needed (none planned in v1; alarms use `AlarmManager`).
 - Gradle Kotlin DSL with a version catalog and the latest stable AGP, Kotlin and Compose BOM at build time. `minSdk 31` (Android 12), `targetSdk` and `compileSdk` latest stable.
 - **No network-capable dependencies.** The merged manifest is checked in CI/Gradle for `android.permission.INTERNET` (build fails if present).
