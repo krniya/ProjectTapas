@@ -19,6 +19,11 @@ interface HabitDao {
     @Query("SELECT * FROM habit WHERE archivedOn IS NOT NULL ORDER BY archivedOn DESC, id")
     fun observeArchived(): Flow<List<HabitWithSchedules>>
 
+    /** Every habit, archived included: history and heatmaps keep archived habits' past. */
+    @Transaction
+    @Query("SELECT * FROM habit ORDER BY sortOrder, id")
+    fun observeAll(): Flow<List<HabitWithSchedules>>
+
     @Transaction
     @Query("SELECT * FROM habit WHERE id = :id")
     suspend fun get(id: Long): HabitWithSchedules?
@@ -70,4 +75,16 @@ interface EntryDao {
 interface RestDao {
     @Query("SELECT * FROM rest_period ORDER BY startDate")
     fun observeAll(): Flow<List<RestPeriodEntity>>
+
+    @Insert
+    suspend fun insert(rest: RestPeriodEntity): Long
+
+    @Query("DELETE FROM rest_period WHERE id = :id")
+    suspend fun delete(id: Long)
+
+    @Query("UPDATE rest_period SET endDate = :endDate WHERE id = :id")
+    suspend fun setEnd(id: Long, endDate: Int)
+
+    @Query("SELECT * FROM rest_period WHERE id = :id")
+    suspend fun get(id: Long): RestPeriodEntity?
 }

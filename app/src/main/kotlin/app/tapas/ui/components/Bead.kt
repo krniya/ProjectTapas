@@ -37,7 +37,10 @@ sealed interface BeadLook {
     /** A day still to come: a dashed outline. */
     data object Future : BeadLook
 
-    /** Outside the range (before a habit existed): drawn as nothing at all. */
+    /** Nothing to judge (before a habit existed, an off day): a faint dot that keeps the grid's shape. */
+    data object Empty : BeadLook
+
+    /** Padding outside the displayed range: drawn as nothing at all. */
     data object Blank : BeadLook
 }
 
@@ -68,6 +71,7 @@ fun DrawScope.drawBead(
     val fillRadius = if (isToday) radius - ring * 1.6f else radius
     when (look) {
         BeadLook.Blank -> Unit
+        BeadLook.Empty -> drawCircle(colors.heat[0], radius * 0.22f, center)
         is BeadLook.Level -> drawCircle(colors.heat[look.level.coerceIn(0, 4)], fillRadius, center)
         is BeadLook.Dyed -> {
             drawCircle(colors.beadTrack, fillRadius, center)
@@ -92,7 +96,7 @@ fun DrawScope.drawBead(
             )
         }
     }
-    if (isToday && look != BeadLook.Blank) {
+    if (isToday && look != BeadLook.Blank && look != BeadLook.Empty) {
         drawCircle(colors.ink, radius - ring * 0.3f, center, style = Stroke(ring * 0.6f))
     }
 }
@@ -112,6 +116,7 @@ private fun BeadPreview() = TapasTheme {
         Bead(BeadLook.Dyed(0.6f), size = 24.dp)
         Bead(BeadLook.Rest, size = 24.dp)
         Bead(BeadLook.Future, size = 24.dp)
+        Bead(BeadLook.Empty, size = 24.dp)
         Bead(BeadLook.Level(3), size = 24.dp, isToday = true)
     }
 }

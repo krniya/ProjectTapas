@@ -118,6 +118,44 @@ class HabitRepositoryTest {
         assertEquals(listOf("C", "B", "A"), repo.activeHabits.first().map { it.name })
     }
 
+    @Test fun restCannotStartInThePast() = runTest {
+        val id = repo.create(draft())
+        assertEquals(false, repo.planRest(id, mon.minusDays(1), mon.plusDays(2)))
+        assertEquals(false, repo.planRest(id, mon.plusDays(3), mon.plusDays(2))) // backwards
+        assertTrue(repo.rests.first().isEmpty())
+        assertEquals(true, repo.planRest(null, mon, mon.plusDays(2)))
+        assertEquals(1, repo.rests.first().size)
+    }
+
+    @Test fun cancellingFutureRestDeletesIt() = runTest {
+        repo.planRest(null, mon.plusDays(2), mon.plusDays(4))
+        repo.cancelRest(repo.rests.first().single().id)
+        assertTrue(repo.rests.first().isEmpty())
+    }
+
+    @Test fun endingRestInProgressKeepsThePastDays() = runTest {
+        repo.planRest(null, mon, mon.plusDays(6))
+        advanceDays(3)
+        repo.cancelRest(repo.rests.first().single().id)
+        val rest = repo.rests.first().single()
+        assertEquals(mon, rest.start)
+        assertEquals(mon.plusDays(2), rest.end)
+    }
+
+    @Test fun deletingAHabitRemovesItsRest() = runTest {
+        val id = repo.create(draft())
+        repo.planRest(id, mon, mon.plusDays(1))
+        repo.delete(id)
+        assertTrue(repo.rests.first().isEmpty())
+    }
+
+    @Test fun allHabitsIncludesArchived() = runTest {
+        val a = repo.create(draft(name = "A"))
+        repo.create(draft(name = "B"))
+        repo.archive(a)
+        assertEquals(listOf("A", "B"), repo.allHabits.first().map { it.name })
+    }
+
     @Test fun weekdayMaskRoundTrips() = runTest {
         val days = setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY, DayOfWeek.SUNDAY)
         val id = repo.create(draft(frequency = Frequency.Weekdays(days)))

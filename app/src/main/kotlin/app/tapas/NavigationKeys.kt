@@ -5,6 +5,10 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object TodayKey : NavKey
 
+@Serializable data object HistoryKey : NavKey
+
+@Serializable data class DetailKey(val habitId: Long) : NavKey
+
 /** [habitId] null creates a new habit. */
 @Serializable data class EditorKey(val habitId: Long? = null) : NavKey
 

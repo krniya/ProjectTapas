@@ -118,4 +118,64 @@
     <string name="restore_named">Restore %s</string>
     <string name="freq_summary_daily">Every day</string>
     <string name="freq_summary_weekly">%d times a week</string>
+
+    <!-- Phase 2: history, detail, rest -->
+    <string name="open_history">Open history</string>
+    <string name="recent_weeks_caption">The last %d weeks</string>
+    <string name="history_title">History</string>
+    <string name="view_year">Year</string>
+    <string name="view_month">Month</string>
+    <string name="previous_year">Previous year</string>
+    <string name="next_year">Next year</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <plurals name="days_fully_kept">
+        <item quantity="one">%1$d day fully kept in %2$s</item>
+        <item quantity="other">%1$d days fully kept in %2$s</item>
+    </plurals>
+    <string name="average_kept">On average %d percent of the day\'s habits were kept.</string>
+    <string name="no_history_yet">Nothing recorded yet. Days fill in as you keep your habits.</string>
+    <string name="rest_section">Rest days</string>
+    <string name="rest_none">No rest planned. Plan ahead for illness or travel: rest days don\'t break streaks.</string>
+    <string name="plan_rest">Plan rest</string>
+    <string name="plan_rest_for">Plan rest for %s</string>
+    <string name="rest_all_habits">All habits</string>
+    <string name="rest_cancel">Cancel rest</string>
+    <string name="rest_end_now">End rest now</string>
+    <string name="rest_cancel_named">Cancel rest, %1$s, %2$s</string>
+    <string name="rest_end_named">End rest now, %1$s, %2$s</string>
+    <string name="rest_picker_title">Choose rest days</string>
+    <string name="rest_picker_note">Rest can start today or later. Days already past can\'t be excused.</string>
+    <string name="rest_ongoing">Resting now</string>
+    <string name="day_sheet_locked">Older than 7 days, so this day is read-only.</string>
+    <string name="day_cell_description">%1$s: %2$s</string>
+    <string name="day_cell_scored">%d percent kept</string>
+    <string name="day_cell_rest">rest day</string>
+    <string name="day_cell_future">still to come</string>
+    <string name="day_cell_none">nothing due</string>
+    <string name="day_cell_today">today</string>
+
+    <!-- Habit detail -->
+    <string name="edit">Edit</string>
+    <string name="habit_missing">This habit no longer exists.</string>
+    <string name="stat_current">Current</string>
+    <string name="stat_best">Best</string>
+    <string name="stat_rate30">Last 30 days</string>
+    <string name="stat_rate_year">Last year</string>
+    <string name="stat_total">Total</string>
+    <string name="stat_none">–</string>
+    <string name="percent">%d%%</string>
+    <plurals name="stat_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="stat_weeks">
+        <item quantity="one">%d week</item>
+        <item quantity="other">%d weeks</item>
+    </plurals>
+    <string name="total_minutes">%d min</string>
+    <string name="total_hours">%1$d h %2$d min</string>
+    <string name="total_units">%1$d %2$s</string>
+    <string name="past_year">The past year</string>
+    <string name="archived_on">Archived on %s</string>
 </resources>

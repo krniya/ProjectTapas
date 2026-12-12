@@ -15,7 +15,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -28,31 +27,16 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.tapas.R
+import app.tapas.domain.HeatDay
+import app.tapas.domain.HeatKind
+import app.tapas.domain.HeatWeek
 import app.tapas.ui.theme.TapasTheme
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
-/** One day in a heatmap. [fraction] is 0–1 progress; it's ignored unless [kind] is [HeatKind.Scored]. */
-@Immutable
-data class HeatDay(
-    val date: LocalDate,
-    val kind: HeatKind,
-    val fraction: Float = 0f,
-    val isToday: Boolean = false,
-)
-
-enum class HeatKind { Scored, Rest, Future, Outside }
-
-/** One column: seven slots in week order. A null slot falls outside the displayed range. */
-@Immutable
-data class HeatWeek(val start: LocalDate, val days: List<HeatDay?>) {
-    init {
-        require(days.size == 7) { "A week has seven slots" }
-    }
-}
-
 fun HeatDay?.toLook(): BeadLook = when (this?.kind) {
-    null, HeatKind.Outside -> BeadLook.Blank
+    null -> BeadLook.Blank
+    HeatKind.Outside -> BeadLook.Empty
     HeatKind.Future -> BeadLook.Future
     HeatKind.Rest -> BeadLook.Rest
     HeatKind.Scored -> BeadLook.Level(heatLevel(fraction))

@@ -2,6 +2,7 @@ package app.tapas.ui.today
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,6 +36,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import app.tapas.ui.log.AmountDialog
+import app.tapas.ui.log.HabitItemRow
+import app.tapas.ui.log.LogActions
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -52,7 +57,7 @@ import app.tapas.domain.DayPlan
 import app.tapas.domain.Frequency
 import app.tapas.domain.GoalType
 import app.tapas.domain.StreakUnit
-import app.tapas.ui.components.CompletionBead
+import app.tapas.ui.components.BeadHeatmap
 import app.tapas.ui.components.DayHeader
 import app.tapas.ui.components.HabitDivider
 import app.tapas.ui.components.HabitRow
@@ -75,6 +80,8 @@ fun TodayRoute(
     onAddHabit: () -> Unit,
     onOpenHabit: (Long) -> Unit,
     onManage: () -> Unit,
+    onOpenHistory: () -> Unit,
+    bottomBar: @Composable () -> Unit,
 ) {
     val vm = tapasViewModel { TodayViewModel(it.habits, it.settings, it.dayTicker.today) }
     val state by vm.state.collectAsStateWithLifecycle()
@@ -84,13 +91,17 @@ fun TodayRoute(
             onPrevious = vm::previousDay,
             onNext = vm::nextDay,
             onToday = vm::goToToday,
-            onChecked = { item, checked -> vm.setChecked(item.habit.id, item.date, checked) },
-            onStep = { item, up -> vm.step(item.habit.id, item.habit.goalType, item.date, up) },
-            onSetAmount = { item, amount -> vm.setAmount(item.habit.id, item.habit.goalType, item.date, amount) },
+            log = LogActions(
+                onChecked = { item, checked -> vm.setChecked(item.habit.id, item.date, checked) },
+                onStep = { item, up -> vm.step(item.habit.id, item.habit.goalType, item.date, up) },
+                onSetAmount = { item, amount -> vm.setAmount(item.habit.id, item.habit.goalType, item.date, amount) },
+                onOpenHabit = onOpenHabit,
+            ),
             onAddHabit = onAddHabit,
-            onOpenHabit = onOpenHabit,
             onManage = onManage,
+            onOpenHistory = onOpenHistory,
         ),
+        bottomBar = bottomBar,
     )
 }
 
@@ -98,22 +109,21 @@ data class TodayActions(
     val onPrevious: () -> Unit = {},
     val onNext: () -> Unit = {},
     val onToday: () -> Unit = {},
-    val onChecked: (DayItem, Boolean) -> Unit = { _, _ -> },
-    val onStep: (DayItem, Boolean) -> Unit = { _, _ -> },
-    val onSetAmount: (DayItem, Int) -> Unit = { _, _ -> },
+    val log: LogActions = LogActions(),
     val onAddHabit: () -> Unit = {},
-    val onOpenHabit: (Long) -> Unit = {},
     val onManage: () -> Unit = {},
+    val onOpenHistory: () -> Unit = {},
 )
 
 @Composable
-fun TodayScreen(state: TodayUiState, actions: TodayActions) {
+fun TodayScreen(state: TodayUiState, actions: TodayActions, bottomBar: @Composable () -> Unit = {}) {
     var amountFor by rememberSaveable { mutableStateOf<Long?>(null) }
     var showOther by rememberSaveable { mutableStateOf(false) }
     val plan = state.plan
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
+        bottomBar = bottomBar,
         floatingActionButton = {
             if (state.hasHabits) {
                 val label = stringResource(R.string.new_habit)
@@ -164,11 +174,12 @@ fun TodayScreen(state: TodayUiState, actions: TodayActions) {
                         Text(stringResource(R.string.kept_of, plan.kept, plan.due.size), style = MaterialTheme.typography.titleSmall)
                     }
                 }
+                item(key = "recent") { RecentStrip(state, actions.onOpenHistory) }
                 item(key = "due") {
                     HabitSheet(Modifier.padding(top = 20.dp).animateContentSize()) {
                         plan.due.forEachIndexed { i, item ->
                             if (i > 0) HabitDivider()
-                            HabitItemRow(item, state.today, actions) { amountFor = item.habit.id }
+                            HabitItemRow(item, state.today, actions.log) { amountFor = item.habit.id }
                         }
                     }
                 }
@@ -198,7 +209,7 @@ fun TodayScreen(state: TodayUiState, actions: TodayActions) {
                         HabitSheet {
                             plan.other.forEachIndexed { i, item ->
                                 if (i > 0) HabitDivider()
-                                HabitItemRow(item, state.today, actions) { amountFor = item.habit.id }
+                                HabitItemRow(item, state.today, actions.log) { amountFor = item.habit.id }
                             }
                         }
                     }
@@ -210,7 +221,7 @@ fun TodayScreen(state: TodayUiState, actions: TodayActions) {
     val editing = (plan?.due.orEmpty() + plan?.other.orEmpty()).firstOrNull { it.habit.id == amountFor }
     if (editing != null) {
         AmountDialog(editing, onDismiss = { amountFor = null }) { amount ->
-            actions.onSetAmount(editing, amount)
+            actions.log.onSetAmount(editing, amount)
             amountFor = null
         }
     }
@@ -247,80 +258,24 @@ private fun DateBar(state: TodayUiState, actions: TodayActions, showArrows: Bool
 }
 
 @Composable
-private fun HabitItemRow(item: DayItem, today: LocalDate, actions: TodayActions, onExactAmount: () -> Unit) {
-    val habit = item.habit
-    val status = statusText(item, today)
-    when (habit.goalType) {
-        GoalType.YES_NO -> HabitRow(
-            title = habit.name,
-            status = status,
-            leading = {
-                CompletionBead(
-                    checked = item.complete,
-                    onCheckedChange = { actions.onChecked(item, it) },
-                    label = stringResource(R.string.habit_checkbox, habit.name, status),
-                )
-            },
-            onOpen = { actions.onOpenHabit(habit.id) },
-            openLabel = stringResource(R.string.open_details),
+private fun RecentStrip(state: TodayUiState, onOpenHistory: () -> Unit) {
+    if (state.recent.isEmpty()) return
+    Column(
+        Modifier
+            .padding(top = 20.dp)
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(onClickLabel = stringResource(R.string.open_history), onClick = onOpenHistory)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            stringResource(R.string.recent_weeks_caption, RECENT_WEEKS),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        GoalType.COUNT, GoalType.DURATION -> {
-            val minutes = habit.goalType == GoalType.DURATION
-            val shown = if (minutes) item.value / 60 else item.value
-            val step = if (minutes) stringResource(R.string.five_minutes) else stringResource(R.string.one_unit)
-            HabitRow(
-                title = habit.name,
-                status = status,
-                leading = {
-                    val exact = stringResource(R.string.set_exact_value) + ", " + habit.name + ", " + status
-                    IconButton(onClick = onExactAmount, modifier = Modifier.size(48.dp).semantics(mergeDescendants = true) { contentDescription = exact }) {
-                        ProgressBead(item.progress, shown.toString())
-                    }
-                },
-                onOpen = { actions.onOpenHabit(habit.id) },
-                openLabel = stringResource(R.string.open_details),
-                trailing = {
-                    Stepper(
-                        onDecrement = { actions.onStep(item, false) },
-                        onIncrement = { actions.onStep(item, true) },
-                        decrementLabel = stringResource(R.string.remove_amount, step) + ", " + habit.name,
-                        incrementLabel = stringResource(R.string.add_amount, step) + ", " + habit.name,
-                        decrementEnabled = item.value > 0,
-                    )
-                },
-            )
-        }
+        BeadHeatmap(state.recent)
     }
 }
-
-@Composable
-private fun statusText(item: DayItem, today: LocalDate): String {
-    val habit = item.habit
-    if (item.resting) return stringResource(R.string.resting)
-    val amount = when (habit.goalType) {
-        GoalType.YES_NO -> null
-        GoalType.COUNT -> stringResource(R.string.count_progress, item.value, item.target, habit.unit ?: stringResource(R.string.count_unit_default))
-        GoalType.DURATION -> stringResource(R.string.minutes_progress, item.value / 60, item.target / 60)
-    }
-    val weekly = habit.scheduleFrequency() is Frequency.TimesPerWeek
-    val base = when {
-        weekly -> stringResource(R.string.week_progress, item.weekDone, item.weekTarget)
-        amount != null -> amount
-        item.complete -> stringResource(R.string.kept)
-        item.date == today -> stringResource(R.string.not_yet)
-        else -> stringResource(R.string.not_kept)
-    }
-    val streak = item.streak.current
-    if (streak < 2) return if (weekly && amount != null) stringResource(R.string.with_streak, amount, base) else base
-    val streakText = if (item.streak.unit == StreakUnit.WEEKS) {
-        pluralStringResource(R.plurals.streak_weeks, streak, streak)
-    } else {
-        pluralStringResource(R.plurals.streak_days, streak, streak)
-    }
-    return if (habit.goalType == GoalType.YES_NO && !weekly) streakText else stringResource(R.string.with_streak, base, streakText)
-}
-
-private fun app.tapas.domain.Habit.scheduleFrequency() = currentSchedule.frequency
 
 @Composable
 private fun EmptyState(onAdd: () -> Unit) {
@@ -347,29 +302,6 @@ private fun EmptyState(onAdd: () -> Unit) {
     }
 }
 
-@Composable
-private fun AmountDialog(item: DayItem, onDismiss: () -> Unit, onSave: (Int) -> Unit) {
-    val minutes = item.habit.goalType == GoalType.DURATION
-    var text by rememberSaveable { mutableStateOf((if (minutes) item.value / 60 else item.value).toString()) }
-    val parsed = text.toIntOrNull()?.takeIf { it in 0..99_999 }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(item.habit.name) },
-        text = {
-            OutlinedTextField(
-                value = text,
-                onValueChange = { text = it.filter(Char::isDigit).take(5) },
-                label = { Text(stringResource(if (minutes) R.string.value_dialog_minutes else R.string.value_dialog_amount)) },
-                singleLine = true,
-                isError = parsed == null,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            )
-        },
-        confirmButton = { TextButton(onClick = { parsed?.let(onSave) }, enabled = parsed != null) { Text(stringResource(R.string.save)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
-    )
-}
-
 // --- Previews ----------------------------------------------------------------------------
 
 internal fun previewState(): TodayUiState {
@@ -387,7 +319,7 @@ internal fun previewState(): TodayUiState {
         4L to mapOf(today.minusDays(2) to 1),
     )
     val plan = app.tapas.domain.DayPlanner.plan(habits, logs, emptyList(), today, today, java.time.DayOfWeek.MONDAY)
-    return TodayUiState(loading = false, today = today, plan = plan, hasHabits = true)
+    return TodayUiState(loading = false, today = today, plan = plan, hasHabits = true, recent = app.tapas.ui.components.sampleHeatWeeks())
 }
 
 private fun previewHabit(id: Long, name: String, type: GoalType, f: Frequency, target: Int, unit: String? = null) =

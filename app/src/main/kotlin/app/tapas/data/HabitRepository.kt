@@ -4,12 +4,15 @@ import androidx.room.withTransaction
 import app.tapas.core.time.TimeSource
 import app.tapas.data.db.EntryEntity
 import app.tapas.data.db.HabitEntity
+import app.tapas.data.db.RestPeriodEntity
 import app.tapas.data.db.TapasDatabase
 import app.tapas.domain.Frequency
 import app.tapas.domain.GoalType
 import app.tapas.domain.Habit
 import app.tapas.domain.HabitLog
+import app.tapas.domain.RestCancel
 import app.tapas.domain.RestPeriod
+import app.tapas.domain.canPlanRest
 import app.tapas.domain.Schedule
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -33,6 +36,7 @@ class HabitRepository(
     private val entries = db.entryDao()
 
     val activeHabits: Flow<List<Habit>> = habits.observeActive().map { list -> list.map { it.toDomain() } }
+    val allHabits: Flow<List<Habit>> = habits.observeAll().map { list -> list.map { it.toDomain() } }
     val archivedHabits: Flow<List<Habit>> = habits.observeArchived().map { list -> list.map { it.toDomain() } }
 
     /** Every logged value, grouped by habit. Small enough to hold whole for years of use. */
@@ -97,6 +101,26 @@ class HabitRepository(
     suspend fun adjust(habitId: Long, date: LocalDate, delta: Int) = db.withTransaction {
         val current = entries.get(habitId, date.toDay())?.value ?: 0
         setValue(habitId, date, (current + delta).coerceAtLeast(0))
+    }
+
+    /**
+     * Plans rest from [start] to [end] for one habit, or all when [habitId] is null.
+     * Returns false (and stores nothing) if it would start in the past (SPEC §2.3).
+     */
+    suspend fun planRest(habitId: Long?, start: LocalDate, end: LocalDate, reason: String? = null): Boolean {
+        if (!canPlanRest(start, time.today()) || end.isBefore(start)) return false
+        db.restDao().insert(RestPeriodEntity(habitId = habitId, startDate = start.toDay(), endDate = end.toDay(), reason = reason?.trim()?.ifEmpty { null }))
+        return true
+    }
+
+    /** Cancels rest without touching days already rested: see [RestCancel]. */
+    suspend fun cancelRest(id: Long) = db.withTransaction {
+        val rest = db.restDao().get(id)?.toDomain() ?: return@withTransaction
+        when (val change = RestCancel.of(rest, time.today())) {
+            RestCancel.Delete -> db.restDao().delete(id)
+            is RestCancel.EndOn -> db.restDao().setEnd(id, change.date.toDay())
+            RestCancel.Keep -> Unit
+        }
     }
 
     suspend fun archive(id: Long) = habits.setArchivedOn(id, time.today().toDay())
