@@ -12,12 +12,12 @@ import app.tapas.ui.components.TopLevelDestination
 import app.tapas.ui.detail.HabitDetailRoute
 import app.tapas.ui.editor.HabitEditorRoute
 import app.tapas.ui.history.HistoryRoute
+import app.tapas.ui.insights.InsightsRoute
 import app.tapas.ui.manage.ManageHabitsRoute
 import app.tapas.ui.settings.SettingsRoute
 import app.tapas.ui.today.TodayRoute
 
-/** Top-level tabs available so far; Insights joins in phase 4. */
-private val Tabs = listOf(TopLevelDestination.Today, TopLevelDestination.History)
+private val Tabs = TopLevelDestination.entries
 
 @Composable
 fun MainNavigation() {
@@ -26,7 +26,11 @@ fun MainNavigation() {
         if (backStack.size > 1) backStack.removeLastOrNull()
     }
     fun selectTab(dest: TopLevelDestination) {
-        val key: NavKey = if (dest == TopLevelDestination.History) HistoryKey else TodayKey
+        val key: NavKey = when (dest) {
+            TopLevelDestination.Today -> TodayKey
+            TopLevelDestination.History -> HistoryKey
+            TopLevelDestination.Insights -> InsightsKey
+        }
         if (backStack.lastOrNull() == key) return
         backStack.clear()
         backStack.add(TodayKey)
@@ -56,6 +60,9 @@ fun MainNavigation() {
             }
             entry<HistoryKey> {
                 HistoryRoute(onOpenHabit = openHabit, bottomBar = { bottomBar(TopLevelDestination.History) })
+            }
+            entry<InsightsKey> {
+                InsightsRoute(bottomBar = { bottomBar(TopLevelDestination.Insights) })
             }
             entry<DetailKey> { key ->
                 HabitDetailRoute(key.habitId, onBack = ::back, onEdit = { backStack.add(EditorKey(key.habitId)) })

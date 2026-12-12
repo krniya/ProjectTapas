@@ -15,3 +15,5 @@ import kotlinx.serialization.Serializable
 @Serializable data object ManageKey : NavKey
 
 @Serializable data object SettingsKey : NavKey
+
+@Serializable data object InsightsKey : NavKey

@@ -28,16 +28,28 @@ object Stats {
         total = log.filterKeys { !it.isAfter(today) }.values.sumOf { it.toLong() },
     )
 
-    fun rate(habit: Habit, log: HabitLog, rests: List<RestPeriod>, from: LocalDate, today: LocalDate, weekStart: DayOfWeek): Float? {
-        val weekly = (habit.scheduleOn(today) ?: habit.currentSchedule).frequency.countsWeeks
-        return if (weekly) weeklyRate(habit, log, rests, from, today, weekStart) else dailyRate(habit, log, rests, from, today)
+    fun rate(habit: Habit, log: HabitLog, rests: List<RestPeriod>, from: LocalDate, today: LocalDate, weekStart: DayOfWeek): Float? =
+        rateBetween(habit, log, rests, from, today, today, weekStart)
+
+    /** The completion rate over [from]..[to], judged as of [today] (later days don't count yet). */
+    fun rateBetween(habit: Habit, log: HabitLog, rests: List<RestPeriod>, from: LocalDate, to: LocalDate, today: LocalDate, weekStart: DayOfWeek): Float? {
+        val end = minOf(to, today)
+        if (end.isBefore(from)) return null
+        val weekly = (habit.scheduleOn(end) ?: habit.currentSchedule).frequency.countsWeeks
+        return if (weekly) weeklyRate(habit, log, rests, from, end, today, weekStart) else dailyRate(habit, log, rests, from, end, today)
     }
 
-    private fun dailyRate(habit: Habit, log: HabitLog, rests: List<RestPeriod>, from: LocalDate, today: LocalDate): Float? {
+    /** Sum of logged values over [from]..[to], ignoring anything after [today]. */
+    fun totalBetween(log: HabitLog, from: LocalDate, to: LocalDate, today: LocalDate): Long {
+        val end = minOf(to, today)
+        return log.filterKeys { !it.isBefore(from) && !it.isAfter(end) }.values.sumOf { it.toLong() }
+    }
+
+    private fun dailyRate(habit: Habit, log: HabitLog, rests: List<RestPeriod>, from: LocalDate, end: LocalDate, today: LocalDate): Float? {
         var due = 0
         var done = 0
         var day = maxOf(from, habit.createdOn)
-        while (!day.isAfter(today)) {
+        while (!day.isAfter(end)) {
             val schedule = habit.scheduleOn(day)
             if (schedule != null && habit.isDueOn(day) && rests.none { it.covers(day, habit.id) }) {
                 val complete = (log[day] ?: 0) >= schedule.target
@@ -51,12 +63,13 @@ object Stats {
         return if (due == 0) null else done.toFloat() / due
     }
 
-    private fun weeklyRate(habit: Habit, log: HabitLog, rests: List<RestPeriod>, from: LocalDate, today: LocalDate, weekStart: DayOfWeek): Float? {
+    private fun weeklyRate(habit: Habit, log: HabitLog, rests: List<RestPeriod>, from: LocalDate, end: LocalDate, today: LocalDate, weekStart: DayOfWeek): Float? {
         val currentWeek = weekStartOf(today, weekStart)
+        val lastWeek = weekStartOf(end, weekStart)
         var counted = 0
         var met = 0
         var week = weekStartOf(maxOf(from, habit.createdOn), weekStart)
-        while (!week.isAfter(currentWeek)) {
+        while (!week.isAfter(lastWeek)) {
             val schedule = habit.scheduleOn(minOf(week.plusDays(6), today))
             val frequency = schedule?.frequency
             if (frequency is Frequency.TimesPerWeek) {
