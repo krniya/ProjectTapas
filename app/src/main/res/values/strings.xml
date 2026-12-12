@@ -178,4 +178,142 @@
     <string name="total_units">%1$d %2$s</string>
     <string name="past_year">The past year</string>
     <string name="archived_on">Archived on %s</string>
+
+    <!-- Phase 3: notifications and timers -->
+    <string name="channel_reminders">Habit reminders</string>
+    <string name="channel_summary">Evening summary</string>
+    <string name="channel_timer">Running timer</string>
+    <string name="channel_timer_done">Timer goal reached</string>
+    <string name="notif_not_yet">Not done yet today</string>
+    <string name="notif_action_done">Done</string>
+    <string name="notif_action_add_one">Add one</string>
+    <string name="notif_action_start_timer">Start timer</string>
+    <plurals name="notif_summary_title">
+        <item quantity="one">%d habit still open today</item>
+        <item quantity="other">%d habits still open today</item>
+    </plurals>
+    <string name="notif_timer_goal">Goal: %d min today</string>
+    <string name="notif_target_reached">%s: goal reached</string>
+    <string name="notif_target_reached_body">%d minutes done today. The timer keeps running until you pause it.</string>
+    <string name="timer_resume">Start</string>
+    <string name="timer_saved">%1$s paused, %2$d min saved</string>
+    <string name="minutes_running">%1$s of %2$d min, running</string>
+    <string name="start_timer_named">Start timer, %s</string>
+    <string name="pause_timer_named">Pause timer and save, %s</string>
+
+    <!-- Reminders in the editor -->
+    <string name="section_reminders">Reminders</string>
+    <string name="reminders_none">No reminders. Add a time to get a nudge on days this habit is due.</string>
+    <string name="add_reminder">Add reminder</string>
+    <string name="remove_reminder">Remove reminder at %s</string>
+    <string name="reminder_note">Reminders stay quiet once the habit is done, on rest days and on days it isn\'t due.</string>
+    <string name="pick_time">Pick a time</string>
+    <string name="notifications_off">Notifications are off for Tapas, so reminders won\'t appear.</string>
+    <string name="open_notification_settings">Turn on</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_week_start">Week starts on</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="evening_summary">Evening summary</string>
+    <string name="evening_summary_desc">One note at %s listing anything still open. Stays quiet when the day is done.</string>
+    <string name="evening_summary_time">Change time</string>
+    <string name="settings_habits">Your habits</string>
+    <string name="settings_habits_desc">Reorder, archive and restore</string>
+
+    <!-- Phase 4: insights -->
+    <string name="insights_title">Insights</string>
+    <string name="view_week">Week</string>
+    <string name="this_week">This week</string>
+    <string name="last_week">Last week</string>
+    <string name="previous_week">Previous week</string>
+    <string name="next_week">Next week</string>
+    <string name="previous_week_noun">last week</string>
+    <string name="previous_month_noun">last month</string>
+    <string name="of_habits_kept">of habits kept</string>
+    <plurals name="delta_up">
+        <item quantity="one">Up %1$d point from %2$s</item>
+        <item quantity="other">Up %1$d points from %2$s</item>
+    </plurals>
+    <plurals name="delta_down">
+        <item quantity="one">Down %1$d point from %2$s</item>
+        <item quantity="other">Down %1$d points from %2$s</item>
+    </plurals>
+    <string name="delta_same">The same as %s</string>
+    <string name="nothing_judged_yet">Nothing to judge yet in this period.</string>
+    <string name="best_day">Best day: %1$s, %2$d%%</string>
+    <string name="hardest_day">Hardest day: %1$s, %2$d%%</string>
+    <string name="by_habit">By habit</string>
+    <string name="points_up">+%d points</string>
+    <string name="points_down">−%d points</string>
+    <string name="points_same">No change</string>
+    <plurals name="days_kept_total">
+        <item quantity="one">%d day kept</item>
+        <item quantity="other">%d days kept</item>
+    </plurals>
+    <string name="trends">Trends</string>
+    <string name="all_habits_overall">All habits</string>
+    <string name="by_week">By week</string>
+    <string name="by_month">By month</string>
+    <string name="trend_overall_week">Share of habits kept, each week</string>
+    <string name="trend_overall_month">Share of habits kept, each month</string>
+    <string name="trend_rate_week">How often %s was kept, each week</string>
+    <string name="trend_rate_month">How often %s was kept, each month</string>
+    <string name="trend_minutes_week">Hours of %s, each week</string>
+    <string name="trend_minutes_month">Hours of %s, each month</string>
+    <string name="trend_units_week">%1$s of %2$s, each week</string>
+    <string name="trend_units_month">%1$s of %2$s, each month</string>
+    <string name="nothing_logged">nothing logged</string>
+    <string name="week_of">Week of %s</string>
+
+    <!-- Phase 5: backup, about, welcome -->
+    <string name="ok">OK</string>
+    <string name="backup_section">Backup</string>
+    <string name="backup_explainer">Tapas keeps everything on this phone and never uploads it. Save a backup file somewhere safe, like a USB drive or a folder you sync yourself.</string>
+    <string name="backup_export">Save a backup file</string>
+    <string name="backup_export_desc">Every habit, entry, rest day and setting, as one file</string>
+    <string name="backup_restore">Restore from a file</string>
+    <string name="backup_restore_desc">Replaces what\'s on this phone, after you confirm</string>
+    <string name="backup_working">Working…</string>
+    <plurals name="backup_exported">
+        <item quantity="one">Backup saved with %d habit.</item>
+        <item quantity="other">Backup saved with %d habits.</item>
+    </plurals>
+    <plurals name="backup_restored">
+        <item quantity="one">Restored %d habit.</item>
+        <item quantity="other">Restored %d habits.</item>
+    </plurals>
+    <string name="restore_title">Replace everything?</string>
+    <string name="restore_body">This file has %1$s and %2$s, starting %3$s. Everything currently in Tapas will be replaced by it. This can\'t be undone, so save a backup first if you might want today\'s data.</string>
+    <plurals name="restore_habits">
+        <item quantity="one">%d habit</item>
+        <item quantity="other">%d habits</item>
+    </plurals>
+    <plurals name="restore_entries">
+        <item quantity="one">%d entry</item>
+        <item quantity="other">%d entries</item>
+    </plurals>
+    <string name="restore_confirm">Replace</string>
+    <string name="backup_failed_title">Can\'t use this file</string>
+    <string name="backup_not_json">This isn\'t a Tapas backup: the file couldn\'t be read as one. Nothing was changed.</string>
+    <string name="backup_not_tapas">This file wasn\'t made by Tapas. Nothing was changed.</string>
+    <string name="backup_too_new">This backup comes from a newer version of Tapas. Update the app, then try again. Nothing was changed.</string>
+    <string name="backup_broken">This backup is damaged (%s). Nothing was changed.</string>
+    <string name="backup_io_failed">The file couldn\'t be read or written (%s). Nothing was changed.</string>
+    <string name="about_section">About</string>
+    <string name="about_version">Tapas %s</string>
+    <string name="about_privacy">Works fully offline. No account, no analytics, no internet access.</string>
+    <string name="about_licences">Licences</string>
+    <string name="about_licences_desc">Fonts and open-source software</string>
+    <string name="licences_intro">Tapas uses the Gotu and Hanken Grotesk typefaces under the SIL Open Font License, and Android Jetpack, Kotlin and Reorderable libraries under the Apache License 2.0.</string>
+    <string name="welcome_title">Tapas</string>
+    <string name="welcome_lead">Disciplined effort, counted one bead at a time.</string>
+    <string name="welcome_point_1">Mark each day\'s practice. Streaks are strict, and today never counts against you until it\'s over.</string>
+    <string name="welcome_point_2">Plan rest days ahead for illness or travel. They don\'t break a streak.</string>
+    <string name="welcome_point_3">Everything stays on this phone. No account, no internet.</string>
+    <string name="welcome_begin">Begin</string>
 </resources>

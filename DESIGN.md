@@ -26,7 +26,8 @@ Code: `ui/theme/Color.kt`. Tapas-only tokens via `TapasTheme.colors`.
 | Muted | `#55607A` | `#A3ABC2` | Secondary text (≥ 5.6:1 on ground) |
 | Hairline | `#E3E6EE` | `#262E4A` | Row dividers only |
 | Primary (indigo) | `#1C2A5C` | `#C3D0F5` | Kept beads, checks, progress arcs |
-| Turmeric | `#E0A21B` | `#F0B83A` | Guru bead, rest ring, running timer. Never text on ground |
+| Turmeric | `#E0A21B` | `#F0B83A` | Guru bead, running timer. Never text on ground |
+| Turmeric deep | `#A86F00` | (`#F0B83A`) | Rest rings in light mode, deep enough for 3:1 as a graphic |
 | Madder | `#A8322D` | `#F2A69F` | Errors and destructive actions only |
 
 **Heat ramp** (levels 0 to 4, SPEC §2.4 buckets: none, ≤25%, ≤50%, <100%, 100%):
@@ -108,6 +109,7 @@ Each has light, dark and 200%-font previews (`@ThemePreviews`).
   "Remove a glass", the strand reads "Today: 2 of 4 habits kept, 1 in progress", and heatmap
   weeks read "Week of 4 August: 5 of 7 days fully kept, average 72 percent, 0 rest days".
 - Layouts are checked at 200% font scale.
+- `ContrastTest` enforces these ratios for every text pair and every information-carrying graphic in both themes, so a palette edit that breaks them fails the build.
 
 ## Do and don't
 

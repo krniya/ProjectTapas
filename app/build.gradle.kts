@@ -19,8 +19,13 @@ android {
 
   buildTypes {
     release {
-      isMinifyEnabled = false
+      // R8: shrink, optimise and obfuscate; drop unused resources.
+      isMinifyEnabled = true
+      isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+      // Signed with the debug key so the release build can be installed locally for testing.
+      // Replace with your own keystore (signingConfigs) before publishing anywhere.
+      signingConfig = signingConfigs.getByName("debug")
     }
   }
   compileOptions {
@@ -106,6 +111,9 @@ dependencies {
   implementation(libs.androidx.room.ktx)
   ksp(libs.androidx.room.compiler)
   implementation(libs.androidx.datastore.preferences)
+
+  // Backup files
+  implementation(libs.kotlinx.serialization.json)
 
   // Drag-to-reorder
   implementation(libs.reorderable)

@@ -28,6 +28,12 @@ import app.tapas.ui.components.CompletionBead
 import app.tapas.ui.components.HabitRow
 import app.tapas.ui.components.ProgressBead
 import app.tapas.ui.components.Stepper
+import app.tapas.ui.components.InkPillButton
+import app.tapas.ui.components.TapasIcons
+import app.tapas.data.RunningTimer
+import app.tapas.domain.TimerRules
+import app.tapas.ui.formatClock
+import app.tapas.ui.rememberTickingNow
 import java.time.LocalDate
 
 /** Callbacks for logging from any screen that shows habit rows. */
@@ -36,6 +42,8 @@ data class LogActions(
     val onStep: (DayItem, Boolean) -> Unit = { _, _ -> },
     val onSetAmount: (DayItem, Int) -> Unit = { _, _ -> },
     val onOpenHabit: (Long) -> Unit = {},
+    /** Start or pause this habit's timer; null where timers aren't offered. */
+    val onTimer: ((DayItem) -> Unit)? = null,
 )
 
 /**
@@ -43,9 +51,25 @@ data class LogActions(
  * recorded value without any control that could change it.
  */
 @Composable
-fun HabitItemRow(item: DayItem, today: LocalDate, actions: LogActions, readOnly: Boolean = false, onExactAmount: () -> Unit) {
+fun HabitItemRow(
+    item: DayItem,
+    today: LocalDate,
+    actions: LogActions,
+    readOnly: Boolean = false,
+    timer: RunningTimer? = null,
+    onExactAmount: () -> Unit,
+) {
     val habit = item.habit
-    val status = statusText(item, today)
+    // A running timer for this row: show today's total live, without waiting for a save.
+    val live = timer != null && timer.habitId == habit.id && timer.startedOn == item.date
+    val now = rememberTickingNow(live)
+    val liveSeconds = if (live) TimerRules.elapsedSeconds(timer!!.startedAt, now) else 0L
+    val totalSeconds = item.value + liveSeconds
+    val status = if (live) {
+        stringResource(R.string.minutes_running, formatClock(totalSeconds), item.target / 60)
+    } else {
+        statusText(item, today)
+    }
     when (habit.goalType) {
         GoalType.YES_NO -> HabitRow(
             title = habit.name,
@@ -63,24 +87,36 @@ fun HabitItemRow(item: DayItem, today: LocalDate, actions: LogActions, readOnly:
         )
         GoalType.COUNT, GoalType.DURATION -> {
             val minutes = habit.goalType == GoalType.DURATION
-            val shown = if (minutes) item.value / 60 else item.value
+            val shown = if (minutes) (totalSeconds / 60).toInt() else item.value
+            val progress = if (live) (totalSeconds.toFloat() / item.target).coerceIn(0f, 1f) else item.progress
+            val timerHere = minutes && !readOnly && item.date == today && actions.onTimer != null
             val step = if (minutes) stringResource(R.string.five_minutes) else stringResource(R.string.one_unit)
             HabitRow(
                 title = habit.name,
                 status = status,
                 leading = {
-                    if (readOnly) {
-                        ProgressBead(item.progress, shown.toString())
+                    if (readOnly || live) {
+                        ProgressBead(progress, shown.toString(), running = live)
                     } else {
                         val exact = stringResource(R.string.set_exact_value) + ", " + habit.name + ", " + status
                         IconButton(onClick = onExactAmount, modifier = Modifier.size(48.dp).semantics(mergeDescendants = true) { contentDescription = exact }) {
-                            ProgressBead(item.progress, shown.toString())
+                            ProgressBead(progress, shown.toString())
                         }
                     }
                 },
                 onOpen = { actions.onOpenHabit(habit.id) },
                 openLabel = stringResource(R.string.open_details),
-                trailing = if (readOnly) null else ({
+                statusHighlighted = live,
+                trailing = if (readOnly) null else if (timerHere) ({
+                    val spoken = stringResource(if (live) R.string.pause_timer_named else R.string.start_timer_named, habit.name)
+                    InkPillButton(
+                        text = stringResource(if (live) R.string.timer_pause else R.string.timer_start),
+                        icon = if (live) TapasIcons.Pause else TapasIcons.Play,
+                        onClick = { actions.onTimer?.invoke(item) },
+                        modifier = Modifier.semantics { contentDescription = spoken },
+                        stateLabel = stringResource(if (live) R.string.timer_running else R.string.timer_paused),
+                    )
+                }) else ({
                     Stepper(
                         onDecrement = { actions.onStep(item, false) },
                         onIncrement = { actions.onStep(item, true) },

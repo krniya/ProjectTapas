@@ -17,6 +17,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.InputChip
+import androidx.compose.material3.TimePicker
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +41,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.platform.LocalContext
+import app.tapas.ui.formatMinuteOfDay
+import app.tapas.ui.rememberNotificationPermission
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -71,6 +78,8 @@ fun HabitEditorRoute(habitId: Long?, onDone: () -> Unit) {
         state = state,
         onEdit = vm::edit,
         onToggleWeekday = vm::toggleWeekday,
+        onAddReminder = vm::addReminder,
+        onRemoveReminder = vm::removeReminder,
         onSave = vm::save,
         onClose = onDone,
         onArchive = vm::archive,
@@ -84,6 +93,8 @@ fun HabitEditorScreen(
     state: EditorState,
     onEdit: ((EditorState) -> EditorState) -> Unit,
     onToggleWeekday: (DayOfWeek) -> Unit,
+    onAddReminder: (Int) -> Unit = {},
+    onRemoveReminder: (Int) -> Unit = {},
     onSave: () -> Unit,
     onClose: () -> Unit,
     onArchive: () -> Unit,
@@ -218,6 +229,8 @@ fun HabitEditorScreen(
                 Text(stringResource(R.string.schedule_change_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
 
+            RemindersSection(state.reminders, onAddReminder, onRemoveReminder)
+
             SectionTitle(R.string.preview_label)
             HabitSheet { PreviewRow(state) }
 
@@ -247,6 +260,79 @@ fun HabitEditorScreen(
             dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun RemindersSection(reminders: List<Int>, onAdd: (Int) -> Unit, onRemove: (Int) -> Unit) {
+    val context = LocalContext.current
+    val permission = rememberNotificationPermission()
+    var picking by rememberSaveable { mutableStateOf(false) }
+    SectionTitle(R.string.section_reminders)
+    if (reminders.isEmpty()) {
+        Text(stringResource(R.string.reminders_none), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    } else {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            reminders.forEach { minute ->
+                val label = formatMinuteOfDay(context, minute)
+                val remove = stringResource(R.string.remove_reminder, label)
+                InputChip(
+                    selected = false,
+                    onClick = { onRemove(minute) },
+                    label = { Text(label) },
+                    trailingIcon = { Icon(TapasIcons.Plus, contentDescription = null, modifier = Modifier.size(16.dp).rotate(45f)) },
+                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = remove },
+                )
+            }
+        }
+        Text(stringResource(R.string.reminder_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    if (reminders.isNotEmpty() && !permission.granted) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.notifications_off),
+                Modifier.weight(1f),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+            )
+            TextButton(onClick = permission.openSettings, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.open_notification_settings))
+            }
+        }
+    }
+    OutlinedButton(
+        onClick = { permission.request(); picking = true },
+        modifier = Modifier.heightIn(min = 48.dp),
+    ) {
+        Icon(TapasIcons.Plus, contentDescription = null, modifier = Modifier.size(18.dp))
+        Text(stringResource(R.string.add_reminder), Modifier.padding(start = 8.dp))
+    }
+    if (picking) {
+        TimeDialog(
+            initialMinute = 8 * 60,
+            onDismiss = { picking = false },
+            onPick = { onAdd(it); picking = false },
+        )
+    }
+}
+
+/** A Material time picker in a dialog. Respects the device's 12/24-hour setting. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TimeDialog(initialMinute: Int, onDismiss: () -> Unit, onPick: (Int) -> Unit) {
+    val context = LocalContext.current
+    val state = rememberTimePickerState(
+        initialHour = initialMinute / 60,
+        initialMinute = initialMinute % 60,
+        is24Hour = android.text.format.DateFormat.is24HourFormat(context),
+    )
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.pick_time)) },
+        text = { TimePicker(state = state) },
+        confirmButton = { TextButton(onClick = { onPick(state.hour * 60 + state.minute) }) { Text(stringResource(R.string.save)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 @Composable
@@ -302,7 +388,7 @@ private fun PreviewRow(state: EditorState) {
 private fun EditorNewPreview() = TapasTheme {
     HabitEditorScreen(
         EditorState(loading = false, name = "Water", goalType = GoalType.COUNT, unit = "glasses", frequencyKind = FrequencyKind.WEEKDAYS),
-        {}, {}, {}, {}, {}, {},
+        onEdit = {}, onToggleWeekday = {}, onSave = {}, onClose = {}, onArchive = {}, onDelete = {},
     )
 }
 
@@ -311,6 +397,6 @@ private fun EditorNewPreview() = TapasTheme {
 private fun EditorEditPreview() = TapasTheme {
     HabitEditorScreen(
         EditorState(loading = false, isNew = false, name = "Run", frequencyKind = FrequencyKind.WEEKLY, timesPerWeek = 3),
-        {}, {}, {}, {}, {}, {},
+        onEdit = {}, onToggleWeekday = {}, onSave = {}, onClose = {}, onArchive = {}, onDelete = {},
     )
 }

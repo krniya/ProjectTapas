@@ -11,6 +11,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import app.tapas.ui.welcome.WelcomeScreen
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.tapas.data.Settings
@@ -40,9 +43,16 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
                 onDispose {}
             }
+            // null while DataStore loads, so the welcome screen never flashes for returning users.
+            val welcomed by container.settings.welcomed.collectAsStateWithLifecycle(null)
+            val scope = rememberCoroutineScope()
             TapasTheme(darkTheme = dark) {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    MainNavigation()
+                    when (welcomed) {
+                        null -> Unit
+                        false -> WelcomeScreen(onBegin = { scope.launch { container.settings.setWelcomed() } })
+                        true -> MainNavigation()
+                    }
                 }
             }
         }

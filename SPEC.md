@@ -3,7 +3,7 @@
 > *Tapas (तपस्)*: Sanskrit for disciplined effort, the heat of steady practice.
 > A fully offline daily tracker for habits, counts and time.
 
-Status: **Approved v1**. Phase 1 built on branch `alpha`. Last updated 2026-12-12.
+Status: **Approved v1**. All five phases built on branch `alpha`. Last updated 2026-12-12.
 
 ---
 
@@ -54,16 +54,16 @@ Status: **Approved v1**. Phase 1 built on branch `alpha`. Last updated 2026-12-1
 - Week start (Mon/Sun) comes from settings.
 
 ### 2.5 Timers
-- One running timer at a time. Starting another asks to stop the first.
+- One running timer at a time. **Pausing saves**: the session's time is added to that day's entry immediately, and *Start* begins a new session. There's no half-saved paused state to lose. Starting another habit's timer pauses (and saves) the first and says so.
 - The timer state is a **start timestamp** persisted in DataStore, not a counting loop, so it survives process death, reboot and leaving the app.
-- An **ongoing notification** with a live chronometer has **Pause / Stop** actions. When the target is reached, the app alerts once and keeps counting.
-- When the timer stops, the elapsed time is added to the entry for the **date the timer started**. A session that crosses midnight is credited to its start day.
+- An **ongoing notification** shows a live chronometer of the day's total, with a **Pause** action. When the target is reached it alerts once and keeps counting.
+- A session is credited to the **date the timer started**. A session that crosses midnight stays with its start day. A forgotten timer logs at most **12 hours**.
 
 ### 2.6 Reminders & notifications
 - **Per-habit reminders**: one or more times, fired only on due days and skipped if already complete. They carry a **"Done" action** (Yes/No) or **"+1"** (count).
 - **Evening summary**: one notification at a time you choose, listing habits still open today. Skipped if everything is done.
 - **Running-timer notification** (§2.5).
-- Inexact alarms with a short window (`setWindow`) mean no exact-alarm permission is needed. Reminders are rescheduled on boot, time or timezone change and app update.
+- Inexact alarms (`setAndAllowWhileIdle`) mean no exact-alarm permission is needed. Each reminder fires daily and decides at fire time whether to speak. Reminders are rescheduled on boot, time or timezone change and app update.
 - Permissions: `POST_NOTIFICATIONS` (requested in context the first time you add a reminder) and `RECEIVE_BOOT_COMPLETED`.
 
 ### 2.7 Insights
@@ -76,7 +76,7 @@ Status: **Approved v1**. Phase 1 built on branch `alpha`. Last updated 2026-12-1
 - **Export**: the system file picker (SAF `CreateDocument`) writes a single versioned **JSON** file (`tapas-backup-YYYY-MM-DD.json`) containing all habits, schedules, entries, rest periods, reminders and settings.
 - **Import**: opening a file validates it fully (schema version, referential integrity) **before** touching data, shows a summary ("12 habits, 2,340 entries"), then **replaces** all data inside a single transaction after confirmation. Reminders are rescheduled.
 - Android Auto Backup is **disabled** (`allowBackup=false` plus data extraction rules) so nothing syncs to any cloud implicitly.
-- **Settings (DataStore)**: theme (system/light/dark), week start, evening summary on/off and time, haptics on/off, and a per-type notification overview.
+- **Settings (DataStore)**, from a Settings screen added in phase 3: theme (system/light/dark), week start, evening summary on/off and time, haptics on/off, and a per-type notification overview.
 
 ---
 
@@ -94,7 +94,7 @@ A bottom navigation bar with **Today · History · Insights**, and Settings reac
 | **Insights** | Segmented Week / Month with a review summary, per-habit bars and trend charts. |
 | **Rest days** | Plan a rest range (all habits or one), and list or cancel upcoming ones. |
 | **Settings** | Appearance, week start, notifications, backup & restore, manage archived habits, about/licences. |
-| **Onboarding** (first launch) | 2–3 screens: what Tapas is, create your first habit, optional notification permission. |
+| **Welcome** (first launch) | One screen: what Tapas is, strict streaks with rest, and privacy. The first habit is created from Today's empty state, and notification permission is asked in context when a feature first needs it. |
 
 Every screen gets `@Preview`s for light and dark, at default and large font scale.
 

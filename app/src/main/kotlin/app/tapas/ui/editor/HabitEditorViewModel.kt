@@ -28,6 +28,8 @@ data class EditorState(
     val frequencyKind: FrequencyKind = FrequencyKind.DAILY,
     val weekdays: Set<DayOfWeek> = setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY),
     val timesPerWeek: Int = 3,
+    /** Reminder times, minutes after midnight, sorted. */
+    val reminders: List<Int> = emptyList(),
     val showErrors: Boolean = false,
     val finished: Boolean = false,
 ) {
@@ -53,6 +55,7 @@ data class EditorState(
         unit = unit.takeIf { goalType == GoalType.COUNT },
         frequency = frequency,
         target = targetValue ?: 1,
+        reminders = reminders,
     )
 }
 
@@ -89,6 +92,7 @@ class HabitEditorViewModel(
                     },
                     weekdays = (schedule.frequency as? Frequency.Weekdays)?.days ?: EditorState().weekdays,
                     timesPerWeek = (schedule.frequency as? Frequency.TimesPerWeek)?.times ?: 3,
+                    reminders = habits.reminderMinutes(habitId),
                 )
             }
         }
@@ -99,6 +103,9 @@ class HabitEditorViewModel(
     fun toggleWeekday(day: DayOfWeek) = _state.update {
         it.copy(weekdays = if (day in it.weekdays) it.weekdays - day else it.weekdays + day)
     }
+
+    fun addReminder(minuteOfDay: Int) = _state.update { it.copy(reminders = (it.reminders + minuteOfDay).distinct().sorted()) }
+    fun removeReminder(minuteOfDay: Int) = _state.update { it.copy(reminders = it.reminders - minuteOfDay) }
 
     fun save() {
         val current = _state.value

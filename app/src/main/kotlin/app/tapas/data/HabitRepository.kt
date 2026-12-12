@@ -26,7 +26,12 @@ data class HabitDraft(
     val unit: String?,
     val frequency: Frequency,
     val target: Int,
+    /** Reminder times as minutes after local midnight. */
+    val reminders: List<Int> = emptyList(),
 )
+
+/** A reminder joined with the habit it belongs to. */
+data class Reminder(val id: Long, val habitId: Long, val minuteOfDay: Int)
 
 class HabitRepository(
     private val db: TapasDatabase,
@@ -64,6 +69,7 @@ class HabitRepository(
             ),
         )
         habits.putSchedule(Schedule(today, draft.frequency, draft.target).toEntity(id))
+        db.reminderDao().replaceForHabit(id, draft.reminders)
         id
     }
 
@@ -86,7 +92,18 @@ class HabitRepository(
             val from = maxOf(today, current.habit.createdOn.toDate())
             habits.putSchedule(Schedule(from, draft.frequency, draft.target).toEntity(id))
         }
+        db.reminderDao().replaceForHabit(id, draft.reminders)
     }
+
+    val reminders: Flow<List<Reminder>> = db.reminderDao().observeAll().map { list ->
+        list.filter { it.enabled }.map { Reminder(it.id, it.habitId, it.minuteOfDay) }
+    }
+
+    suspend fun reminder(id: Long): Reminder? = db.reminderDao().get(id)?.takeIf { it.enabled }?.let { Reminder(it.id, it.habitId, it.minuteOfDay) }
+
+    suspend fun reminderMinutes(habitId: Long): List<Int> = db.reminderDao().forHabit(habitId).map { it.minuteOfDay }
+
+    suspend fun value(habitId: Long, date: LocalDate): Int = entries.get(habitId, date.toDay())?.value ?: 0
 
     suspend fun setValue(habitId: Long, date: LocalDate, value: Int) {
         val day = date.toDay()

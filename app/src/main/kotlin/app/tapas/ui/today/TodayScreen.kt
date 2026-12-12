@@ -27,15 +27,21 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import app.tapas.ui.rememberNotificationPermission
 import androidx.compose.ui.draw.clip
 import app.tapas.ui.log.AmountDialog
 import app.tapas.ui.log.HabitItemRow
@@ -83,8 +89,14 @@ fun TodayRoute(
     onOpenHistory: () -> Unit,
     bottomBar: @Composable () -> Unit,
 ) {
-    val vm = tapasViewModel { TodayViewModel(it.habits, it.settings, it.dayTicker.today) }
+    val vm = tapasViewModel { TodayViewModel(it.habits, it.settings, it.dayTicker.today, it.timer) }
     val state by vm.state.collectAsStateWithLifecycle()
+    val permission = rememberNotificationPermission()
+    val snackbar = remember { SnackbarHostState() }
+    val context = LocalContext.current
+    LaunchedEffect(vm) {
+        vm.messages.collect { snackbar.showSnackbar(context.getString(R.string.timer_saved, it.habitName, it.minutes)) }
+    }
     TodayScreen(
         state = state,
         actions = TodayActions(
@@ -96,12 +108,18 @@ fun TodayRoute(
                 onStep = { item, up -> vm.step(item.habit.id, item.habit.goalType, item.date, up) },
                 onSetAmount = { item, amount -> vm.setAmount(item.habit.id, item.habit.goalType, item.date, amount) },
                 onOpenHabit = onOpenHabit,
+                onTimer = { item ->
+                    // The timer works without notifications; asking here is just the natural moment.
+                    if (state.timer?.habitId != item.habit.id) permission.request()
+                    vm.toggleTimer(item.habit.id, item.habit.name)
+                },
             ),
             onAddHabit = onAddHabit,
             onManage = onManage,
             onOpenHistory = onOpenHistory,
         ),
         bottomBar = bottomBar,
+        snackbar = snackbar,
     )
 }
 
@@ -116,7 +134,12 @@ data class TodayActions(
 )
 
 @Composable
-fun TodayScreen(state: TodayUiState, actions: TodayActions, bottomBar: @Composable () -> Unit = {}) {
+fun TodayScreen(
+    state: TodayUiState,
+    actions: TodayActions,
+    bottomBar: @Composable () -> Unit = {},
+    snackbar: SnackbarHostState = remember { SnackbarHostState() },
+) {
     var amountFor by rememberSaveable { mutableStateOf<Long?>(null) }
     var showOther by rememberSaveable { mutableStateOf(false) }
     val plan = state.plan
@@ -124,6 +147,7 @@ fun TodayScreen(state: TodayUiState, actions: TodayActions, bottomBar: @Composab
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = bottomBar,
+        snackbarHost = { SnackbarHost(snackbar) },
         floatingActionButton = {
             if (state.hasHabits) {
                 val label = stringResource(R.string.new_habit)
@@ -152,12 +176,13 @@ fun TodayScreen(state: TodayUiState, actions: TodayActions, bottomBar: @Composab
             item(key = "top") {
                 Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     TapasMark(Modifier.weight(1f))
-                    if (state.hasHabits) {
+                    // Always reachable: on a new phone, Settings is where "Restore from a file" lives.
+                    run {
                         FilledTonalIconButton(
                             onClick = actions.onManage,
                             modifier = Modifier.size(48.dp),
                             colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = TapasTheme.colors.beadTrack),
-                        ) { Icon(TapasIcons.Settings, contentDescription = stringResource(R.string.manage_habits)) }
+                        ) { Icon(TapasIcons.Settings, contentDescription = stringResource(R.string.settings_title)) }
                     }
                 }
             }
@@ -179,7 +204,7 @@ fun TodayScreen(state: TodayUiState, actions: TodayActions, bottomBar: @Composab
                     HabitSheet(Modifier.padding(top = 20.dp).animateContentSize()) {
                         plan.due.forEachIndexed { i, item ->
                             if (i > 0) HabitDivider()
-                            HabitItemRow(item, state.today, actions.log) { amountFor = item.habit.id }
+                            HabitItemRow(item, state.today, actions.log, timer = state.timer) { amountFor = item.habit.id }
                         }
                     }
                 }
@@ -209,7 +234,7 @@ fun TodayScreen(state: TodayUiState, actions: TodayActions, bottomBar: @Composab
                         HabitSheet {
                             plan.other.forEachIndexed { i, item ->
                                 if (i > 0) HabitDivider()
-                                HabitItemRow(item, state.today, actions.log) { amountFor = item.habit.id }
+                                HabitItemRow(item, state.today, actions.log, timer = state.timer) { amountFor = item.habit.id }
                             }
                         }
                     }
