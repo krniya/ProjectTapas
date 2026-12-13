@@ -58,6 +58,7 @@ import app.tapas.ui.log.DayLogSheet
 import app.tapas.ui.log.LogActions
 import app.tapas.ui.rest.RestPlannerDialog
 import app.tapas.ui.rest.RestSection
+import app.tapas.ui.share.ShareSheet
 import app.tapas.ui.tapasViewModel
 import app.tapas.ui.theme.TapasTheme
 import app.tapas.ui.theme.tabular
@@ -67,6 +68,7 @@ import java.time.YearMonth
 data class DetailActions(
     val onBack: () -> Unit = {},
     val onEdit: () -> Unit = {},
+    val onShare: () -> Unit = {},
     val onShiftMonth: (Long) -> Unit = {},
     val onOpenDay: (LocalDate) -> Unit = {},
     val onCloseDay: () -> Unit = {},
@@ -79,12 +81,15 @@ data class DetailActions(
 fun HabitDetailRoute(habitId: Long, onBack: () -> Unit, onEdit: () -> Unit) {
     val vm = tapasViewModel(key = "detail-$habitId") { HabitDetailViewModel(habitId, it.habits, it.settings, it.dayTicker.today) }
     val state by vm.state.collectAsStateWithLifecycle()
+    var sharing by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(state.missing) { if (state.missing) onBack() }
+    if (sharing) ShareSheet(habitId = habitId, onDismiss = { sharing = false })
     HabitDetailScreen(
         state,
         DetailActions(
             onBack = onBack,
             onEdit = onEdit,
+            onShare = { sharing = true },
             onShiftMonth = vm::shiftMonth,
             onOpenDay = vm::openDay,
             onCloseDay = vm::closeDay,
@@ -113,6 +118,7 @@ fun HabitDetailScreen(state: DetailUiState, actions: DetailActions) {
                 navigationIcon = { IconButton(onClick = actions.onBack) { Icon(TapasIcons.Back, contentDescription = stringResource(R.string.back)) } },
                 actions = {
                     if (habit != null) {
+                        IconButton(onClick = actions.onShare) { Icon(TapasIcons.Share, contentDescription = stringResource(R.string.share)) }
                         TextButton(onClick = actions.onEdit, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.edit)) }
                     }
                 },

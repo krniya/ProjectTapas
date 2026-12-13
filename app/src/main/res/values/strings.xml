@@ -330,4 +330,66 @@
     <string name="widgets_section">Home screen widgets</string>
     <string name="widget_add">Add</string>
     <string name="widget_add_named">Add the %s widget to your home screen</string>
+
+    <!-- Share cards -->
+    <string name="share">Share</string>
+    <string name="share_title">Share your practice</string>
+    <string name="share_card_kind">Card</string>
+    <string name="share_kind_streak">Streak</string>
+    <string name="share_kind_milestone">Milestone</string>
+    <string name="share_kind_week">This week</string>
+    <string name="share_habit">Habit</string>
+    <string name="share_look">Look</string>
+    <string name="share_look_indigo">Indigo</string>
+    <string name="share_look_paper">Paper</string>
+    <string name="share_look_night">Night</string>
+    <string name="share_show_name">Show habit names</string>
+    <string name="share_instagram">Share to Instagram</string>
+    <string name="share_other">Share to other apps</string>
+    <string name="share_save">Save image</string>
+    <string name="share_saved">Saved to Pictures/Tapas</string>
+    <string name="share_save_failed">Couldn\'t save the image</string>
+    <string name="share_privacy">The image is made on your phone. Nothing leaves it unless you share it.</string>
+    <string name="share_preview">Preview of the card</string>
+    <string name="share_footer">Kept with Tapas</string>
+    <string name="share_chooser">Share card</string>
+    <plurals name="share_streak_days_named">
+        <item quantity="one">%2$d day of %1$s, unbroken</item>
+        <item quantity="other">%2$d days of %1$s, unbroken</item>
+    </plurals>
+    <plurals name="share_streak_weeks_named">
+        <item quantity="one">%2$d week of %1$s, unbroken</item>
+        <item quantity="other">%2$d weeks of %1$s, unbroken</item>
+    </plurals>
+    <plurals name="share_streak_days">
+        <item quantity="one">%d day, unbroken</item>
+        <item quantity="other">%d days, unbroken</item>
+    </plurals>
+    <plurals name="share_streak_weeks">
+        <item quantity="one">%d week, unbroken</item>
+        <item quantity="other">%d weeks, unbroken</item>
+    </plurals>
+    <string name="share_since">Every day since %s</string>
+    <string name="share_streak_none">A fresh start</string>
+    <string name="share_full_mala_named">A full mala of %s</string>
+    <string name="share_full_mala">A full mala</string>
+    <plurals name="share_ring_named">
+        <item quantity="one">%2$d day of %1$s</item>
+        <item quantity="other">%2$d days of %1$s</item>
+    </plurals>
+    <plurals name="share_ring_weeks_named">
+        <item quantity="one">%2$d week of %1$s</item>
+        <item quantity="other">%2$d weeks of %1$s</item>
+    </plurals>
+    <string name="share_ring">Kept, day after day</string>
+    <string name="share_ring_past">Past the %1$d %2$s mark</string>
+    <string name="share_range">%1$s to %2$s</string>
+    <string name="share_unit_days">days</string>
+    <string name="share_unit_weeks">weeks</string>
+    <plurals name="share_week_kept">
+        <item quantity="one">%1$d of %2$d kept</item>
+        <item quantity="other">%1$d of %2$d kept</item>
+    </plurals>
+    <string name="share_week_more">and %d more</string>
+    <string name="share_habit_hidden">Habit %d</string>
 </resources>

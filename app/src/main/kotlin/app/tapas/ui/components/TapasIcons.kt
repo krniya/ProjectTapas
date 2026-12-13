@@ -49,5 +49,6 @@ object TapasIcons {
     val Insights = icon("Insights") { moveTo(3f, 17f); lineTo(9f, 11f); lineTo(13f, 15f); lineTo(21f, 7f) }
     val DragHandle = icon("DragHandle") { moveTo(5f, 9f); lineTo(19f, 9f); moveTo(5f, 15f); lineTo(19f, 15f) }
     val Back = icon("Back") { moveTo(15f, 5f); lineTo(8f, 12f); lineTo(15f, 19f) }
+    val Share = icon("Share") { circle(18f, 5.5f, 2.5f); circle(6f, 12f, 2.5f); circle(18f, 18.5f, 2.5f); moveTo(8.2f, 10.8f); lineTo(15.8f, 6.7f); moveTo(8.2f, 13.2f); lineTo(15.8f, 17.3f) }
     val Forward = icon("Forward") { moveTo(9f, 5f); lineTo(16f, 12f); lineTo(9f, 19f) }
 }

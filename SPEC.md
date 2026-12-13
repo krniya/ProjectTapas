@@ -234,3 +234,23 @@ None blocking. Defaults chosen for you, which you can change:
 2. **Edit window = today plus 7 previous days.** Rest days can be planned for today or the future only.
 3. **Timer sessions crossing midnight** credit the start date.
 4. **Import replaces** all data, with no merge.
+
+---
+
+## 9. Version 2: share cards, Train and Abilities
+Designed on the design canvas and approved on 13 December 2026. Built in this order, each phase tested on the emulator.
+
+### 9.1 Share cards (phase A)
+- Three cards, each a 1080 × 1920 image (Instagram story size), drawn on the phone with Android's Canvas:
+  - **Streak:** the current run, "Every day since …" for day habits, and the last 15 weeks as beads with today ringed.
+  - **Milestone:** a mala of 108 beads, one per day of the current run, with the guru bead. A run of exactly 108 days reads "A full mala of …". Milestones are 7, 21, 30, 50, 108 and 365 days, or 4, 12, 26 and 52 weeks.
+  - **This week:** up to six habits with a bead for each day, and "N of M kept". Today counts once it's kept.
+- Looks: Indigo, Paper and Night. Habit names can be hidden.
+- Opened from the Share button on a habit's screen. The preview is the image that gets shared.
+- Share to Instagram (shown only when it's installed), to any app through Android's share sheet, or save to Pictures/Tapas. The image goes through a read-only content URI from the app's cache; nothing is uploaded and no permission is needed.
+
+### 9.2 Train (phase B)
+Workout logging for calisthenics first: bodyweight, pull-up bar and dumbbells, with barbell and machine exercises kept in the library and shown when that equipment is added. Routines by weekday or rotation, sets with weight added, bodyweight or assisted, reps and optional RIR, rest timer, skill paths (such as dead hang to one-arm pull-up), records and sets per muscle. Ideas come from openGym, reimplemented from scratch: its AGPL code and licensed exercise media aren't used.
+
+### 9.3 Abilities (phase C)
+Six abilities (Strength, Endurance, Mobility, Focus, Vitality, Calm). Habits say which abilities they build; kept days and workouts give XP, streaks add up to half again, and rest never costs XP. Body map (muscle art from react-native-body-highlighter, MIT) and Mind map (public-domain Gray's Anatomy brain) show where effort went.
