@@ -42,3 +42,9 @@ app/src/main/kotlin/app/tapas/
   ui/           Compose screens (today, history, insights, detail, editor, settings, welcome)
   ui/components/ the Mala design system: beads, heatmap, mala strand, charts, controls
 ```
+
+## Credits
+- Fonts: Gotu and Hanken Grotesk, SIL Open Font License.
+- Muscle map (Abilities, Body): paths from [react-native-body-highlighter](https://github.com/HichamELBSI/react-native-body-highlighter) by ELABBASSI Hicham, MIT licence. The licence ships in `app/src/main/assets/maps`.
+- Brain (Abilities, Mind): "Brain diagram without text" after Gray's Anatomy, public domain, from Wikimedia Commons.
+- The exercise library and the Train features are written for Tapas. Ideas came from openGym, but none of its code or media is used.

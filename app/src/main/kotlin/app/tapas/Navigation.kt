@@ -18,6 +18,11 @@ import app.tapas.ui.manage.ManageHabitsRoute
 import app.tapas.ui.settings.BackupAndAbout
 import app.tapas.ui.settings.SettingsRoute
 import app.tapas.ui.settings.WidgetsSection
+import app.tapas.domain.abilities.Ability
+import app.tapas.ui.abilities.AbilitiesRoute
+import app.tapas.ui.abilities.AbilityDetailRoute
+import app.tapas.ui.abilities.BodyRoute
+import app.tapas.ui.abilities.MindRoute
 import app.tapas.ui.today.TodayRoute
 import app.tapas.ui.train.ExerciseDetailRoute
 import app.tapas.ui.train.ExercisesRoute
@@ -70,6 +75,7 @@ fun MainNavigation(openTab: String? = null, onTabOpened: () -> Unit = {}) {
                     onOpenHabit = openHabit,
                     onManage = { backStack.add(SettingsKey) },
                     onOpenHistory = { selectTab(TopLevelDestination.History) },
+                    onAbilities = { backStack.add(AbilitiesKey) },
                     bottomBar = { bottomBar(TopLevelDestination.Today) },
                 )
             }
@@ -85,6 +91,20 @@ fun MainNavigation(openTab: String? = null, onTabOpened: () -> Unit = {}) {
                     bottomBar = { bottomBar(TopLevelDestination.Train) },
                 )
             }
+            entry<AbilitiesKey> {
+                AbilitiesRoute(
+                    onBack = ::back,
+                    onOpen = { backStack.add(AbilityKey(it.name)) },
+                    onBody = { backStack.add(BodyKey) },
+                    onMind = { backStack.add(MindKey) },
+                )
+            }
+            entry<AbilityKey> { key ->
+                val ability = Ability.entries.firstOrNull { it.name == key.ability } ?: Ability.STRENGTH
+                AbilityDetailRoute(ability, onBack = ::back)
+            }
+            entry<BodyKey> { BodyRoute(onBack = ::back) }
+            entry<MindKey> { MindRoute(onBack = ::back) }
             entry<WorkoutKey> { key -> WorkoutRoute(key.workoutId, onClose = ::back) }
             entry<ExercisesKey> { ExercisesRoute(onBack = ::back, onOpen = { backStack.add(ExerciseKey(it)) }) }
             entry<ExerciseKey> { key -> ExerciseDetailRoute(key.exerciseId, onBack = ::back) }

@@ -189,3 +189,11 @@ data class WorkoutWithSets(
     @Relation(parentColumn = "id", entityColumn = "workoutId")
     val sets: List<WorkoutSetEntity>,
 )
+
+/** Schema v3: which abilities a habit builds (SPEC §9.3). Ability enum names. */
+@Entity(
+    tableName = "habit_ability",
+    primaryKeys = ["habitId", "ability"],
+    foreignKeys = [ForeignKey(entity = HabitEntity::class, parentColumns = ["id"], childColumns = ["habitId"], onDelete = ForeignKey.CASCADE)],
+)
+data class HabitAbilityEntity(val habitId: Long, val ability: String)

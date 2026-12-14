@@ -9,8 +9,8 @@ import kotlinx.serialization.Serializable
  */
 
 const val BACKUP_FORMAT = "tapas-backup"
-/** 2 added Train: exercises, routines, workouts and their settings. */
-const val SCHEMA_VERSION = 2
+/** 2 added Train: exercises, routines, workouts and their settings. 3 added habit abilities. */
+const val SCHEMA_VERSION = 3
 
 @Serializable
 data class BackupFile(
@@ -114,6 +114,8 @@ data class BackupHabit(
     val archivedOn: String? = null,
     val schedules: List<BackupSchedule>,
     val reminders: List<Int> = emptyList(),
+    /** Abilities the habit builds; null when never tagged, so the app keeps guessing from the name. */
+    val abilities: List<String>? = null,
 )
 
 @Serializable

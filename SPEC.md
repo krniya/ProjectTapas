@@ -261,4 +261,11 @@ Workout logging for calisthenics first: bodyweight, pull-up bar and dumbbells. I
 - **Not built yet:** plate calculator, supersets and drop sets, body-weight log and chart, a rest-timer notification while the app is closed, and CSV import from Strong, Hevy and FitNotes.
 
 ### 9.3 Abilities (phase C)
-Six abilities (Strength, Endurance, Mobility, Focus, Vitality, Calm). Habits say which abilities they build; kept days and workouts give XP, streaks add up to half again, and rest never costs XP. Body map (muscle art from react-native-body-highlighter, MIT) and Mind map (public-domain Gray's Anatomy brain) show where effort went.
+- **Six abilities:** Strength, Endurance, Mobility, Focus, Vitality and Calm.
+- **Tagging:** each habit's editor has a "Builds" row. Until the person picks, the tags follow a guess from the habit's name (Meditate builds Calm, Run builds Endurance, Read builds Focus, Water builds Vitality). A deliberately empty choice is kept as empty.
+- **XP:** a kept day gives 10 XP, shared among the habit's abilities; a partly kept day gives its share. A running streak adds 1/60 per day of the run, up to half again at 30 days. Weekly habits earn without a streak bonus. Missed days, rest days and archived habits never take XP away. A finished workout gives Strength 1 XP per 100 kg moved plus 1 per 30 s held, at most 60 a day.
+- **Levels:** level n needs 100 × n XP to reach n + 1; the overall level counts all XP at 300 × n. Progress shows as ten beads that dye in. A level reached today shows a banner.
+- **Screens:** a "Level N" chip on Today opens Abilities (overall level, six abilities with their sources, recent gains). Each ability has a detail page with its rules and gains.
+- **Body map:** front and back figures with each muscle shaded by working sets in the last 4 weeks (under 2.5 a week falling behind, 5 steady, 10 growing, 10 or more growing most), with labels pointing at each group. Art: react-native-body-highlighter, MIT, licence in `assets/maps`.
+- **Mind map:** a side view of the brain with four areas shaded by recent XP: focus and calm (Focus, Calm), movement (Strength, Endurance), memory (Focus) and balance (Mobility). It says plainly that it's a picture of effort, not a brain scan. Art: Gray's Anatomy brain diagram, public domain.
+- **Data:** Room schema v3 adds `habit_ability` by automatic migration (checked by upgrading a seeded v2 install). Backups are schema 3 and carry each habit's abilities; older files restore with the name-based guess.

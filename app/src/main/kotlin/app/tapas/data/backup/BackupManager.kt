@@ -4,7 +4,9 @@ import androidx.room.withTransaction
 import app.tapas.core.time.TimeSource
 import app.tapas.data.Settings
 import app.tapas.data.SettingsRepository
+import app.tapas.data.NO_ABILITY
 import app.tapas.data.ThemeMode
+import app.tapas.domain.abilities.Ability
 import app.tapas.data.TrainSettings
 import app.tapas.data.dayMask
 import app.tapas.data.daysOf
@@ -67,6 +69,7 @@ class BackupManager(
     suspend fun export(): String {
         val habits = db.habitDao().all()
         val reminders = db.reminderDao().all().groupBy { it.habitId }
+        val abilities = db.abilityDao().all().groupBy({ it.habitId }, { it.ability })
         val s = settings.settings.first()
         val file = BackupFile(
             format = BACKUP_FORMAT,
@@ -96,6 +99,7 @@ class BackupManager(
                         )
                     },
                     reminders = reminders[h.habit.id].orEmpty().filter { it.enabled }.map { it.minuteOfDay },
+                    abilities = abilities[h.habit.id]?.filter { it != NO_ABILITY }?.sorted(),
                 )
             },
             entries = db.entryDao().all().map { BackupEntry(it.habitId, it.date.iso(), it.value, it.note) },
@@ -195,6 +199,7 @@ class BackupManager(
                 }
             }
             h.reminders.forEach { if (it !in 0..1439) broken("habit \"${h.name}\" has a reminder at an impossible time") }
+            h.abilities?.forEach { a -> if (a !in Ability.entries.map { it.name }) broken("habit \"${h.name}\" has unknown ability $a") }
         }
         val entryKeys = HashSet<Pair<Long, String>>()
         for (e in file.entries) {
@@ -304,6 +309,7 @@ class BackupManager(
                     )
                 }
                 db.reminderDao().insertAll(h.reminders.distinct().map { ReminderEntity(habitId = h.id, minuteOfDay = it, enabled = true) })
+                h.abilities?.let { db.abilityDao().replaceForHabit(h.id, it.ifEmpty { listOf(NO_ABILITY) }) }
             }
             db.entryDao().insertAll(file.entries.map { EntryEntity(it.habitId, LocalDate.parse(it.date).day(), it.value, it.note, now) })
             restoreTrain(file.train)

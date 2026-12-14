@@ -25,3 +25,9 @@ import kotlinx.serialization.Serializable
 @Serializable data class ExerciseKey(val exerciseId: Long) : NavKey
 @Serializable data object RoutinesKey : NavKey
 @Serializable data class RoutineKey(val routineId: Long) : NavKey
+
+// Abilities (SPEC §9.3)
+@Serializable data object AbilitiesKey : NavKey
+@Serializable data class AbilityKey(val ability: String) : NavKey
+@Serializable data object BodyKey : NavKey
+@Serializable data object MindKey : NavKey

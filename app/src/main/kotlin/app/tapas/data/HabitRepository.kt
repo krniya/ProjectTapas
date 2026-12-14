@@ -28,7 +28,12 @@ data class HabitDraft(
     val target: Int,
     /** Reminder times as minutes after local midnight. */
     val reminders: List<Int> = emptyList(),
+    /** Abilities this habit builds (SPEC §9.3). */
+    val abilities: Set<app.tapas.domain.abilities.Ability> = emptySet(),
 )
+
+/** Stored when a habit is deliberately tagged with no abilities. */
+const val NO_ABILITY = "NONE"
 
 /** A reminder joined with the habit it belongs to. */
 data class Reminder(val id: Long, val habitId: Long, val minuteOfDay: Int)
@@ -70,6 +75,7 @@ class HabitRepository(
         )
         habits.putSchedule(Schedule(today, draft.frequency, draft.target).toEntity(id))
         db.reminderDao().replaceForHabit(id, draft.reminders)
+        db.abilityDao().replaceForHabit(id, abilityRows(draft.abilities))
         id
     }
 
@@ -93,7 +99,22 @@ class HabitRepository(
             habits.putSchedule(Schedule(from, draft.frequency, draft.target).toEntity(id))
         }
         db.reminderDao().replaceForHabit(id, draft.reminders)
+        db.abilityDao().replaceForHabit(id, abilityRows(draft.abilities))
     }
+
+    /** A chosen empty set is stored as NONE, so it isn't mistaken for "never tagged". */
+    private fun abilityRows(set: Set<app.tapas.domain.abilities.Ability>) = set.map { it.name }.ifEmpty { listOf(NO_ABILITY) }
+
+    /** Abilities each habit builds, by habit id. Habits never tagged are missing from the map. */
+    val abilities: Flow<Map<Long, Set<app.tapas.domain.abilities.Ability>>> = db.abilityDao().observeAll().map { rows ->
+        rows.groupBy { it.habitId }.mapValues { (_, list) ->
+            list.mapNotNull { r -> app.tapas.domain.abilities.Ability.entries.firstOrNull { it.name == r.ability } }.toSet()
+        }
+    }
+
+    suspend fun abilitiesOf(habitId: Long): Set<app.tapas.domain.abilities.Ability>? =
+        db.abilityDao().all().filter { it.habitId == habitId }.takeIf { it.isNotEmpty() }
+            ?.mapNotNull { r -> app.tapas.domain.abilities.Ability.entries.firstOrNull { it.name == r.ability } }?.toSet()
 
     val reminders: Flow<List<Reminder>> = db.reminderDao().observeAll().map { list ->
         list.filter { it.enabled }.map { Reminder(it.id, it.habitId, it.minuteOfDay) }

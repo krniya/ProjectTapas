@@ -227,3 +227,24 @@ interface TrainDao {
     @Query("DELETE FROM exercise")
     suspend fun deleteAllExercises()
 }
+
+@Dao
+interface AbilityDao {
+    @Query("SELECT * FROM habit_ability")
+    fun observeAll(): Flow<List<HabitAbilityEntity>>
+
+    @Query("SELECT * FROM habit_ability")
+    suspend fun all(): List<HabitAbilityEntity>
+
+    @Query("DELETE FROM habit_ability WHERE habitId = :habitId")
+    suspend fun deleteForHabit(habitId: Long)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertAll(rows: List<HabitAbilityEntity>)
+
+    @Transaction
+    suspend fun replaceForHabit(habitId: Long, abilities: List<String>) {
+        deleteForHabit(habitId)
+        insertAll(abilities.distinct().map { HabitAbilityEntity(habitId, it) })
+    }
+}

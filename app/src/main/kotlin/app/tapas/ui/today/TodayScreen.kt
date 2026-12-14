@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -74,6 +75,7 @@ import app.tapas.ui.components.Stepper
 import app.tapas.ui.components.TapasIcons
 import app.tapas.ui.components.TapasMark
 import app.tapas.ui.components.ThemePreviews
+import app.tapas.ui.abilities.AbilitiesViewModel
 import app.tapas.ui.tapasViewModel
 import app.tapas.ui.theme.TapasTheme
 import java.time.LocalDate
@@ -87,10 +89,13 @@ fun TodayRoute(
     onOpenHabit: (Long) -> Unit,
     onManage: () -> Unit,
     onOpenHistory: () -> Unit,
+    onAbilities: () -> Unit = {},
     bottomBar: @Composable () -> Unit,
 ) {
     val vm = tapasViewModel { TodayViewModel(it.habits, it.settings, it.dayTicker.today, it.timer) }
     val state by vm.state.collectAsStateWithLifecycle()
+    val abilities = tapasViewModel(key = "abilities") { AbilitiesViewModel(it.habits, it.train, it.settings, it.dayTicker.today) }
+    val abilityState by abilities.state.collectAsStateWithLifecycle()
     val permission = rememberNotificationPermission()
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
@@ -117,7 +122,9 @@ fun TodayRoute(
             onAddHabit = onAddHabit,
             onManage = onManage,
             onOpenHistory = onOpenHistory,
+            onAbilities = onAbilities,
         ),
+        level = abilityState.overall.level.takeIf { !abilityState.loading },
         bottomBar = bottomBar,
         snackbar = snackbar,
     )
@@ -131,12 +138,15 @@ data class TodayActions(
     val onAddHabit: () -> Unit = {},
     val onManage: () -> Unit = {},
     val onOpenHistory: () -> Unit = {},
+    val onAbilities: () -> Unit = {},
 )
 
 @Composable
 fun TodayScreen(
     state: TodayUiState,
     actions: TodayActions,
+    /** Overall ability level, shown as a chip that opens Abilities. */
+    level: Int? = null,
     bottomBar: @Composable () -> Unit = {},
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
 ) {
@@ -176,6 +186,13 @@ fun TodayScreen(
             item(key = "top") {
                 Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     TapasMark(Modifier.weight(1f))
+                    if (level != null && state.hasHabits) {
+                        androidx.compose.material3.FilledTonalButton(
+                            onClick = actions.onAbilities,
+                            modifier = Modifier.heightIn(min = 48.dp).padding(end = 8.dp),
+                            colors = androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(containerColor = TapasTheme.colors.beadTrack),
+                        ) { Text(stringResource(R.string.abilities_level_chip, level)) }
+                    }
                     // Always reachable: on a new phone, Settings is where "Restore from a file" lives.
                     run {
                         FilledTonalIconButton(
