@@ -9,7 +9,8 @@ import kotlinx.serialization.Serializable
  */
 
 const val BACKUP_FORMAT = "tapas-backup"
-const val SCHEMA_VERSION = 1
+/** 2 added Train: exercises, routines, workouts and their settings. 3 added habit abilities. */
+const val SCHEMA_VERSION = 3
 
 @Serializable
 data class BackupFile(
@@ -21,6 +22,74 @@ data class BackupFile(
     val habits: List<BackupHabit> = emptyList(),
     val entries: List<BackupEntry> = emptyList(),
     val rests: List<BackupRest> = emptyList(),
+    val train: BackupTrain = BackupTrain(),
+)
+
+@Serializable
+data class BackupTrain(
+    val bodyweightKg: Double? = null,
+    val equipment: List<String> = listOf("BODYWEIGHT", "PULLUP_BAR", "DUMBBELL"),
+    val restSeconds: Int = 90,
+    val exercises: List<BackupExercise> = emptyList(),
+    val routines: List<BackupRoutine> = emptyList(),
+    val workouts: List<BackupWorkout> = emptyList(),
+)
+
+@Serializable
+data class BackupExercise(
+    val id: Long,
+    val key: String? = null,
+    val name: String,
+    val equipment: String,
+    val primary: List<String> = emptyList(),
+    val secondary: List<String> = emptyList(),
+    val measure: String = "REPS",
+    val bodyweightShare: Float = 0f,
+    val perHand: Boolean = false,
+    val archived: Boolean = false,
+)
+
+@Serializable
+data class BackupRoutine(
+    val name: String,
+    val days: List<String> = emptyList(),
+    val items: List<BackupRoutineItem> = emptyList(),
+    val id: Long = 0,
+)
+
+@Serializable
+data class BackupRoutineItem(
+    val exerciseId: Long,
+    val sets: Int,
+    val reps: Int? = null,
+    val seconds: Int? = null,
+    val load: String,
+    val weightKg: Double = 0.0,
+    val restSeconds: Int = 90,
+)
+
+@Serializable
+data class BackupWorkout(
+    val name: String,
+    val date: String,
+    /** ISO instants. */
+    val startedAt: String,
+    val endedAt: String? = null,
+    val routineId: Long? = null,
+    val sets: List<BackupSet> = emptyList(),
+)
+
+@Serializable
+data class BackupSet(
+    val exerciseId: Long,
+    val position: Int,
+    val load: String,
+    val weightKg: Double = 0.0,
+    val reps: Int? = null,
+    val seconds: Int? = null,
+    val rir: Int? = null,
+    val warmup: Boolean = false,
+    val done: Boolean = true,
 )
 
 @Serializable
@@ -45,6 +114,8 @@ data class BackupHabit(
     val archivedOn: String? = null,
     val schedules: List<BackupSchedule>,
     val reminders: List<Int> = emptyList(),
+    /** Abilities the habit builds; null when never tagged, so the app keeps guessing from the name. */
+    val abilities: List<String>? = null,
 )
 
 @Serializable

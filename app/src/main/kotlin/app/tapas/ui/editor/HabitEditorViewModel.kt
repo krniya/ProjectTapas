@@ -6,6 +6,8 @@ import app.tapas.data.HabitDraft
 import app.tapas.data.HabitRepository
 import app.tapas.domain.Frequency
 import app.tapas.domain.GoalType
+import app.tapas.domain.abilities.Abilities
+import app.tapas.domain.abilities.Ability
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -30,10 +32,13 @@ data class EditorState(
     val timesPerWeek: Int = 3,
     /** Reminder times, minutes after midnight, sorted. */
     val reminders: List<Int> = emptyList(),
+    /** Abilities picked by hand; until then they follow a guess from the name. */
+    val pickedAbilities: Set<Ability>? = null,
     val showErrors: Boolean = false,
     val finished: Boolean = false,
 ) {
     val nameValid: Boolean get() = name.isNotBlank()
+    val abilities: Set<Ability> get() = pickedAbilities ?: Abilities.guess(name)
     val targetValue: Int? get() = when (goalType) {
         GoalType.YES_NO -> 1
         GoalType.COUNT -> targetText.toIntOrNull()?.takeIf { it in 1..9999 }
@@ -56,6 +61,7 @@ data class EditorState(
         frequency = frequency,
         target = targetValue ?: 1,
         reminders = reminders,
+        abilities = abilities,
     )
 }
 
@@ -93,6 +99,7 @@ class HabitEditorViewModel(
                     weekdays = (schedule.frequency as? Frequency.Weekdays)?.days ?: EditorState().weekdays,
                     timesPerWeek = (schedule.frequency as? Frequency.TimesPerWeek)?.times ?: 3,
                     reminders = habits.reminderMinutes(habitId),
+                    pickedAbilities = habits.abilitiesOf(habitId),
                 )
             }
         }
@@ -105,6 +112,11 @@ class HabitEditorViewModel(
     }
 
     fun addReminder(minuteOfDay: Int) = _state.update { it.copy(reminders = (it.reminders + minuteOfDay).distinct().sorted()) }
+    fun toggleAbility(ability: Ability) = _state.update {
+        val now = it.abilities
+        it.copy(pickedAbilities = if (ability in now) now - ability else now + ability)
+    }
+
     fun removeReminder(minuteOfDay: Int) = _state.update { it.copy(reminders = it.reminders - minuteOfDay) }
 
     fun save() {

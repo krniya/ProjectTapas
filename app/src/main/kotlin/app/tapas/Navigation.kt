@@ -18,7 +18,18 @@ import app.tapas.ui.manage.ManageHabitsRoute
 import app.tapas.ui.settings.BackupAndAbout
 import app.tapas.ui.settings.SettingsRoute
 import app.tapas.ui.settings.WidgetsSection
+import app.tapas.domain.abilities.Ability
+import app.tapas.ui.abilities.AbilitiesRoute
+import app.tapas.ui.abilities.AbilityDetailRoute
+import app.tapas.ui.abilities.BodyRoute
+import app.tapas.ui.abilities.MindRoute
 import app.tapas.ui.today.TodayRoute
+import app.tapas.ui.train.ExerciseDetailRoute
+import app.tapas.ui.train.ExercisesRoute
+import app.tapas.ui.train.RoutineEditorRoute
+import app.tapas.ui.train.RoutinesRoute
+import app.tapas.ui.train.TrainRoute
+import app.tapas.ui.train.WorkoutRoute
 
 private val Tabs = TopLevelDestination.entries
 
@@ -32,6 +43,7 @@ fun MainNavigation(openTab: String? = null, onTabOpened: () -> Unit = {}) {
         val key: NavKey = when (dest) {
             TopLevelDestination.Today -> TodayKey
             TopLevelDestination.History -> HistoryKey
+            TopLevelDestination.Train -> TrainKey
             TopLevelDestination.Insights -> InsightsKey
         }
         if (backStack.lastOrNull() == key) return
@@ -63,12 +75,41 @@ fun MainNavigation(openTab: String? = null, onTabOpened: () -> Unit = {}) {
                     onOpenHabit = openHabit,
                     onManage = { backStack.add(SettingsKey) },
                     onOpenHistory = { selectTab(TopLevelDestination.History) },
+                    onAbilities = { backStack.add(AbilitiesKey) },
                     bottomBar = { bottomBar(TopLevelDestination.Today) },
                 )
             }
             entry<HistoryKey> {
                 HistoryRoute(onOpenHabit = openHabit, bottomBar = { bottomBar(TopLevelDestination.History) })
             }
+            entry<TrainKey> {
+                TrainRoute(
+                    onOpenWorkout = { backStack.add(WorkoutKey(it)) },
+                    onRoutines = { backStack.add(RoutinesKey) },
+                    onNewRoutine = { backStack.add(RoutineKey(0)) },
+                    onExercises = { backStack.add(ExercisesKey) },
+                    bottomBar = { bottomBar(TopLevelDestination.Train) },
+                )
+            }
+            entry<AbilitiesKey> {
+                AbilitiesRoute(
+                    onBack = ::back,
+                    onOpen = { backStack.add(AbilityKey(it.name)) },
+                    onBody = { backStack.add(BodyKey) },
+                    onMind = { backStack.add(MindKey) },
+                )
+            }
+            entry<AbilityKey> { key ->
+                val ability = Ability.entries.firstOrNull { it.name == key.ability } ?: Ability.STRENGTH
+                AbilityDetailRoute(ability, onBack = ::back)
+            }
+            entry<BodyKey> { BodyRoute(onBack = ::back) }
+            entry<MindKey> { MindRoute(onBack = ::back) }
+            entry<WorkoutKey> { key -> WorkoutRoute(key.workoutId, onClose = ::back) }
+            entry<ExercisesKey> { ExercisesRoute(onBack = ::back, onOpen = { backStack.add(ExerciseKey(it)) }) }
+            entry<ExerciseKey> { key -> ExerciseDetailRoute(key.exerciseId, onBack = ::back) }
+            entry<RoutinesKey> { RoutinesRoute(onBack = ::back, onEdit = { backStack.add(RoutineKey(it)) }) }
+            entry<RoutineKey> { key -> RoutineEditorRoute(key.routineId, onDone = ::back) }
             entry<InsightsKey> {
                 InsightsRoute(bottomBar = { bottomBar(TopLevelDestination.Insights) })
             }

@@ -4,7 +4,24 @@ import androidx.room.withTransaction
 import app.tapas.core.time.TimeSource
 import app.tapas.data.Settings
 import app.tapas.data.SettingsRepository
+import app.tapas.data.NO_ABILITY
 import app.tapas.data.ThemeMode
+import app.tapas.domain.abilities.Ability
+import app.tapas.data.TrainSettings
+import app.tapas.data.dayMask
+import app.tapas.data.daysOf
+import app.tapas.data.db.ExerciseEntity
+import app.tapas.data.db.RoutineEntity
+import app.tapas.data.db.RoutineItemEntity
+import app.tapas.data.db.WorkoutEntity
+import app.tapas.data.db.WorkoutSetEntity
+import app.tapas.data.toEntity
+import app.tapas.domain.train.Catalogue
+import app.tapas.domain.train.Equipment
+import app.tapas.domain.train.Load
+import app.tapas.domain.train.Measure
+import app.tapas.domain.train.Muscle
+import java.time.Instant
 import app.tapas.data.db.EntryEntity
 import app.tapas.data.db.HabitEntity
 import app.tapas.data.db.HabitScheduleEntity
@@ -52,6 +69,7 @@ class BackupManager(
     suspend fun export(): String {
         val habits = db.habitDao().all()
         val reminders = db.reminderDao().all().groupBy { it.habitId }
+        val abilities = db.abilityDao().all().groupBy({ it.habitId }, { it.ability })
         val s = settings.settings.first()
         val file = BackupFile(
             format = BACKUP_FORMAT,
@@ -81,12 +99,49 @@ class BackupManager(
                         )
                     },
                     reminders = reminders[h.habit.id].orEmpty().filter { it.enabled }.map { it.minuteOfDay },
+                    abilities = abilities[h.habit.id]?.filter { it != NO_ABILITY }?.sorted(),
                 )
             },
             entries = db.entryDao().all().map { BackupEntry(it.habitId, it.date.iso(), it.value, it.note) },
             rests = db.restDao().all().map { BackupRest(it.habitId, it.startDate.iso(), it.endDate.iso(), it.reason) },
+            train = exportTrain(),
         )
         return json.encodeToString(BackupFile.serializer(), file)
+    }
+
+    private suspend fun exportTrain(): BackupTrain {
+        val dao = db.trainDao()
+        val t = settings.train.first()
+        return BackupTrain(
+            bodyweightKg = t.bodyweightKg,
+            equipment = t.equipment.map { it.name },
+            restSeconds = t.restSeconds,
+            exercises = dao.exercises().map {
+                BackupExercise(
+                    it.id, it.key, it.name, it.equipment,
+                    it.primaryMuscles.split(',').filter(String::isNotBlank), it.secondaryMuscles.split(',').filter(String::isNotBlank),
+                    it.measure, it.bodyweightShare, it.perHand, it.archived,
+                )
+            },
+            routines = dao.routines().map { r ->
+                BackupRoutine(
+                    name = r.routine.name,
+                    days = daysOf(r.routine.dayMask).sorted().map { it.name },
+                    items = r.items.sortedBy { it.position }.map { BackupRoutineItem(it.exerciseId, it.sets, it.reps, it.seconds, it.load, it.weightKg, it.restSeconds) },
+                    id = r.routine.id,
+                )
+            },
+            workouts = dao.workouts().map { w ->
+                BackupWorkout(
+                    name = w.workout.name,
+                    date = w.workout.date.iso(),
+                    startedAt = Instant.ofEpochMilli(w.workout.startedAt).toString(),
+                    endedAt = w.workout.endedAt?.let { Instant.ofEpochMilli(it).toString() },
+                    routineId = w.workout.routineId,
+                    sets = w.sets.sortedBy { it.position }.map { BackupSet(it.exerciseId, it.position, it.load, it.weightKg, it.reps, it.seconds, it.rir, it.warmup, it.done) },
+                )
+            },
+        )
     }
 
     /** Parses and checks every rule; throws [BackupInvalid] on the first problem. */
@@ -144,6 +199,7 @@ class BackupManager(
                 }
             }
             h.reminders.forEach { if (it !in 0..1439) broken("habit \"${h.name}\" has a reminder at an impossible time") }
+            h.abilities?.forEach { a -> if (a !in Ability.entries.map { it.name }) broken("habit \"${h.name}\" has unknown ability $a") }
         }
         val entryKeys = HashSet<Pair<Long, String>>()
         for (e in file.entries) {
@@ -156,8 +212,73 @@ class BackupManager(
             if (r.habitId != null && r.habitId !in ids) broken("a rest period belongs to missing habit ${r.habitId}")
             if (date(r.end, "a rest period").isBefore(date(r.start, "a rest period"))) broken("a rest period ends before it starts")
         }
+        validateTrain(file.train)
         runCatching { DayOfWeek.valueOf(file.settings.weekStart) }.getOrElse { broken("unknown week start ${file.settings.weekStart}") }
         runCatching { ThemeMode.valueOf(file.settings.theme) }.getOrElse { broken("unknown theme ${file.settings.theme}") }
+    }
+
+    private fun validateTrain(t: BackupTrain) {
+        val names = { values: List<String>, all: List<String>, what: String -> values.forEach { if (it !in all) broken("unknown $what $it") } }
+        names(t.equipment, Equipment.entries.map { it.name }, "equipment")
+        t.bodyweightKg?.let { if (it !in 20.0..400.0) broken("bodyweight $it kg is out of range") }
+        val ids = HashSet<Long>()
+        val keys = HashSet<String>()
+        for (e in t.exercises) {
+            if (!ids.add(e.id)) broken("exercise id ${e.id} appears twice")
+            e.key?.let { if (!keys.add(it)) broken("exercise key $it appears twice") }
+            if (e.name.isBlank()) broken("exercise ${e.id} has no name")
+            names(listOf(e.equipment), Equipment.entries.map { it.name }, "equipment")
+            names(e.primary + e.secondary, Muscle.entries.map { it.name }, "muscle")
+            names(listOf(e.measure), Measure.entries.map { it.name }, "measure")
+        }
+        val loads = Load.entries.map { it.name }
+        val routineIds = HashSet<Long>()
+        for (r in t.routines) {
+            if (r.name.isBlank()) broken("a routine has no name")
+            if (r.id != 0L && !routineIds.add(r.id)) broken("routine id ${r.id} appears twice")
+            names(r.days, DayOfWeek.entries.map { it.name }, "day")
+            for (i in r.items) {
+                if (i.exerciseId !in ids) broken("routine \"${r.name}\" uses missing exercise ${i.exerciseId}")
+                if (i.sets !in 1..20) broken("routine \"${r.name}\" has ${i.sets} sets")
+                names(listOf(i.load), loads, "load")
+            }
+        }
+        for (w in t.workouts) {
+            date(w.date, "workout \"${w.name}\"")
+            runCatching { Instant.parse(w.startedAt); w.endedAt?.let(Instant::parse) }.getOrElse { broken("workout \"${w.name}\" has an invalid time") }
+            w.routineId?.let { if (it !in routineIds) broken("workout \"${w.name}\" belongs to missing routine $it") }
+            for (s in w.sets) {
+                if (s.exerciseId !in ids) broken("workout \"${w.name}\" uses missing exercise ${s.exerciseId}")
+                names(listOf(s.load), loads, "load")
+                if (s.weightKg < 0 || (s.reps ?: 0) < 0 || (s.seconds ?: 0) < 0) broken("workout \"${w.name}\" has a negative value")
+            }
+        }
+    }
+
+    private suspend fun restoreTrain(t: BackupTrain) {
+        val dao = db.trainDao()
+        dao.deleteAllWorkouts()
+        dao.deleteAllRoutines()
+        dao.deleteAllExercises()
+        dao.insertExercises(
+            t.exercises.map {
+                ExerciseEntity(it.id, it.key, it.name.trim(), it.equipment, it.primary.joinToString(","), it.secondary.joinToString(","), it.measure, it.bodyweightShare, it.perHand, it.archived)
+            },
+        )
+        // Routines are exported in their display order, so the list order is the sort order.
+        for ((order, r) in t.routines.withIndex()) {
+            val entity = RoutineEntity(r.id, r.name.trim(), dayMask(r.days.map { DayOfWeek.valueOf(it) }.toSet()), order)
+            val id = dao.insertRoutine(entity)
+            dao.insertRoutineItems(r.items.mapIndexed { i, it -> RoutineItemEntity(0, id, it.exerciseId, i, it.sets, it.reps, it.seconds, it.load, it.weightKg, it.restSeconds) })
+        }
+        for (w in t.workouts) {
+            val id = dao.insertWorkout(
+                WorkoutEntity(0, w.routineId, w.name, LocalDate.parse(w.date).day(), Instant.parse(w.startedAt).toEpochMilli(), w.endedAt?.let { Instant.parse(it).toEpochMilli() }),
+            )
+            dao.insertSets(w.sets.map { WorkoutSetEntity(0, id, it.exerciseId, it.position, it.warmup, it.load, it.weightKg, it.reps, it.seconds, it.rir, it.done) })
+        }
+        // A file from before Train, or one missing new built-ins, still gets the full library.
+        dao.insertExercises(Catalogue.exercises.map { it.toEntity() })
     }
 
     /** Replaces everything with the backup's contents, atomically. Call only with a summary from [read]. */
@@ -188,8 +309,10 @@ class BackupManager(
                     )
                 }
                 db.reminderDao().insertAll(h.reminders.distinct().map { ReminderEntity(habitId = h.id, minuteOfDay = it, enabled = true) })
+                h.abilities?.let { db.abilityDao().replaceForHabit(h.id, it.ifEmpty { listOf(NO_ABILITY) }) }
             }
             db.entryDao().insertAll(file.entries.map { EntryEntity(it.habitId, LocalDate.parse(it.date).day(), it.value, it.note, now) })
+            restoreTrain(file.train)
             db.restDao().insertAll(file.rests.map { RestPeriodEntity(habitId = it.habitId, startDate = LocalDate.parse(it.start).day(), endDate = LocalDate.parse(it.end).day(), reason = it.reason) })
         }
         settings.replace(
@@ -198,6 +321,13 @@ class BackupManager(
                 theme = ThemeMode.valueOf(file.settings.theme),
                 eveningSummary = file.settings.eveningSummary,
                 eveningSummaryMinute = file.settings.eveningSummaryMinute,
+            ),
+        )
+        settings.replaceTrain(
+            TrainSettings(
+                bodyweightKg = file.train.bodyweightKg,
+                equipment = file.train.equipment.map { Equipment.valueOf(it) }.toSet(),
+                restSeconds = file.train.restSeconds,
             ),
         )
     }

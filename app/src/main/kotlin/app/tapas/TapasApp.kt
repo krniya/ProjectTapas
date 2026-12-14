@@ -7,6 +7,7 @@ import app.tapas.core.time.TimeSource
 import app.tapas.data.HabitRepository
 import app.tapas.data.SettingsRepository
 import app.tapas.data.TimerStore
+import app.tapas.data.TrainRepository
 import app.tapas.data.backup.BackupManager
 import app.tapas.data.db.TapasDatabase
 import app.tapas.platform.AlarmScheduler
@@ -29,6 +30,7 @@ class AppContainer(app: Application) {
     val time: TimeSource = SystemTimeSource
     val database: TapasDatabase by lazy { TapasDatabase.create(app) }
     val habits: HabitRepository by lazy { HabitRepository(database, time) }
+    val train: TrainRepository by lazy { TrainRepository(database, time) }
     val settings: SettingsRepository by lazy { SettingsRepository(app) }
     val dayTicker: DayTicker by lazy { DayTicker(app, time, appScope) }
     val notifier: Notifier by lazy { Notifier(app) }
@@ -93,5 +95,7 @@ class TapasApp : Application() {
         container.notifier.createChannels()
         container.watchAlarms()
         container.watchWidgets(this)
+        // Built-in exercises are added on first run and whenever an update brings new ones.
+        container.appScope.launch { container.train.ensureCatalogue() }
     }
 }

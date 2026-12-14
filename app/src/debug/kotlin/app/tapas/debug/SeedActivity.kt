@@ -11,6 +11,7 @@ import app.tapas.data.db.HabitScheduleEntity
 import app.tapas.data.db.RestPeriodEntity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.random.Random
@@ -64,10 +65,41 @@ class SeedActivity : Activity() {
                 db.restDao().insert(RestPeriodEntity(habitId = null, startDate = day0 + 60, endDate = day0 + 66, reason = "Travel"))
                 db.restDao().insert(RestPeriodEntity(habitId = run, startDate = today.plusDays(3).toEpochDay().toInt(), endDate = today.plusDays(4).toEpochDay().toInt(), reason = null))
             }
+            seedTrain(container, today, random)
             withContext(Dispatchers.Main) {
-                Toast.makeText(this@SeedActivity, "Seeded 4 habits with 120 days of history", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@SeedActivity, "Seeded 4 habits with 120 days of history, and 8 weeks of training", Toast.LENGTH_LONG).show()
                 finish()
             }
+        }
+    }
+
+    /** Eight weeks of Home calisthenics, getting slowly stronger, finishing yesterday. */
+    private suspend fun seedTrain(container: app.tapas.AppContainer, today: java.time.LocalDate, random: Random) {
+        val train = container.train
+        train.ensureCatalogue()
+        train.installStarter(app.tapas.domain.train.Catalogue.homeCalisthenics)
+        container.settings.setBodyweight(72.0)
+        val routines = train.routines.first()
+        val exercises = train.exercises.first().associateBy { it.id }
+        for (daysAgo in 56 downTo 1) {
+            val date = today.minusDays(daysAgo.toLong())
+            val routine = routines.firstOrNull { date.dayOfWeek in it.days } ?: continue
+            if (random.nextDouble() < 0.15) continue // a few missed sessions
+            val history = train.workouts.first()
+            val id = train.startWorkout(routine, routine.name, date, history, exercises)
+            val w = train.workouts.first().first { it.id == id }
+            val progress = (56 - daysAgo) / 56.0
+            for (set in w.sets) {
+                val e = exercises.getValue(set.exerciseId)
+                val reps = set.reps?.let { target -> (target - 1 + random.nextInt(0, 3) + (progress * 2).toInt()).coerceAtLeast(1) }
+                train.updateSet(id, set.copy(done = true, reps = reps, rir = if (e.usesBodyweight) random.nextInt(0, 3) else null))
+            }
+            // Backdate the session so the history reads naturally.
+            val started = date.atTime(18, 0).atZone(container.time.zone()).toInstant().toEpochMilli()
+            container.database.openHelper.writableDatabase.execSQL(
+                "UPDATE workout SET startedAt = ?, endedAt = ? WHERE id = ?",
+                arrayOf<Any>(started, started + 50 * 60_000L, id),
+            )
         }
     }
 }

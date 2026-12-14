@@ -57,6 +57,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.tapas.R
 import app.tapas.domain.GoalType
 import app.tapas.ui.components.CompletionBead
+import app.tapas.domain.abilities.Ability
+import app.tapas.ui.abilities.abilityName
 import app.tapas.ui.components.HabitRow
 import app.tapas.ui.components.HabitSheet
 import app.tapas.ui.components.ProgressBead
@@ -80,6 +82,7 @@ fun HabitEditorRoute(habitId: Long?, onDone: () -> Unit) {
         onToggleWeekday = vm::toggleWeekday,
         onAddReminder = vm::addReminder,
         onRemoveReminder = vm::removeReminder,
+        onToggleAbility = vm::toggleAbility,
         onSave = vm::save,
         onClose = onDone,
         onArchive = vm::archive,
@@ -95,6 +98,7 @@ fun HabitEditorScreen(
     onToggleWeekday: (DayOfWeek) -> Unit,
     onAddReminder: (Int) -> Unit = {},
     onRemoveReminder: (Int) -> Unit = {},
+    onToggleAbility: (Ability) -> Unit = {},
     onSave: () -> Unit,
     onClose: () -> Unit,
     onArchive: () -> Unit,
@@ -230,6 +234,19 @@ fun HabitEditorScreen(
             }
 
             RemindersSection(state.reminders, onAddReminder, onRemoveReminder)
+
+            SectionTitle(R.string.editor_builds)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Ability.entries.forEach { a ->
+                    FilterChip(
+                        selected = a in state.abilities,
+                        onClick = { onToggleAbility(a) },
+                        label = { Text(abilityName(a)) },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    )
+                }
+            }
+            Text(stringResource(R.string.editor_builds_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
             SectionTitle(R.string.preview_label)
             HabitSheet { PreviewRow(state) }

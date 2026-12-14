@@ -234,3 +234,38 @@ None blocking. Defaults chosen for you, which you can change:
 2. **Edit window = today plus 7 previous days.** Rest days can be planned for today or the future only.
 3. **Timer sessions crossing midnight** credit the start date.
 4. **Import replaces** all data, with no merge.
+
+---
+
+## 9. Version 2: share cards, Train and Abilities
+Designed on the design canvas and approved on 13 December 2026. Built in this order, each phase tested on the emulator.
+
+### 9.1 Share cards (phase A)
+- Three cards, each a 1080 × 1920 image (Instagram story size), drawn on the phone with Android's Canvas:
+  - **Streak:** the current run, "Every day since …" for day habits, and the last 15 weeks as beads with today ringed.
+  - **Milestone:** a mala of 108 beads, one per day of the current run, with the guru bead. A run of exactly 108 days reads "A full mala of …". Milestones are 7, 21, 30, 50, 108 and 365 days, or 4, 12, 26 and 52 weeks.
+  - **This week:** up to six habits with a bead for each day, and "N of M kept". Today counts once it's kept.
+- Looks: Indigo, Paper and Night. Habit names can be hidden.
+- Opened from the Share button on a habit's screen. The preview is the image that gets shared.
+- Share to Instagram (shown only when it's installed), to any app through Android's share sheet, or save to Pictures/Tapas. The image goes through a read-only content URI from the app's cache; nothing is uploaded and no permission is needed.
+
+### 9.2 Train (phase B)
+Workout logging for calisthenics first: bodyweight, pull-up bar and dumbbells. Ideas come from openGym, reimplemented from scratch: its AGPL code and licensed exercise media aren't used.
+- **Train tab** (fourth tab): the week as lettered beads (done, missed, today, planned, rest), the next routine with its day and Start workout, an empty workout, this month's workouts, working sets and reps, latest records, sets per muscle this week (aim 10 to 20) and four skill paths.
+- **Library:** 67 built-in exercises with Tapas's own names and muscle lists, grouped pull-up bar, dumbbells, bodyweight, then barbell and machines. "Equipment I have" puts the person's kit first; other exercises stay listed under "Not in your kit". People can add their own.
+- **Routines:** name, weekdays, and per exercise: sets, reps or seconds, load (bodyweight, added, assisted or weight), weight and rest. "Home calisthenics" sets up Push A, Pull A and Legs A in one tap.
+- **Workout:** sets prefilled from last time, with "Last time" beside each. Double progression: when every planned set hit the target last time, weight goes up a step (1 kg a hand for dumbbells, 2.5 kg otherwise) or bodyweight work gains a rep. Optional RIR, warm-up sets, add or remove sets and exercises, a turmeric rest timer that buzzes when rest ends, a "New record" badge, and Finish (unticked sets are dropped; an empty session is discarded).
+- **Exercise progress:** most reps (bodyweight), longest hold, or estimated one-rep max (Epley, up to 12 reps), with records and the last ten sessions.
+- **Skill paths:** pull-up (dead hang to one-arm), push-up, squat and core. A path sits after the furthest step met.
+- **Data:** Room schema v2 adds exercise, routine, routine_item, workout and workout_set tables via an automatic migration. Backups are schema 2 and include Train; schema 1 backups still restore.
+- **Not built yet:** plate calculator, supersets and drop sets, body-weight log and chart, a rest-timer notification while the app is closed, and CSV import from Strong, Hevy and FitNotes.
+
+### 9.3 Abilities (phase C)
+- **Six abilities:** Strength, Endurance, Mobility, Focus, Vitality and Calm.
+- **Tagging:** each habit's editor has a "Builds" row. Until the person picks, the tags follow a guess from the habit's name (Meditate builds Calm, Run builds Endurance, Read builds Focus, Water builds Vitality). A deliberately empty choice is kept as empty.
+- **XP:** a kept day gives 10 XP, shared among the habit's abilities; a partly kept day gives its share. A running streak adds 1/60 per day of the run, up to half again at 30 days. Weekly habits earn without a streak bonus. Missed days, rest days and archived habits never take XP away. A finished workout gives Strength 1 XP per 100 kg moved plus 1 per 30 s held, at most 60 a day.
+- **Levels:** level n needs 100 × n XP to reach n + 1; the overall level counts all XP at 300 × n. Progress shows as ten beads that dye in. A level reached today shows a banner.
+- **Screens:** a "Level N" chip on Today opens Abilities (overall level, six abilities with their sources, recent gains). Each ability has a detail page with its rules and gains.
+- **Body map:** front and back figures with each muscle shaded by working sets in the last 4 weeks (under 2.5 a week falling behind, 5 steady, 10 growing, 10 or more growing most), with labels pointing at each group. Art: react-native-body-highlighter, MIT, licence in `assets/maps`.
+- **Mind map:** a side view of the brain with four areas shaded by recent XP: focus and calm (Focus, Calm), movement (Strength, Endurance), memory (Focus) and balance (Mobility). It says plainly that it's a picture of effort, not a brain scan. Art: Gray's Anatomy brain diagram, public domain.
+- **Data:** Room schema v3 adds `habit_ability` by automatic migration (checked by upgrading a seeded v2 install). Backups are schema 3 and carry each habit's abilities; older files restore with the name-based guess.
