@@ -17,3 +17,11 @@ import kotlinx.serialization.Serializable
 @Serializable data object SettingsKey : NavKey
 
 @Serializable data object InsightsKey : NavKey
+
+// Train (SPEC §9.2)
+@Serializable data object TrainKey : NavKey
+@Serializable data class WorkoutKey(val workoutId: Long) : NavKey
+@Serializable data object ExercisesKey : NavKey
+@Serializable data class ExerciseKey(val exerciseId: Long) : NavKey
+@Serializable data object RoutinesKey : NavKey
+@Serializable data class RoutineKey(val routineId: Long) : NavKey

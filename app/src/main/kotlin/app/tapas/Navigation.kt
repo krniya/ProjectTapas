@@ -19,6 +19,12 @@ import app.tapas.ui.settings.BackupAndAbout
 import app.tapas.ui.settings.SettingsRoute
 import app.tapas.ui.settings.WidgetsSection
 import app.tapas.ui.today.TodayRoute
+import app.tapas.ui.train.ExerciseDetailRoute
+import app.tapas.ui.train.ExercisesRoute
+import app.tapas.ui.train.RoutineEditorRoute
+import app.tapas.ui.train.RoutinesRoute
+import app.tapas.ui.train.TrainRoute
+import app.tapas.ui.train.WorkoutRoute
 
 private val Tabs = TopLevelDestination.entries
 
@@ -32,6 +38,7 @@ fun MainNavigation(openTab: String? = null, onTabOpened: () -> Unit = {}) {
         val key: NavKey = when (dest) {
             TopLevelDestination.Today -> TodayKey
             TopLevelDestination.History -> HistoryKey
+            TopLevelDestination.Train -> TrainKey
             TopLevelDestination.Insights -> InsightsKey
         }
         if (backStack.lastOrNull() == key) return
@@ -69,6 +76,20 @@ fun MainNavigation(openTab: String? = null, onTabOpened: () -> Unit = {}) {
             entry<HistoryKey> {
                 HistoryRoute(onOpenHabit = openHabit, bottomBar = { bottomBar(TopLevelDestination.History) })
             }
+            entry<TrainKey> {
+                TrainRoute(
+                    onOpenWorkout = { backStack.add(WorkoutKey(it)) },
+                    onRoutines = { backStack.add(RoutinesKey) },
+                    onNewRoutine = { backStack.add(RoutineKey(0)) },
+                    onExercises = { backStack.add(ExercisesKey) },
+                    bottomBar = { bottomBar(TopLevelDestination.Train) },
+                )
+            }
+            entry<WorkoutKey> { key -> WorkoutRoute(key.workoutId, onClose = ::back) }
+            entry<ExercisesKey> { ExercisesRoute(onBack = ::back, onOpen = { backStack.add(ExerciseKey(it)) }) }
+            entry<ExerciseKey> { key -> ExerciseDetailRoute(key.exerciseId, onBack = ::back) }
+            entry<RoutinesKey> { RoutinesRoute(onBack = ::back, onEdit = { backStack.add(RoutineKey(it)) }) }
+            entry<RoutineKey> { key -> RoutineEditorRoute(key.routineId, onDone = ::back) }
             entry<InsightsKey> {
                 InsightsRoute(bottomBar = { bottomBar(TopLevelDestination.Insights) })
             }

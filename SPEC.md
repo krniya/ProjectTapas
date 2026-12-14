@@ -250,7 +250,15 @@ Designed on the design canvas and approved on 13 December 2026. Built in this or
 - Share to Instagram (shown only when it's installed), to any app through Android's share sheet, or save to Pictures/Tapas. The image goes through a read-only content URI from the app's cache; nothing is uploaded and no permission is needed.
 
 ### 9.2 Train (phase B)
-Workout logging for calisthenics first: bodyweight, pull-up bar and dumbbells, with barbell and machine exercises kept in the library and shown when that equipment is added. Routines by weekday or rotation, sets with weight added, bodyweight or assisted, reps and optional RIR, rest timer, skill paths (such as dead hang to one-arm pull-up), records and sets per muscle. Ideas come from openGym, reimplemented from scratch: its AGPL code and licensed exercise media aren't used.
+Workout logging for calisthenics first: bodyweight, pull-up bar and dumbbells. Ideas come from openGym, reimplemented from scratch: its AGPL code and licensed exercise media aren't used.
+- **Train tab** (fourth tab): the week as lettered beads (done, missed, today, planned, rest), the next routine with its day and Start workout, an empty workout, this month's workouts, working sets and reps, latest records, sets per muscle this week (aim 10 to 20) and four skill paths.
+- **Library:** 67 built-in exercises with Tapas's own names and muscle lists, grouped pull-up bar, dumbbells, bodyweight, then barbell and machines. "Equipment I have" puts the person's kit first; other exercises stay listed under "Not in your kit". People can add their own.
+- **Routines:** name, weekdays, and per exercise: sets, reps or seconds, load (bodyweight, added, assisted or weight), weight and rest. "Home calisthenics" sets up Push A, Pull A and Legs A in one tap.
+- **Workout:** sets prefilled from last time, with "Last time" beside each. Double progression: when every planned set hit the target last time, weight goes up a step (1 kg a hand for dumbbells, 2.5 kg otherwise) or bodyweight work gains a rep. Optional RIR, warm-up sets, add or remove sets and exercises, a turmeric rest timer that buzzes when rest ends, a "New record" badge, and Finish (unticked sets are dropped; an empty session is discarded).
+- **Exercise progress:** most reps (bodyweight), longest hold, or estimated one-rep max (Epley, up to 12 reps), with records and the last ten sessions.
+- **Skill paths:** pull-up (dead hang to one-arm), push-up, squat and core. A path sits after the furthest step met.
+- **Data:** Room schema v2 adds exercise, routine, routine_item, workout and workout_set tables via an automatic migration. Backups are schema 2 and include Train; schema 1 backups still restore.
+- **Not built yet:** plate calculator, supersets and drop sets, body-weight log and chart, a rest-timer notification while the app is closed, and CSV import from Strong, Hevy and FitNotes.
 
 ### 9.3 Abilities (phase C)
 Six abilities (Strength, Endurance, Mobility, Focus, Vitality, Calm). Habits say which abilities they build; kept days and workouts give XP, streaks add up to half again, and rest never costs XP. Body map (muscle art from react-native-body-highlighter, MIT) and Mind map (public-domain Gray's Anatomy brain) show where effort went.

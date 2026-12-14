@@ -22,6 +22,24 @@ data class Settings(
     val eveningSummaryMinute: Int = 21 * 60,
 )
 
+/** Train settings (SPEC §9.2). [bodyweightKg] is null until the person enters it. */
+data class TrainSettings(
+    val bodyweightKg: Double? = null,
+    val equipment: Set<app.tapas.domain.train.Equipment> = DEFAULT_EQUIPMENT,
+    val restSeconds: Int = 90,
+) {
+    /** Bodyweight work needs a weight to estimate load; 70 kg stands in until one is set. */
+    val bodyweightOrDefault: Double get() = bodyweightKg ?: 70.0
+
+    companion object {
+        val DEFAULT_EQUIPMENT = setOf(
+            app.tapas.domain.train.Equipment.BODYWEIGHT,
+            app.tapas.domain.train.Equipment.PULLUP_BAR,
+            app.tapas.domain.train.Equipment.DUMBBELL,
+        )
+    }
+}
+
 private val Context.settingsStore: DataStore<Preferences> by preferencesDataStore("settings")
 
 class SettingsRepository(context: Context) {
@@ -31,6 +49,30 @@ class SettingsRepository(context: Context) {
     private val summaryKey = booleanPreferencesKey("evening_summary")
     private val summaryMinuteKey = intPreferencesKey("evening_summary_minute")
     private val welcomedKey = booleanPreferencesKey("welcomed")
+    private val bodyweightKey = stringPreferencesKey("bodyweight_kg")
+    private val equipmentKey = stringPreferencesKey("equipment")
+    private val restKey = intPreferencesKey("rest_seconds")
+
+    val train: Flow<TrainSettings> = store.data.map { prefs ->
+        TrainSettings(
+            bodyweightKg = prefs[bodyweightKey]?.toDoubleOrNull()?.takeIf { it in 20.0..400.0 },
+            equipment = prefs[equipmentKey]?.let { text ->
+                text.split(',').mapNotNull { name -> app.tapas.domain.train.Equipment.entries.firstOrNull { it.name == name } }.toSet()
+            } ?: TrainSettings.DEFAULT_EQUIPMENT,
+            restSeconds = prefs[restKey]?.coerceIn(15, 600) ?: 90,
+        )
+    }
+
+    suspend fun setBodyweight(kg: Double?) = store.edit { if (kg == null) it.remove(bodyweightKey) else it[bodyweightKey] = kg.toString() }
+    suspend fun setEquipment(kit: Set<app.tapas.domain.train.Equipment>) = store.edit { it[equipmentKey] = kit.joinToString(",") { e -> e.name } }
+    suspend fun setRestSeconds(seconds: Int) = store.edit { it[restKey] = seconds.coerceIn(15, 600) }
+
+    /** Replaces the Train settings at once (used by restore). */
+    suspend fun replaceTrain(train: TrainSettings) {
+        setBodyweight(train.bodyweightKg)
+        setEquipment(train.equipment)
+        setRestSeconds(train.restSeconds)
+    }
 
     /** Whether the one-time welcome screen has been seen. */
     val welcomed: Flow<Boolean> = store.data.map { it[welcomedKey] ?: false }
