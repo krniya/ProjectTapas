@@ -1,0 +1,254 @@
+# More single foods straight from USDA FoodData Central, SR Legacy: grains, pulses, vegetables, meat, fish, dairy, packaged
+# key | name | diet (V vegan, D dairy, E egg, M meat or fish) | group | FDC id | portions | other names
+raw_rice|White rice, dry|V|rice|169756|katori:130,cup:185|chawal uncooked
+atta|Whole wheat flour|V|bread|168944|katori:100,tbsp:8|atta gehu
+maida|Refined flour|V|bread|169761|katori:100,tbsp:8|maida
+suji|Semolina, dry|V|bread|168933|katori:130,tbsp:11|rava sooji
+besan|Gram flour|V|bread|174288|katori:90,tbsp:8|besan chickpea
+jowar_flour|Jowar flour|V|bread|168943|katori:100|sorghum jwari
+bajra_grain|Bajra, dry|V|bread|169702|katori:130|pearl millet
+makki_flour|Maize flour|V|bread|170290|katori:100|makki corn
+rice_flour|Rice flour|V|bread|169714|katori:100,tbsp:8|chawal atta
+kuttu_flour|Buckwheat flour|V|bread|170687|katori:100|kuttu vrat
+rajgira|Amaranth grain, dry|V|bread|170682|katori:130|rajgira chaulai ramdana
+barley_flour|Barley flour|V|bread|169739|katori:100|jau
+barley|Barley, dry|V|rice|170284|katori:130|jau
+dalia_dry|Broken wheat, dry|V|breakfast|170688|katori:110|dalia daliya bulgur
+poha_dry|Poha, dry|V|breakfast|169756|katori:60|flattened rice chivda aval
+puffed_rice|Puffed rice|V|snack|173912|bowl:15,katori:8|murmura kurmura pori
+puffed_wheat|Puffed wheat|V|breakfast|173913|bowl:15|
+sabudana|Sabudana, dry|V|breakfast|169717|katori:120|tapioca pearls sago
+vermicelli|Vermicelli, dry|V|breakfast|168927|katori:60|seviyan semiya
+wheat_bran|Wheat bran|V|breakfast|169722|tbsp:4|chokar
+wheat_germ|Wheat germ|V|breakfast|168892|tbsp:7|
+oat_bran|Oat bran|V|breakfast|168872|tbsp:6|
+bran_flakes|Wheat bran flakes|V|breakfast|173888|bowl:35|cereal
+choco_cereal|Chocolate breakfast cereal|V|breakfast|172973|bowl:30|chocos
+honey_cereal|Honey breakfast cereal|V|breakfast|173889|bowl:30|loops
+wild_rice|Wild rice, cooked|V|rice|168897|katori:120|
+couscous|Couscous, cooked|V|rice|169700|katori:120|
+toor_dry|Toor dal, dry|V|dal|172436|katori:140,handful:40|arhar pigeon pea
+moong_dry|Moong, dry|V|dal|174256|katori:140,handful:40|green gram
+masoor_dry|Masoor dal, dry|V|dal|174284|katori:140,handful:40|red lentil
+urad_dry|Urad dal, dry|V|dal|174259|katori:140,handful:40|black gram
+chana_dry|Chana, dry|V|dal|173756|katori:140,handful:40|chickpea kabuli kala
+rajma_dry|Rajma, dry|V|dal|173744|katori:140,handful:40|kidney beans
+lobia_dry|Lobia, dry|V|dal|173758|katori:140,handful:40|black eyed peas chawli
+moth_dry|Moth beans, dry|V|dal|172425|katori:140,handful:40|matki
+soybean_dry|Soybeans, dry|V|dal|174270|katori:140,handful:40|bhatt
+val_dry|Val, dry|V|dal|175210|katori:140,handful:40|hyacinth beans sem
+edamame|Edamame, boiled|V|protein|169283|katori:120|green soybeans
+lentils_boiled|Lentils, boiled|V|dal|172421|katori:150|masoor plain
+tempeh|Tempeh|V|protein|174272|slice:50|soy
+tofu_soft|Tofu, soft|V|protein|172476|slice:80|silken soya paneer
+soy_isolate|Soy protein powder|V|protein|174276|scoop:30|plant protein shake
+whey_concentrate|Whey protein powder|D|protein|173180|scoop:30|shake concentrate
+protein_bar|Protein bar|D|protein|173158|bar:60|
+buffalo_milk|Buffalo milk|D|dairy|171280|glass:250,cup:150|bhains doodh
+goat_milk|Goat milk|D|dairy|171278|glass:250,cup:150|bakri doodh
+milk_powder|Milk powder|D|dairy|173454|tbsp:8|doodh whitener
+condensed_milk|Condensed milk|D|dairy|171275|tbsp:20|milkmaid sweetened
+evaporated_milk|Evaporated milk|D|dairy|172194|tbsp:16|
+curd_low_fat|Greek yogurt, low fat|D|dairy|170903|tub:100,katori:150|hung curd
+curd_nonfat|Greek yogurt, fat free|D|dairy|170894|tub:100,katori:150|skyr
+fruit_yogurt|Fruit yogurt|D|dairy|171286|tub:100|flavoured curd
+frozen_yogurt|Frozen yogurt|D|sweet|170908|scoop:70|
+buttermilk|Buttermilk, cultured|D|dairy|170874|glass:250|chaas
+cream_fresh|Fresh cream|D|fat|170857|tbsp:15|malai
+cream_heavy|Whipping cream|D|fat|170859|tbsp:15|heavy malai
+sour_cream|Sour cream|D|fat|171257|tbsp:15|
+cream_cheese|Cream cheese|D|dairy|173418|tbsp:15|spread
+cottage_cheese_lowfat|Cottage cheese, low fat|D|dairy|172182|katori:120|paneer low fat
+feta|Feta cheese|D|dairy|173420|cube:15|
+parmesan|Parmesan|D|dairy|171247|tbsp:5|grated cheese
+gouda|Gouda|D|dairy|171241|slice:25|cheese
+ricotta|Ricotta|D|dairy|170851|katori:120|cheese
+coconut_oil|Coconut oil|V|fat|171412|tsp:5,tbsp:14|nariyal tel
+olive_oil|Olive oil|V|fat|171413|tsp:5,tbsp:14|
+sesame_oil|Sesame oil|V|fat|171016|tsp:5,tbsp:14|til gingelly
+mustard_oil|Mustard oil|V|fat|172337|tsp:5,tbsp:14|sarson tel
+margarine|Margarine|V|fat|171018|tsp:5,tbsp:14|spread
+vanaspati|Vanaspati|V|fat|173584|tsp:4,tbsp:13|dalda shortening
+egg_yolk|Egg yolk|E|egg|172184|yolk:17|anda
+egg_duck|Duck egg|E|egg|172189|egg:70|anda
+egg_quail|Quail egg|E|egg|172191|egg:9|bater anda
+chicken_breast_raw|Chicken breast, raw weight|M|meat|171077|piece:150|murgh skinless
+chicken_thigh_raw|Chicken thigh, raw weight|M|meat|173627|piece:100|murgh
+chicken_leg_raw|Chicken drumstick, raw weight|M|meat|173614|piece:75|murgh leg tangdi
+chicken_wing_raw|Chicken wing with skin, raw weight|M|meat|172390|piece:50|murgh
+chicken_mince_raw|Chicken mince, raw weight|M|meat|171116|katori:120|keema
+chicken_breast_roast|Chicken breast, roasted plain|M|meat|171477|piece:120|murgh
+mutton_raw|Mutton, raw weight|M|meat|175303|katori:150|goat bakra
+lamb_mince_raw|Lamb mince, raw weight|M|meat|174370|katori:120|keema
+mutton_liver_raw|Mutton liver, raw weight|M|meat|172531|katori:120|kaleji
+chicken_liver_raw|Chicken liver, raw weight|M|meat|171060|katori:120|kaleji
+buffalo_raw|Buffalo meat, raw weight|M|meat|175299|katori:150|buff carabeef
+beef_raw|Beef, lean, raw weight|M|meat|173126|katori:150|
+pork_raw|Pork, lean, raw weight|M|meat|168230|katori:150|
+duck_raw|Duck, raw weight|M|meat|172410|katori:150|batak
+quail_raw|Quail, raw weight|M|meat|172419|piece:90|bater
+turkey_raw|Turkey breast, raw weight|M|meat|171098|piece:120|
+rabbit_raw|Rabbit, raw weight|M|meat|172521|katori:150|
+chicken_sausage|Chicken sausage|M|meat|171624|piece:45|frankfurter
+pork_sausage|Pork sausage, cooked|M|meat|174578|piece:40|
+chicken_salami|Salami|M|meat|172935|slice:20|cold cut
+ham|Ham|M|meat|173863|slice:28|cold cut
+chicken_nuggets|Chicken nuggets|M|snack|170725|6 pieces:90|fried
+fried_chicken|Fried chicken with skin|M|meat|170360|piece:80|crispy kfc
+rohu_raw|Rohu, raw weight|M|protein|171952|piece:100|carp katla fish rui
+kingfish_raw|Surmai, raw weight|M|protein|175122|piece:120|kingfish seer mackerel
+pomfret_raw|Pomfret, raw weight|M|protein|171951|piece:150|paplet fish
+mackerel_raw|Bangda, raw weight|M|protein|173673|piece:100|mackerel ayala fish
+hilsa_raw|Hilsa, raw weight|M|protein|175116|piece:100|ilish herring fish
+catfish_raw|Catfish, raw weight|M|protein|175165|piece:120|singhara basa magur fish
+basa_raw|White fish fillet, raw weight|M|protein|174186|piece:120|basa pangasius
+tilapia_raw|Tilapia, raw weight|M|protein|175176|piece:120|fish
+tuna_raw|Tuna, raw weight|M|protein|175159|piece:120|kera choora fish
+trout_raw|Trout, raw weight|M|protein|173717|piece:150|fish
+anchovy_raw|Anchovies, raw weight|M|protein|174182|katori:100|nethili fish
+sardine_canned|Sardines, canned in oil|M|protein|175139|can:90|mathi fish
+tuna_oil|Tuna, canned in oil|M|protein|173708|can:120|fish
+prawn_raw|Prawns, raw weight|M|protein|175179|katori:100|jhinga shrimp chingri
+crab_raw|Crab meat, raw weight|M|protein|174204|katori:100|kekda
+squid_raw|Squid, raw weight|M|protein|174223|katori:100|calamari
+mussels_raw|Mussels, raw weight|M|protein|174216|katori:100|kallummakaya
+lobster_raw|Lobster, raw weight|M|protein|174211|katori:100|
+cauliflower|Cauliflower|V|vegetable|169986|katori:100|phool gobi
+cabbage|Cabbage|V|vegetable|169975|katori:80|patta gobi
+capsicum|Capsicum|V|vegetable|170427|medium:120|shimla mirch bell pepper
+brinjal|Brinjal|V|vegetable|169228|medium:150|baingan eggplant
+okra|Okra|V|vegetable|169260|katori:100|bhindi ladyfinger
+french_beans|French beans|V|vegetable|169961|katori:100|farasbi green
+bottle_gourd|Bottle gourd|V|vegetable|169232|katori:120|lauki dudhi ghiya
+bitter_gourd|Bitter gourd|V|vegetable|168393|katori:90|karela
+ridge_gourd|Ridge gourd|V|vegetable|168414|katori:95|tori turai
+ash_gourd|Ash gourd|V|vegetable|170069|katori:130|petha winter melon
+pumpkin|Pumpkin|V|vegetable|168448|katori:115|kaddu sitaphal
+zucchini|Zucchini|V|vegetable|169291|medium:190|
+turnip|Turnip|V|vegetable|170465|medium:120|shalgam
+taro|Taro root|V|vegetable|169308|katori:100|arbi colocasia
+yam|Yam|V|vegetable|170071|katori:150|suran jimikand ratalu
+cassava|Cassava|V|vegetable|169985|katori:100|tapioca kappa
+raw_banana|Raw banana|V|vegetable|168215|piece:150|kachcha kela plantain
+lotus_root|Lotus root|V|vegetable|169250|katori:100|kamal kakdi nadru
+drumstick|Drumstick pods|V|vegetable|170483|katori:100|moringa sahjan murungakkai
+moringa_leaves|Moringa leaves|V|vegetable|168416|katori:20|drumstick sahjan
+amaranth_leaves|Amaranth leaves|V|vegetable|168385|katori:30|chaulai keerai
+bathua|Bathua leaves|V|vegetable|169244|katori:40|goosefoot
+mustard_greens|Mustard greens|V|vegetable|169256|katori:50|sarson saag
+coriander_leaves|Coriander leaves|V|vegetable|169997|tbsp:4|dhania hara
+mint_leaves|Mint leaves|V|vegetable|173475|tbsp:6|pudina
+spring_onion|Spring onion|V|vegetable|170005|katori:60|hara pyaaz
+kale|Kale|V|vegetable|168421|bowl:60|
+lettuce|Lettuce|V|vegetable|169249|bowl:60|salad patta
+celery|Celery|V|vegetable|169988|stalk:40|
+asparagus|Asparagus|V|vegetable|168389|katori:100|shatavari
+corn_canned|Corn, canned|V|vegetable|168542|katori:100|makai sweet
+snow_peas|Snow peas|V|vegetable|170010|katori:80|
+leek|Leek|V|vegetable|169246|piece:90|
+kohlrabi|Kohlrabi|V|vegetable|168424|medium:135|ganth gobi knol khol
+red_cabbage|Red cabbage|V|vegetable|169977|katori:80|
+pak_choi|Pak choi|V|vegetable|170390|bowl:70|bok choy
+green_chilli|Green chilli|V|vegetable|170497|piece:5|hari mirch
+ginger|Ginger|V|vegetable|169231|tsp:5|adrak
+garlic|Garlic|V|vegetable|169230|clove:3|lehsun
+lemon|Lemon juice|V|vegetable|167747|tbsp:15|nimbu
+sweet_potato_boiled|Sweet potato, boiled|V|vegetable|168484|medium:150|shakarkandi
+potato_boiled|Potato, boiled|V|vegetable|170440|medium:135|aloo
+potato_baked|Potato, baked|V|vegetable|170033|medium:150|aloo
+water_chestnut|Water chestnut|V|vegetable|170066|katori:100|singhara
+breadfruit|Breadfruit|V|vegetable|171714|katori:110|
+olives|Olives|V|side|169094|5 pieces:20|
+amla|Amla|V|fruit|173030|piece:40|gooseberry avla
+ber|Ber|V|fruit|168151|5 pieces:60|jujube indian plum
+jamun|Jamun|V|fruit|168150|10 pieces:60|java plum
+starfruit|Starfruit|V|fruit|171715|piece:90|kamrakh
+grapefruit|Grapefruit|V|fruit|174676|half:120|chakotra
+pomelo|Pomelo|V|fruit|167754|bowl:150|chakotra
+kinnow|Kinnow|V|fruit|169105|medium:90|mandarin tangerine santra
+sweet_lime|Sweet lime|V|fruit|169916|medium:120|mosambi
+blueberry|Blueberries|V|fruit|171711|bowl:75|
+raspberry|Raspberries|V|fruit|167755|bowl:60|
+blackberry|Blackberries|V|fruit|173946|bowl:70|
+mulberry|Mulberries|V|fruit|169913|bowl:70|shahtoot
+passion_fruit|Passion fruit|V|fruit|169108|piece:18|krishna phal
+persimmon|Persimmon|V|fruit|169941|piece:150|amar phal
+soursop|Soursop|V|fruit|167761|bowl:150|lakshman phal hanuman
+prunes|Prunes|V|fruit|168162|3 pieces:25|dried plum
+dried_cranberry|Dried cranberries|V|fruit|171723|tbsp:10|
+black_currant|Black raisins|V|fruit|171724|tbsp:10|munakka currants
+tamarind_fruit|Tamarind|V|fruit|167763|tbsp:15|imli
+ripe_plantain|Nendran banana|V|fruit|169130|piece:150|plantain kerala ethakka
+hazelnuts|Hazelnuts|V|nuts|170581|10 pieces:14,handful:28|
+pecans|Pecans|V|nuts|170182|handful:28|
+brazil_nuts|Brazil nuts|V|nuts|170569|3 pieces:15|
+pine_nuts|Pine nuts|V|nuts|170591|tbsp:9|chilgoza
+pumpkin_seeds|Pumpkin seeds|V|nuts|170556|tbsp:9|kaddu beej
+melon_seeds|Melon seeds|V|nuts|169407|tbsp:9|magaz kharbooj
+poppy_seeds|Poppy seeds|V|nuts|171330|tbsp:9|khus posto
+makhana_plain|Makhana, plain|V|nuts|170149|bowl:20|fox nuts lotus seeds
+coconut_dry|Dry coconut|V|nuts|170170|tbsp:5|copra khopra desiccated
+coconut_milk|Coconut milk|V|nuts|170172|katori:150,tbsp:15|nariyal doodh
+tahini|Tahini|V|nuts|168604|tbsp:15|sesame paste
+trail_mix|Trail mix|V|nuts|167561|handful:35|dry fruit mix
+hazelnut_spread|Hazelnut chocolate spread|D|sweet|168000|tbsp:19|nutella
+almond_milk|Almond milk, unsweetened|V|drink|174832|glass:250|badam
+rice_milk|Rice milk|V|drink|171942|glass:250|
+tomato_juice|Tomato juice|V|drink|170458|glass:250|
+pineapple_juice|Pineapple juice|V|drink|169947|glass:250|ananas
+grape_juice|Grape juice|V|drink|173041|glass:250|angoor
+cranberry_juice|Cranberry juice drink|V|drink|173214|glass:250|
+mango_drink|Mango drink|V|drink|167785|glass:250,pack:160|frooti maaza nectar
+carrot_juice|Carrot juice|V|drink|170491|glass:250|gajar
+ginger_ale|Ginger ale|V|drink|174846|can:330|soda
+tonic_water|Tonic water|V|drink|171869|glass:250|
+diet_cola|Diet soft drink|V|drink|174825|can:330|zero cola sugar free
+malt_powder|Malt drink powder|D|drink|173220|tbsp:10|horlicks bournvita
+chocolate_powder|Chocolate drink powder|D|drink|174866|tbsp:10|boost bournvita
+espresso|Espresso|V|drink|171891|shot:30|coffee
+white_wine|White wine|V|drink|174837|glass:150|alcohol
+multigrain_bread|Multigrain bread|V|bread|168013|slice:30|toast
+rye_bread|Rye bread|V|bread|172684|slice:32|
+bagel|Bagel|V|bread|167533|piece:98|
+tortilla_wheat|Flour tortilla|V|bread|175037|piece:45|wrap
+tortilla_corn|Corn tortilla|V|bread|175036|piece:26|
+glucose_biscuit|Butter biscuit|D|snack|172819|piece:6|glucose cookie
+cream_biscuit|Chocolate cream biscuit|D|snack|172718|piece:12|sandwich bourbon oreo
+choc_chip_cookie|Chocolate chip cookie|E|snack|174954|piece:16|biscuit
+cream_cracker|Cream cracker|V|snack|167531|piece:8|biscuit salted
+saltine|Salted cracker|V|snack|172746|piece:4|biscuit
+multigrain_cracker|Multigrain cracker|V|snack|171838|piece:5|biscuit
+corn_puffs|Cheese corn puffs|D|snack|168860|small pack:30|kurkure
+nachos|Nacho chips|D|snack|167559|small pack:30|tortilla doritos
+nachos_cheese|Nachos with cheese|D|snack|170291|plate:110|
+caramel_popcorn|Caramel popcorn|D|snack|167552|bowl:35|
+rice_cake|Rice cake|V|snack|169679|piece:9|
+instant_noodles_dry|Instant noodles, dry|V|snack|171177|pack:70|maggi ramen
+onion_rings|Onion rings|D|snack|170771|plate:90|
+hash_browns|Hash brown|V|snack|173298|piece:55|
+pepperoni_pizza|Pepperoni pizza|M|snack|173280|slice:105|
+cheeseburger|Cheeseburger|M|snack|170329|piece:125|burger
+fish_burger|Fish burger|M|snack|170296|piece:180|sandwich
+bean_burrito|Bean burrito|D|snack|170734|piece:200|mexican
+milk_caramel|Toffee|D|sweet|167974|piece:8|caramel candy
+hard_candy|Hard candy|V|sweet|167990|piece:5|toffee
+jelly_candy|Jelly sweets|V|sweet|167989|5 pieces:20|gummies
+jelly_dessert|Jelly dessert|M|sweet|169596|katori:130|gelatin
+marshmallow|Marshmallow|M|sweet|167995|piece:7|
+maple_syrup|Maple syrup|V|sweet|169661|tbsp:20|
+chocolate_syrup|Chocolate syrup|D|sweet|168835|tbsp:19|
+chocolate_ice_cream|Chocolate ice cream|D|sweet|168809|scoop:65|
+light_ice_cream|Light vanilla ice cream|D|sweet|167572|scoop:65|low fat
+pound_cake|Butter cake|E|sweet|174940|slice:50|pound tea
+apple_pie|Apple pie|V|sweet|173239|slice:120|
+cocoa_powder|Cocoa powder|V|side|169593|tbsp:5|
+mustard_sauce|Mustard sauce|V|side|172234|tsp:5|kasundi
+chilli_sauce|Chilli garlic sauce|V|side|171186|tsp:6|sriracha schezwan
+bbq_sauce|Barbecue sauce|V|side|174523|tbsp:17|
+oyster_sauce|Oyster sauce|M|side|174529|tbsp:18|
+pasta_sauce|Pasta sauce|V|side|171192|katori:130|marinara
+pesto|Pesto|D|side|171579|tbsp:16|basil
+vinegar|Vinegar|V|side|172237|tbsp:15|sirka
+light_mayo|Light mayonnaise|E|fat|173594|tbsp:15|
+pickled_cucumber|Pickled cucumber|V|side|169379|piece:35|gherkin
+seaweed|Seaweed|V|vegetable|168458|sheet:3|nori

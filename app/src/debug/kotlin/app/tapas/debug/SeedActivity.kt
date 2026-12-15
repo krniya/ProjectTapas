@@ -1,6 +1,6 @@
 package app.tapas.debug
 
-import android.app.Activity
+import android.app.Activity as AndroidActivity
 import android.os.Bundle
 import android.widget.Toast
 import androidx.room.withTransaction
@@ -9,6 +9,13 @@ import app.tapas.data.db.EntryEntity
 import app.tapas.data.db.HabitEntity
 import app.tapas.data.db.HabitScheduleEntity
 import app.tapas.data.db.RestPeriodEntity
+import app.tapas.domain.food.Activity
+import app.tapas.domain.food.Diet
+import app.tapas.domain.food.FoodProfile
+import app.tapas.domain.food.Goal
+import app.tapas.domain.food.Meal
+import app.tapas.domain.food.Serving
+import app.tapas.domain.food.Sex
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -21,7 +28,7 @@ import kotlin.random.Random
  * streaks and stats can be checked by eye. Start it with:
  *   adb shell am start -n app.tapas/.debug.SeedActivity
  */
-class SeedActivity : Activity() {
+class SeedActivity : AndroidActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val container = (application as TapasApp).container
@@ -66,11 +73,45 @@ class SeedActivity : Activity() {
                 db.restDao().insert(RestPeriodEntity(habitId = run, startDate = today.plusDays(3).toEpochDay().toInt(), endDate = today.plusDays(4).toEpochDay().toInt(), reason = null))
             }
             seedTrain(container, today, random)
+            seedFood(container, today, random)
             withContext(Dispatchers.Main) {
                 Toast.makeText(this@SeedActivity, "Seeded 4 habits with 120 days of history, and 8 weeks of training", Toast.LENGTH_LONG).show()
                 finish()
             }
         }
+    }
+
+    /** Two weeks of meals, eight weeks of weigh-ins falling slowly, and a plan. Dinner today is open. */
+    private suspend fun seedFood(container: app.tapas.AppContainer, today: java.time.LocalDate, random: Random) {
+        val food = container.food
+        val foods = food.library().foods.associateBy { it.ref.removePrefix("b:") }
+        fun s(key: String, quantity: Double): Serving {
+            val f = foods.getValue(key)
+            return Serving.of(f, f.portions.first(), quantity)
+        }
+        val breakfasts = listOf(
+            listOf(s("poha", 1.0), s("egg_boiled", 2.0)), listOf(s("idli", 4.0), s("sambar", 1.0)), listOf(s("oats_milk", 1.0), s("almonds", 1.0)),
+            listOf(s("besan_chilla", 2.0), s("curd", 1.0)),
+        )
+        val lunches = listOf(
+            listOf(s("roti", 4.0), s("paneer_bhurji", 1.0), s("dal_tadka", 1.0), s("curd", 1.0)),
+            listOf(s("rice", 1.5), s("rajma_curry", 1.5), s("kachumber", 1.0)), listOf(s("roti", 4.0), s("soya_curry", 1.5), s("curd", 1.0)),
+        )
+        val dinners = listOf(
+            listOf(s("roti", 3.0), s("chana_masala", 1.5), s("raita", 1.0)), listOf(s("rice", 1.5), s("chicken_curry", 1.5)),
+            listOf(s("khichdi", 1.5), s("curd", 1.0), s("paneer", 4.0)),
+        )
+        for (ago in 14L downTo 0L) {
+            val date = today.minusDays(ago)
+            food.log(date, Meal.BREAKFAST, breakfasts[(ago % 4).toInt()])
+            food.log(date, Meal.LUNCH, lunches[(ago % 3).toInt()])
+            food.log(date, Meal.SNACKS, listOf(s("banana", 1.0), s("chai", 1.0)) + if (ago % 5 == 2L) listOf(s("samosa", 2.0)) else emptyList())
+            if (ago > 0) food.log(date, Meal.DINNER, dinners[(ago % 3).toInt()])
+        }
+        for (ago in 56 downTo 0 step 2) {
+            food.logWeight(today.minusDays(ago.toLong()), Math.round((72.0 + ago * 0.046 + random.nextDouble(-0.4, 0.4)) * 10) / 10.0)
+        }
+        container.settings.setFoodProfile(FoodProfile(Goal.LOSE, Sex.MALE, 1998, 174, Activity.MODERATE, 68.0, 0.4, Diet.ANY))
     }
 
     /** Eight weeks of Home calisthenics, getting slowly stronger, finishing yesterday. */

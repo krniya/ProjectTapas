@@ -64,8 +64,12 @@ import app.tapas.ui.train.CardColumn
 import app.tapas.ui.train.muscleName
 import java.time.LocalDate
 
+/** Shared with Today, whose level chip reads the same state. */
 @Composable
-private fun abilitiesVm() = tapasViewModel(key = "abilities") { AbilitiesViewModel(it.habits, it.train, it.settings, it.dayTicker.today) }
+fun abilitiesVm(): AbilitiesViewModel {
+    val names = stringResource(R.string.food_xp_diary) to stringResource(R.string.food_xp_protein)
+    return tapasViewModel(key = "abilities") { AbilitiesViewModel(it.habits, it.train, it.settings, it.food, it.dayTicker.today, names) }
+}
 
 // --- Shared pieces --------------------------------------------------------------------------
 
@@ -203,7 +207,11 @@ private fun AbilityRow(a: Ability, s: Standing, state: AbilitiesUiState, onOpen:
     val scheme = MaterialTheme.colorScheme
     val name = abilityName(a)
     val left = (s.needed - s.into).toInt()
-    val sources = state.sources[a].orEmpty().map { it.name } + if (a in state.trained) listOf(stringResource(R.string.ability_workouts)) else emptyList()
+    val sources = state.sources[a].orEmpty().map { it.name } + when {
+        a in state.trained -> listOf(stringResource(R.string.ability_workouts))
+        a == Ability.VITALITY && state.fed -> listOf(stringResource(R.string.food_xp_diary))
+        else -> emptyList()
+    }
     val label = stringResource(R.string.abilities_level_desc, name, s.level, left, s.level + 1)
     Row(
         Modifier
@@ -266,7 +274,7 @@ fun AbilityDetailScreen(ability: Ability, state: AbilitiesUiState, onBack: () ->
             CardColumn {
                 Text(stringResource(R.string.ability_sources, name), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
                 val sources = state.sources[ability].orEmpty()
-                if (sources.isEmpty() && ability !in state.trained) {
+                if (sources.isEmpty() && ability !in state.trained && ability != Ability.VITALITY) {
                     Text(if (ability == Ability.STRENGTH) stringResource(R.string.abilities_none_sources) else stringResource(R.string.abilities_none_tag, name), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
                 }
                 sources.forEach { src ->
@@ -275,6 +283,12 @@ fun AbilityDetailScreen(ability: Ability, state: AbilitiesUiState, onBack: () ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(src.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                         Text(rule, Modifier.weight(1.2f), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.End)
+                    }
+                }
+                if (ability == Ability.VITALITY) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(stringResource(R.string.food_xp_diary), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.food_xp_rule), Modifier.weight(1.2f), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.End)
                     }
                 }
                 if (ability == Ability.STRENGTH) {

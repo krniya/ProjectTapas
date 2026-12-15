@@ -105,6 +105,7 @@ class BackupManager(
             entries = db.entryDao().all().map { BackupEntry(it.habitId, it.date.iso(), it.value, it.note) },
             rests = db.restDao().all().map { BackupRest(it.habitId, it.startDate.iso(), it.endDate.iso(), it.reason) },
             train = exportTrain(),
+            food = exportFood(db.foodDao(), settings.foodProfile.first()),
         )
         return json.encodeToString(BackupFile.serializer(), file)
     }
@@ -213,6 +214,7 @@ class BackupManager(
             if (date(r.end, "a rest period").isBefore(date(r.start, "a rest period"))) broken("a rest period ends before it starts")
         }
         validateTrain(file.train)
+        validateFood(file.food)
         runCatching { DayOfWeek.valueOf(file.settings.weekStart) }.getOrElse { broken("unknown week start ${file.settings.weekStart}") }
         runCatching { ThemeMode.valueOf(file.settings.theme) }.getOrElse { broken("unknown theme ${file.settings.theme}") }
     }
@@ -313,6 +315,7 @@ class BackupManager(
             }
             db.entryDao().insertAll(file.entries.map { EntryEntity(it.habitId, LocalDate.parse(it.date).day(), it.value, it.note, now) })
             restoreTrain(file.train)
+            restoreFood(db.foodDao(), file.food)
             db.restDao().insertAll(file.rests.map { RestPeriodEntity(habitId = it.habitId, startDate = LocalDate.parse(it.start).day(), endDate = LocalDate.parse(it.end).day(), reason = it.reason) })
         }
         settings.replace(
@@ -323,6 +326,7 @@ class BackupManager(
                 eveningSummaryMinute = file.settings.eveningSummaryMinute,
             ),
         )
+        settings.setFoodProfile(file.food.profile?.toDomain())
         settings.replaceTrain(
             TrainSettings(
                 bodyweightKg = file.train.bodyweightKg,

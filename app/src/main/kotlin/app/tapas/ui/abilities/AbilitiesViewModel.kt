@@ -2,6 +2,7 @@ package app.tapas.ui.abilities
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.tapas.data.FoodRepository
 import app.tapas.data.HabitRepository
 import app.tapas.data.SettingsRepository
 import app.tapas.data.TrainRepository
@@ -14,6 +15,10 @@ import app.tapas.domain.abilities.Gain
 import app.tapas.domain.abilities.MindArea
 import app.tapas.domain.abilities.MuscleStatus
 import app.tapas.domain.abilities.Standing
+import app.tapas.domain.food.Energy
+import app.tapas.domain.food.FoodPlanner
+import app.tapas.domain.food.FoodStats
+import app.tapas.domain.food.planWeight
 import app.tapas.domain.train.Muscle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -35,6 +40,8 @@ data class AbilitiesUiState(
     val sources: Map<Ability, List<Source>> = emptyMap(),
     /** Abilities with workout XP behind them. */
     val trained: Set<Ability> = emptySet(),
+    /** True once the food diary has earned Vitality. */
+    val fed: Boolean = false,
     val gains: List<Gain> = emptyList(),
     val levelUps: Map<Ability, Int> = emptyMap(),
     val body: Map<Muscle, MuscleStatus> = emptyMap(),
@@ -53,16 +60,26 @@ class AbilitiesViewModel(
     habits: HabitRepository,
     train: TrainRepository,
     settings: SettingsRepository,
+    food: FoodRepository,
     today: Flow<LocalDate>,
+    /** Names for XP from the diary and from protein. */
+    private val foodNames: Pair<String, String>,
 ) : ViewModel() {
 
     private val habitData = combine(habits.allHabits, habits.logs, habits.rests, habits.abilities) { all, logs, rests, tags -> HabitData(all, logs, rests, tags) }
     private val trainData = combine(train.workouts, train.exercises, settings.train) { w, e, s -> Triple(w, e.associateBy { it.id }, s.bodyweightOrDefault) }
 
-    val state: StateFlow<AbilitiesUiState> = combine(today, habitData, trainData) { t, h, (workouts, exercises, bodyweight) ->
+    private val foodData = combine(food.entries, settings.foodProfile, food.weights, ::Triple)
+
+    val state: StateFlow<AbilitiesUiState> = combine(today, habitData, trainData, foodData) { t, h, (workouts, exercises, bodyweight), (entries, profile, weights) ->
         val builds = { habit: Habit -> h.tags[habit.id] ?: Abilities.guess(habit.name) }
+        val plan = profile?.let {
+            val kg = planWeight(weights, bodyweight)
+            FoodPlanner.plan(it, kg, t, Energy.average(Energy.byDay(workouts, kg), t))
+        }
+        val foodGains = FoodStats.gains(entries, plan, foodNames.first, foodNames.second)
         val gains = h.habits.flatMap { habit -> Abilities.habitGains(habit, h.logs[habit.id].orEmpty(), h.rests, builds(habit), t) } +
-            Abilities.workoutGains(workouts, exercises, bodyweight)
+            Abilities.workoutGains(workouts, exercises, bodyweight) + foodGains
         val active = h.habits.filter { it.archivedOn == null }
         AbilitiesUiState(
             loading = false,
@@ -76,6 +93,7 @@ class AbilitiesViewModel(
                 }
             },
             trained = if (workouts.any { !it.active }) setOf(Ability.STRENGTH) else emptySet(),
+            fed = foodGains.isNotEmpty(),
             gains = gains,
             levelUps = Abilities.levelUpsToday(gains, t),
             body = BodyMind.body(workouts, exercises, t),

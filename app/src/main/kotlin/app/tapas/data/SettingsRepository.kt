@@ -9,7 +9,12 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
+import app.tapas.data.backup.BackupFoodProfile
+import app.tapas.data.backup.toBackup
+import app.tapas.data.backup.toDomain
+import app.tapas.domain.food.FoodProfile
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.json.Json
 import java.time.DayOfWeek
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
@@ -52,6 +57,16 @@ class SettingsRepository(context: Context) {
     private val bodyweightKey = stringPreferencesKey("bodyweight_kg")
     private val equipmentKey = stringPreferencesKey("equipment")
     private val restKey = intPreferencesKey("rest_seconds")
+    private val foodProfileKey = stringPreferencesKey("food_profile")
+
+    /** What the food plan is worked out from; null until the person sets a plan. */
+    val foodProfile: Flow<FoodProfile?> = store.data.map { prefs ->
+        prefs[foodProfileKey]?.let { text -> runCatching { Json.decodeFromString(BackupFoodProfile.serializer(), text).toDomain() }.getOrNull() }
+    }
+
+    suspend fun setFoodProfile(profile: FoodProfile?) = store.edit {
+        if (profile == null) it.remove(foodProfileKey) else it[foodProfileKey] = Json.encodeToString(BackupFoodProfile.serializer(), profile.toBackup())
+    }
 
     val train: Flow<TrainSettings> = store.data.map { prefs ->
         TrainSettings(

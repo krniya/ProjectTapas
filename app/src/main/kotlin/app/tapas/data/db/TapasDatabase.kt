@@ -11,11 +11,13 @@ import androidx.room.RoomDatabase
         HabitEntity::class, HabitScheduleEntity::class, EntryEntity::class, RestPeriodEntity::class, ReminderEntity::class,
         ExerciseEntity::class, RoutineEntity::class, RoutineItemEntity::class, WorkoutEntity::class, WorkoutSetEntity::class,
         HabitAbilityEntity::class,
+        FoodEntity::class, RecipeItemEntity::class, FoodEntryEntity::class, SavedMealEntity::class, SavedMealItemEntity::class,
+        WeightEntryEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
-    // v2 adds the Train tables and v3 the habit_ability table: new tables only, so Room migrates by itself.
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
+    // v2 adds Train, v3 habit_ability and v4 Food: new tables only, so Room migrates by itself.
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4)],
 )
 abstract class TapasDatabase : RoomDatabase() {
     abstract fun habitDao(): HabitDao
@@ -24,6 +26,7 @@ abstract class TapasDatabase : RoomDatabase() {
     abstract fun reminderDao(): ReminderDao
     abstract fun trainDao(): TrainDao
     abstract fun abilityDao(): AbilityDao
+    abstract fun foodDao(): FoodDao
 
     companion object {
         fun create(context: Context): TapasDatabase =

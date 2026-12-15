@@ -4,6 +4,7 @@ import android.app.Application
 import app.tapas.core.time.DayTicker
 import app.tapas.core.time.SystemTimeSource
 import app.tapas.core.time.TimeSource
+import app.tapas.data.FoodRepository
 import app.tapas.data.HabitRepository
 import app.tapas.data.SettingsRepository
 import app.tapas.data.TimerStore
@@ -31,6 +32,9 @@ class AppContainer(app: Application) {
     val database: TapasDatabase by lazy { TapasDatabase.create(app) }
     val habits: HabitRepository by lazy { HabitRepository(database, time) }
     val train: TrainRepository by lazy { TrainRepository(database, time) }
+    val food: FoodRepository by lazy {
+        FoodRepository(database, settings) { app.assets.open("food/foods.json").bufferedReader().use { it.readText() } }
+    }
     val settings: SettingsRepository by lazy { SettingsRepository(app) }
     val dayTicker: DayTicker by lazy { DayTicker(app, time, appScope) }
     val notifier: Notifier by lazy { Notifier(app) }
