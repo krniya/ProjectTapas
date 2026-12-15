@@ -75,7 +75,7 @@ import app.tapas.ui.components.Stepper
 import app.tapas.ui.components.TapasIcons
 import app.tapas.ui.components.TapasMark
 import app.tapas.ui.components.ThemePreviews
-import app.tapas.ui.abilities.AbilitiesViewModel
+import app.tapas.ui.abilities.abilitiesVm
 import app.tapas.ui.tapasViewModel
 import app.tapas.ui.theme.TapasTheme
 import java.time.LocalDate
@@ -94,7 +94,7 @@ fun TodayRoute(
 ) {
     val vm = tapasViewModel { TodayViewModel(it.habits, it.settings, it.dayTicker.today, it.timer) }
     val state by vm.state.collectAsStateWithLifecycle()
-    val abilities = tapasViewModel(key = "abilities") { AbilitiesViewModel(it.habits, it.train, it.settings, it.dayTicker.today) }
+    val abilities = abilitiesVm()
     val abilityState by abilities.state.collectAsStateWithLifecycle()
     val permission = rememberNotificationPermission()
     val snackbar = remember { SnackbarHostState() }

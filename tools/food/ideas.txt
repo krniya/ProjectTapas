@@ -1,0 +1,41 @@
+# Meal ideas: name | meals (B breakfast, L lunch, S snacks, D dinner) | food / portion / quantity; …
+Paneer tikka bowl|LD|paneer_tikka/plate/1; jeera_rice/katori/1; kachumber/bowl/1; green_chutney/tbsp/2
+Soya chunk curry and roti|LD|soya_curry/bowl/1; roti/medium/3; curd/katori/1
+Rajma chawal|LD|rajma_curry/bowl/1; rice/bowl/1; kachumber/katori/1
+Chana masala and roti|LD|chana_masala/bowl/1; roti/medium/2; raita/katori/1
+Dal, rice and beans|LD|dal_tadka/bowl/1; rice/katori/1; beans_poriyal/katori/1
+Palak paneer and roti|LD|palak_paneer/bowl/1; roti/medium/2; green_salad/bowl/1
+Khichdi and curd|LD|khichdi/bowl/1; curd/katori/1; roast_papad/piece/1
+Besan chilla and curd|BD|besan_chilla/piece/3; curd/katori/1; green_chutney/tbsp/2
+Moong chilla with paneer|BD|moong_chilla/piece/2; paneer_bhurji/katori/1; green_chutney/tbsp/1
+Tofu bhurji and roti|BLD|tofu_bhurji/katori/1.5; roti/medium/2; green_salad/bowl/1
+Soya keema and roti|LD|soya_keema/katori/1.5; roti/medium/2; kachumber/katori/1
+Moong dal and jowar roti|LD|moong_dal/bowl/1; jowar_roti/piece/2; lauki_sabzi/katori/1
+Sambar rice with beans|LD|sambar/bowl/1; rice/bowl/1; beans_poriyal/katori/1
+Chana salad and papaya|LSD|chana_salad/bowl/1; papaya/bowl/1
+Paneer salad and toast|LSD|paneer_salad/bowl/1; brown_bread/slice/1
+Grilled chicken and rice|LD|grilled_chicken/piece/1.5; rice/katori/1; green_salad/bowl/1
+Chicken curry and roti|LD|chicken_curry/bowl/1; roti/medium/2; kachumber/katori/1
+Chicken tikka and roti|LD|chicken_tikka/plate/1; roti/medium/2; raita/katori/1
+Chicken salad and toast|LD|chicken_salad/bowl/1; brown_bread/slice/2
+Fish curry and rice|LD|fish_curry/bowl/1; rice/bowl/1; beans_poriyal/katori/1
+Prawn masala and rice|LD|prawn_masala/katori/1.5; rice/bowl/1; green_salad/bowl/1
+Egg curry and roti|LD|egg_curry/bowl/1; roti/medium/2; green_salad/bowl/1
+Egg bhurji and toast|BD|egg_bhurji/2 eggs/1; brown_bread/slice/2
+Egg bhurji, roti and curd|LD|egg_bhurji/2 eggs/1.5; roti/medium/2; curd/katori/1
+Omelette, toast and banana|B|omelette/2 eggs/1; brown_bread/slice/2; banana/small/1
+Boiled eggs and banana|BS|egg_boiled/egg/2; banana/medium/1
+Poha with sprouts|B|poha/bowl/1; sprout_salad/bowl/1
+Idli and sambar|BD|idli/piece/4; sambar/katori/1; coconut_chutney/tbsp/2
+Oats, milk and almonds|B|oats_milk/bowl/1; almonds/10 pieces/1; apple/medium/1
+Upma and curd|B|upma/bowl/1; curd/katori/1
+Dosa and sambar|BD|dosa/piece/2; sambar/katori/1; coconut_chutney/tbsp/2
+Peanut butter toast and milk|BS|brown_bread/slice/2; peanut_butter/tbsp/1.5; milk_toned/glass/1
+Soy milk, oats and banana|B|oats_dry/katori/1; soy_milk/glass/1; banana/medium/1; peanuts/handful/0.5
+Curd and pomegranate|S|curd/katori/1; pomegranate/bowl/1
+Makhana and chaas|S|roasted_makhana/bowl/1; chaas/glass/1
+Sprout salad|S|sprout_salad/bowl/1
+Apple and almonds|S|apple/medium/1; almonds/10 pieces/1
+Peanuts and guava|S|peanuts/handful/1; guava/piece/1
+Paneer cubes and cucumber|S|paneer/cube/4; cucumber/piece/1
+Whey shake and banana|S|whey/scoop/1; milk_toned/glass/1; banana/small/1

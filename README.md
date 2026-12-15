@@ -48,3 +48,4 @@ app/src/main/kotlin/app/tapas/
 - Muscle map (Abilities, Body): paths from [react-native-body-highlighter](https://github.com/HichamELBSI/react-native-body-highlighter) by ELABBASSI Hicham, MIT licence. The licence ships in `app/src/main/assets/maps`.
 - Brain (Abilities, Mind): "Brain diagram without text" after Gray's Anatomy, public domain, from Wikimedia Commons.
 - The exercise library and the Train features are written for Tapas. Ideas came from openGym, but none of its code or media is used.
+- Food values: worked out from [USDA FoodData Central, SR Legacy](https://fdc.nal.usda.gov/download-datasets), public domain (CC0). To rebuild `foods.json`, unzip the SR Legacy CSV download and run `python tools/food/build_foods.py <csv folder>`.

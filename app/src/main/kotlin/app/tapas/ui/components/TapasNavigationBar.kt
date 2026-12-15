@@ -19,6 +19,7 @@ enum class TopLevelDestination(@param:StringRes val label: Int, val icon: ImageV
     Today(R.string.nav_today, TapasIcons.Today),
     History(R.string.nav_history, TapasIcons.History),
     Train(R.string.nav_train, TapasIcons.Train),
+    Food(R.string.nav_food, TapasIcons.Food),
     Insights(R.string.nav_insights, TapasIcons.Insights),
 }
 

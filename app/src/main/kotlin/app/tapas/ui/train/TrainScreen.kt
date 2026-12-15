@@ -63,7 +63,7 @@ fun TrainRoute(
     onExercises: () -> Unit,
     bottomBar: @Composable () -> Unit,
 ) {
-    val vm = tapasViewModel { TrainViewModel(it.train, it.settings, it.dayTicker.today) }
+    val vm = tapasViewModel { TrainViewModel(it.train, it.settings, it.food, it.dayTicker.today) }
     val state by vm.state.collectAsStateWithLifecycle()
     val emptyName = stringResource(R.string.workout_empty_name)
     TrainScreen(

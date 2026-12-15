@@ -23,6 +23,15 @@ import app.tapas.ui.abilities.AbilitiesRoute
 import app.tapas.ui.abilities.AbilityDetailRoute
 import app.tapas.ui.abilities.BodyRoute
 import app.tapas.ui.abilities.MindRoute
+import app.tapas.domain.food.Meal
+import app.tapas.ui.food.AddFoodRoute
+import app.tapas.ui.food.FoodIdeasRoute
+import app.tapas.ui.food.FoodPlanRoute
+import app.tapas.ui.food.FoodRoute
+import app.tapas.ui.food.FoodWeekRoute
+import app.tapas.ui.food.OwnFoodRoute
+import app.tapas.ui.food.WeightRoute
+import java.time.LocalDate
 import app.tapas.ui.today.TodayRoute
 import app.tapas.ui.train.ExerciseDetailRoute
 import app.tapas.ui.train.ExercisesRoute
@@ -44,6 +53,7 @@ fun MainNavigation(openTab: String? = null, onTabOpened: () -> Unit = {}) {
             TopLevelDestination.Today -> TodayKey
             TopLevelDestination.History -> HistoryKey
             TopLevelDestination.Train -> TrainKey
+            TopLevelDestination.Food -> FoodKey
             TopLevelDestination.Insights -> InsightsKey
         }
         if (backStack.lastOrNull() == key) return
@@ -91,6 +101,30 @@ fun MainNavigation(openTab: String? = null, onTabOpened: () -> Unit = {}) {
                     bottomBar = { bottomBar(TopLevelDestination.Train) },
                 )
             }
+            entry<FoodKey> {
+                FoodRoute(
+                    onAdd = { date, meal -> backStack.add(AddFoodKey(date.toEpochDay(), meal.name)) },
+                    onIdeas = { date, meal -> backStack.add(FoodIdeasKey(date.toEpochDay(), meal.name)) },
+                    onPlan = { backStack.add(FoodPlanKey) },
+                    onWeek = { backStack.add(FoodWeekKey) },
+                    onWeight = { backStack.add(WeightKey) },
+                    onOpenHabit = openHabit,
+                    bottomBar = { bottomBar(TopLevelDestination.Food) },
+                )
+            }
+            entry<AddFoodKey> { key ->
+                AddFoodRoute(
+                    LocalDate.ofEpochDay(key.date),
+                    Meal.valueOf(key.meal),
+                    onClose = ::back,
+                    onOwnFood = { id, recipe -> backStack.add(OwnFoodKey(id, recipe)) },
+                )
+            }
+            entry<FoodIdeasKey> { key -> FoodIdeasRoute(LocalDate.ofEpochDay(key.date), Meal.valueOf(key.meal), onBack = ::back) }
+            entry<FoodPlanKey> { FoodPlanRoute(onBack = ::back) }
+            entry<FoodWeekKey> { FoodWeekRoute(onBack = ::back) }
+            entry<WeightKey> { WeightRoute(onBack = ::back, onPlan = { backStack.add(FoodPlanKey) }) }
+            entry<OwnFoodKey> { key -> OwnFoodRoute(key.id, key.recipe, onDone = ::back) }
             entry<AbilitiesKey> {
                 AbilitiesRoute(
                     onBack = ::back,

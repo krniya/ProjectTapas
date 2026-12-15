@@ -52,6 +52,9 @@ object TapasIcons {
     val Up = icon("Up") { moveTo(5f, 15f); lineTo(12f, 8f); lineTo(19f, 15f) }
     val Down = icon("Down") { moveTo(5f, 9f); lineTo(12f, 16f); lineTo(19f, 9f) }
     val Train = icon("Train") { moveTo(4f, 9f); lineTo(4f, 15f); moveTo(7f, 7f); lineTo(7f, 17f); moveTo(7f, 12f); lineTo(17f, 12f); moveTo(17f, 7f); lineTo(17f, 17f); moveTo(20f, 9f); lineTo(20f, 15f) }
+    val Food = icon("Food") { moveTo(3.5f, 11f); lineTo(20.5f, 11f); arcToRelative(8.5f, 8.5f, 0f, false, true, -17f, 0f); close(); moveTo(9f, 7.5f); curveToRelative(0f, -2f, 2f, -2f, 2f, -4f); moveTo(14f, 7.5f); curveToRelative(0f, -2f, 2f, -2f, 2f, -4f) }
+    val Search = icon("Search") { circle(11f, 11f, 6.5f); moveTo(16f, 16f); lineTo(20f, 20f) }
+    val Close = icon("Close") { moveTo(6f, 6f); lineTo(18f, 18f); moveTo(18f, 6f); lineTo(6f, 18f) }
     val Share = icon("Share") { circle(18f, 5.5f, 2.5f); circle(6f, 12f, 2.5f); circle(18f, 18.5f, 2.5f); moveTo(8.2f, 10.8f); lineTo(15.8f, 6.7f); moveTo(8.2f, 13.2f); lineTo(15.8f, 17.3f) }
     val Forward = icon("Forward") { moveTo(9f, 5f); lineTo(16f, 12f); lineTo(9f, 19f) }
 }

@@ -1,0 +1,118 @@
+# Single foods straight from USDA FoodData Central, SR Legacy.
+# key | name | diet (V vegan, D dairy, E egg, M meat or fish) | group | FDC id | portions | other names
+curd|Curd, whole milk|D|dairy|171284|katori:150,bowl:250,tbsp:15|dahi yogurt
+greek_yogurt|Greek yogurt|D|dairy|171304|katori:150,tub:100|hung curd
+milk_full|Milk, full cream|D|dairy|172217|glass:250,cup:150|doodh cow
+milk_toned|Milk, toned|D|dairy|172205|glass:250,cup:150|doodh low fat
+milk_skim|Milk, skimmed|D|dairy|173432|glass:250,cup:150|doodh fat free
+paneer|Paneer|D|dairy|172224|cube:15,slice:50|cottage cheese
+cheese|Cheese, cheddar|D|dairy|173414|slice:20,cube:25|
+mozzarella|Mozzarella|D|dairy|170845|slice:30|pizza cheese
+ghee|Ghee|D|fat|173412|tsp:5,tbsp:14|clarified butter
+butter|Butter|D|fat|173410|tsp:5,tbsp:14|makhan
+oil|Cooking oil|V|fat|171410|tsp:5,tbsp:14|tel sunflower mustard
+mayonnaise|Mayonnaise|E|fat|171009|tbsp:14|
+egg_boiled|Boiled egg|E|egg|173424|egg:50|anda
+egg_poached|Poached egg|E|egg|172186|egg:50|anda
+egg_white|Egg white|E|egg|172183|white:33|anda
+whey|Whey protein isolate|D|protein|173177|scoop:30|shake powder
+tofu|Tofu, firm|V|protein|172475|slice:50,cube:15|soya paneer
+soya_chunks|Soya chunks, dry|V|protein|174275|katori:40,handful:20|nutrela meal maker
+soy_milk|Soy milk|V|drink|175218|glass:250|soya
+tuna|Tuna, canned in water|M|protein|175158|can:120|fish
+salmon|Salmon, raw weight|M|protein|175136|fillet:150|fish
+brown_rice|Brown rice, cooked|V|rice|169704|katori:120,bowl:200|
+quinoa|Quinoa, dry|V|rice|168874|katori:60|
+oats_dry|Oats, dry|V|breakfast|172989|katori:40,tbsp:8|rolled
+corn_flakes|Corn flakes|V|breakfast|174648|bowl:30|cereal
+granola|Granola|V|breakfast|171646|bowl:50|muesli cereal
+white_bread|White bread|V|bread|172818|slice:28|toast
+brown_bread|Whole wheat bread|V|bread|172688|slice:30|toast atta brown
+pita|Pita bread|V|bread|174915|piece:60|
+pav|Pav|V|bread|172796|piece:40|bun roll
+croissant|Croissant|E|bread|174987|piece:57|
+pasta_plain|Pasta, cooked|V|rice|168928|bowl:200|macaroni
+rice_noodles|Rice noodles, cooked|V|rice|168914|bowl:180|
+banana|Banana|V|fruit|173944|medium:118,small:90|kela
+apple|Apple|V|fruit|171688|medium:180|seb
+orange|Orange|V|fruit|169097|medium:130|santra
+mango|Mango|V|fruit|169910|medium:200,cup:165|aam
+papaya|Papaya|V|fruit|169926|bowl:150|papita
+guava|Guava|V|fruit|173044|piece:100|amrood
+grapes|Grapes|V|fruit|174683|bowl:100|angoor
+watermelon|Watermelon|V|fruit|167765|bowl:200|tarbooz
+muskmelon|Muskmelon|V|fruit|169092|bowl:150|kharbuja cantaloupe
+pineapple|Pineapple|V|fruit|169124|bowl:150|ananas
+pomegranate|Pomegranate|V|fruit|169134|bowl:100|anaar
+pear|Pear|V|fruit|169118|medium:170|nashpati
+kiwi|Kiwi|V|fruit|168153|piece:70|
+strawberry|Strawberries|V|fruit|167762|bowl:150|
+litchi|Litchi|V|fruit|169086|5 pieces:50|lychee
+chikoo|Chikoo|V|fruit|167759|piece:100|sapota
+custard_apple|Custard apple|V|fruit|171725|piece:120|sitaphal
+jackfruit|Jackfruit|V|fruit|174687|bowl:150|kathal
+plum|Plum|V|fruit|169949|piece:65|aloo bukhara
+peach|Peach|V|fruit|169928|piece:150|aadu
+cherries|Cherries|V|fruit|171719|bowl:100|
+avocado|Avocado|V|fruit|171705|half:70|
+dates|Dates|V|fruit|168191|2 pieces:30|khajoor
+raisins|Raisins|V|fruit|168164|tbsp:12|kishmish
+figs|Dried figs|V|fruit|174665|2 pieces:20|anjeer
+apricots|Dried apricots|V|fruit|173941|3 pieces:21|khubani
+almonds|Almonds|V|nuts|170567|10 pieces:12,handful:28|badam
+cashews|Cashews|V|nuts|170162|10 pieces:15,handful:28|kaju
+walnuts|Walnuts|V|nuts|170187|4 halves:10,handful:28|akhrot
+pistachios|Pistachios|V|nuts|170184|handful:28|pista
+peanuts|Peanuts|V|nuts|172430|handful:28,katori:50|moongphali groundnut
+peanut_butter|Peanut butter|V|nuts|174265|tbsp:16|
+chia|Chia seeds|V|nuts|170554|tbsp:12|
+flax|Flaxseed|V|nuts|169414|tbsp:10|alsi
+sesame|Sesame seeds|V|nuts|170150|tbsp:9|til
+sunflower_seeds|Sunflower seeds|V|nuts|170562|tbsp:9|
+coconut|Coconut, fresh|V|nuts|170169|piece:40|nariyal
+cucumber|Cucumber|V|vegetable|168409|piece:150,katori:100|kheera
+tomato|Tomato|V|vegetable|170457|medium:100|tamatar
+onion|Onion|V|vegetable|170000|medium:100|pyaaz
+carrot|Carrot|V|vegetable|170393|medium:70|gajar
+beetroot|Beetroot|V|vegetable|169145|medium:100|chukandar
+radish|Radish|V|vegetable|168451|medium:100|mooli
+broccoli|Broccoli|V|vegetable|170379|bowl:100|
+mushroom|Mushrooms|V|vegetable|169251|bowl:100|
+spinach|Spinach, raw|V|vegetable|168462|bowl:60|palak
+potato|Potato, raw weight|V|vegetable|170026|medium:150|aloo
+sweet_potato|Sweet potato, raw weight|V|vegetable|168482|medium:130|shakarkandi
+green_peas|Green peas|V|vegetable|170419|katori:100|matar
+sweet_corn|Sweet corn|V|vegetable|169998|katori:100,cob:100|bhutta makka
+sprouts|Moong sprouts, raw|V|vegetable|169957|katori:80|
+coconut_water|Coconut water|V|drink|170174|glass:250|nariyal pani
+orange_juice|Orange juice, fresh|V|drink|169098|glass:250|
+apple_juice|Apple juice|V|drink|173933|glass:250|
+black_coffee|Black coffee|V|drink|171890|cup:150,mug:240|
+black_tea|Black or green tea, plain|V|drink|173227|cup:150,mug:240|
+cola|Cola|V|drink|174852|glass:250,can:330|soft drink
+lemon_soda|Lemon soft drink|V|drink|173205|glass:250,can:330|soda
+energy_drink|Energy drink|V|drink|173210|can:250|
+beer|Beer|V|drink|168746|glass:330,bottle:650|alcohol
+wine|Red wine|V|drink|173190|glass:150|alcohol
+spirits|Spirits|V|drink|174815|peg:30,large peg:60|whisky rum vodka gin alcohol
+sugar|Sugar|V|sweet|169655|tsp:4,tbsp:12|cheeni
+jaggery|Jaggery|V|sweet|168833|piece:10,tbsp:14|gur gud
+honey|Honey|D|sweet|169640|tsp:7,tbsp:21|shahad
+jam|Jam|V|sweet|169641|tbsp:20|
+milk_chocolate|Milk chocolate|D|sweet|167587|bar:40,square:8|
+dark_chocolate|Dark chocolate, 70%|D|sweet|170273|square:10,bar:40|
+vanilla_ice_cream|Vanilla ice cream|D|sweet|167575|scoop:65|
+sponge_cake|Sponge cake|E|sweet|172706|slice:60|
+doughnut|Doughnut, glazed|E|sweet|174992|piece:60|donut
+marie|Marie biscuit|D|snack|171867|piece:6|cookie
+rusk|Rusk|D|snack|174981|piece:10|toast
+oat_cookie|Oatmeal cookie|E|snack|174963|piece:15|biscuit
+granola_bar|Granola bar|V|snack|167542|bar:25|muesli
+potato_chips|Potato chips|V|snack|169677|small pack:30|wafers crisps
+popcorn|Popcorn, plain|V|snack|170246|bowl:15|
+french_fries|French fries|V|snack|170721|medium:115|
+cheese_pizza|Cheese pizza|D|snack|170317|slice:105|
+hamburger|Hamburger|M|snack|170328|piece:110|burger
+hummus|Hummus|V|side|174289|tbsp:15,katori:60|
+ketchup|Tomato ketchup|V|side|168556|tbsp:17|sauce
+soy_sauce|Soy sauce|V|side|174277|tbsp:16|

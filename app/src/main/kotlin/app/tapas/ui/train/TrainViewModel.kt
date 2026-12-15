@@ -2,6 +2,7 @@ package app.tapas.ui.train
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.tapas.data.FoodRepository
 import app.tapas.data.Settings
 import app.tapas.data.SettingsRepository
 import app.tapas.data.TrainRepository
@@ -72,6 +73,7 @@ data class TrainUiState(
 class TrainViewModel(
     private val repo: TrainRepository,
     private val settings: SettingsRepository,
+    private val food: FoodRepository,
     today: Flow<LocalDate>,
 ) : ViewModel() {
 
@@ -127,7 +129,10 @@ class TrainViewModel(
 
     fun installStarter() = viewModelScope.launch { repo.installStarter(Catalogue.homeCalisthenics) }
 
-    fun setBodyweight(kg: Double?) = viewModelScope.launch { settings.setBodyweight(kg) }
+    /** A weight entered here is today's weigh-in, so Food and Train always agree. */
+    fun setBodyweight(kg: Double?) = viewModelScope.launch {
+        if (kg == null) settings.setBodyweight(null) else food.logWeight(state.value.today, kg)
+    }
 
     /** Starts a workout and hands its id to [onStarted]. */
     fun start(routine: Routine?, name: String, onStarted: (Long) -> Unit) = viewModelScope.launch {

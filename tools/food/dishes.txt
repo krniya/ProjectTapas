@@ -1,0 +1,217 @@
+# Tapas's own typical home recipes. Frying oil is the amount absorbed, not the amount in the pan.
+# key | name | group | cooked grams | portions | other names | ingredients (raw grams)
+roti|Roti, no ghee|bread|40|small:30,medium:40,large:55|chapati phulka|atta 31
+roti_ghee|Roti with ghee|bread|43|medium:43,large:58|chapati phulka|atta 31, ghee 3
+paratha|Plain paratha|bread|70|piece:70||atta 45, oil 7
+aloo_paratha|Aloo paratha|bread|125|piece:125|stuffed potato|atta 50, potato 55, onion 5, oil 9
+gobi_paratha|Gobi paratha|bread|120|piece:120|stuffed cauliflower|atta 50, cauli 50, oil 9
+paneer_paratha|Paneer paratha|bread|120|piece:120|stuffed|atta 50, paneer 35, onion 5, oil 8
+methi_thepla|Methi thepla|bread|45|piece:45|paratha|atta 28, besan 4, curd 5, spinach 8, oil 4
+puri|Puri|bread|25|piece:25|poori|atta 18, oil 5
+bhatura|Bhatura|bread|80|piece:80||maida 48, curd 12, oil 11
+naan|Naan|bread|90|piece:90|tandoori|maida 58, curd 12, milk 8, oil 3
+butter_naan|Butter naan|bread|97|piece:97|tandoori|maida 58, curd 12, milk 8, oil 3, butter 7
+kulcha|Kulcha|bread|80|piece:80|amritsari|maida 50, curd 12, oil 4
+missi_roti|Missi roti|bread|55|piece:55|besan roti|atta 22, besan 18, onion 6, oil 3
+bajra_roti|Bajra roti|bread|60|piece:60|bhakri millet|bajra 40
+jowar_roti|Jowar roti|bread|60|piece:60|bhakri sorghum|jowar 40
+makki_roti|Makki roti|bread|70|piece:70|corn|makki 45, oil 4
+rumali_roti|Rumali roti|bread|55|piece:55||maida 28, atta 10, milk 4
+rice|Steamed rice|rice|280|katori:120,bowl:200,plate:300|chawal plain white|ricer 100
+jeera_rice|Jeera rice|rice|290|katori:120,bowl:200|cumin|ricer 100, ghee 10
+lemon_rice|Lemon rice|rice|300|katori:120,bowl:200|chitranna|ricer 100, oil 10, peanut 10, lemon 10
+curd_rice|Curd rice|rice|420|katori:150,bowl:250|thayir sadam|ricer 100, curd 150, milk 40, oil 5
+veg_pulao|Vegetable pulao|rice|400|katori:130,bowl:220|pulav|ricer 100, peas 30, carrot 30, beans 20, onion 30, oil 12
+veg_biryani|Vegetable biryani|rice|480|katori:140,plate:300||ricer 100, potato 50, carrot 40, peas 30, cauli 30, curd 40, onion 50, ghee 10, oil 12
+chicken_biryani|Chicken biryani|rice|520|katori:150,plate:320||ricer 100, thigh 150, curd 50, onion 60, ghee 12, oil 12
+mutton_biryani|Mutton biryani|rice|520|katori:150,plate:320|lamb goat|ricer 100, mutton 160, curd 50, onion 60, ghee 14, oil 12
+egg_biryani|Egg biryani|rice|500|katori:150,plate:310||ricer 100, egg 120, curd 40, onion 60, ghee 8, oil 12
+veg_fried_rice|Vegetable fried rice|rice|390|katori:130,plate:280|chinese|ricer 100, carrot 30, beans 25, cabbage 30, capsicum 20, soysauce 8, oil 15
+egg_fried_rice|Egg fried rice|rice|430|katori:130,plate:290|chinese|ricer 100, egg 80, carrot 25, beans 25, soysauce 8, oil 15
+khichdi|Moong dal khichdi|rice|620|bowl:250,katori:150||ricer 60, moong 50, ghee 10, onion 20
+bisi_bele|Bisi bele bath|rice|650|bowl:250,katori:150|sambar rice|ricer 60, toor 40, carrot 30, beans 30, potato 30, tamarind 6, ghee 12, cashew 6
+pongal|Ven pongal|rice|520|bowl:220,katori:150||ricer 60, moong 30, ghee 16, cashew 8
+dal_tadka|Dal tadka|dal|330|katori:150,bowl:250,ladle:60|toor arhar yellow lentil|toor 70, onion 30, tomato 30, ghee 7
+dal_fry|Dal fry|dal|330|katori:150,bowl:250,ladle:60|toor arhar|toor 70, onion 40, tomato 40, oil 12
+moong_dal|Moong dal|dal|330|katori:150,bowl:250,ladle:60|green yellow lentil|moong 65, onion 20, tomato 20, oil 6
+masoor_dal|Masoor dal|dal|330|katori:150,bowl:250,ladle:60|red lentil|masoor 68, onion 25, tomato 25, oil 6
+chana_dal|Chana dal|dal|330|katori:150,bowl:250,ladle:60|bengal gram|chana 75, onion 25, tomato 25, oil 7
+dal_makhani|Dal makhani|dal|360|katori:150,bowl:250,ladle:60|black urad|urad 60, rajma 12, tomato 60, butter 16, cream 18, onion 20
+sambar|Sambar|dal|480|katori:150,bowl:250,ladle:60||toor 50, drumstick 40, carrot 30, onion 30, tomato 30, tamarind 8, oil 7
+rasam|Rasam|dal|450|katori:150,glass:200||toor 15, tomato 60, tamarind 8, oil 4
+kadhi|Punjabi kadhi pakora|dal|420|katori:150,bowl:250||curd 150, besan 45, onion 20, oil 14
+gujarati_kadhi|Gujarati kadhi|dal|400|katori:150,bowl:250||curd 180, besan 15, sugar 8, ghee 5
+rajma_curry|Rajma|dal|370|katori:150,bowl:250,ladle:60|kidney beans masala|rajma 75, onion 50, tomato 60, oil 12
+chana_masala|Chana masala|dal|350|katori:150,bowl:250,ladle:60|chole chickpea|chana 80, onion 50, tomato 60, oil 14
+lobia_curry|Lobia curry|dal|360|katori:150,bowl:250|black eyed peas|lobia 70, onion 40, tomato 50, oil 10
+kala_chana|Kala chana curry|dal|350|katori:150,bowl:250|black chickpea|chana 75, onion 40, tomato 50, oil 10
+moong_sprouts|Sprouted moong sabzi|dal|190|katori:120|usal|sprouts 150, onion 30, tomato 20, oil 5
+misal|Misal|dal|420|bowl:250|usal farsan|moth 60, onion 50, tomato 40, oil 18, besan 20
+paneer_butter|Paneer butter masala|paneer|350|katori:150,bowl:250|makhani|paneer 120, tomato 130, onion 50, butter 18, cream 25, cashew 12
+palak_paneer|Palak paneer|paneer|340|katori:150,bowl:250|spinach saag|paneer 110, spinach 220, onion 40, oil 14, cream 8
+matar_paneer|Matar paneer|paneer|360|katori:150,bowl:250|peas|paneer 100, peas 80, tomato 90, onion 50, oil 14
+kadai_paneer|Kadai paneer|paneer|330|katori:150,bowl:250||paneer 120, capsicum 60, onion 60, tomato 90, oil 16
+shahi_paneer|Shahi paneer|paneer|340|katori:150,bowl:250||paneer 120, onion 60, curd 40, cream 30, cashew 18, ghee 12
+paneer_bhurji|Paneer bhurji|paneer|200|katori:100||paneer 120, onion 40, tomato 40, capsicum 15, oil 9
+paneer_tikka|Paneer tikka|paneer|200|plate:150,piece:30|grilled tandoori|paneer 150, curd 30, capsicum 30, onion 30, oil 6
+chilli_paneer|Chilli paneer|paneer|270|katori:130,plate:220|chinese|paneer 130, capsicum 50, onion 50, cornstarch 15, soysauce 10, oil 20
+malai_kofta|Malai kofta|paneer|370|katori:150,bowl:250||paneer 80, potato 80, cream 30, cashew 20, tomato 100, onion 40, cornstarch 8, oil 22
+aloo_gobi|Aloo gobi|sabzi|260|katori:120|potato cauliflower|potato 120, cauli 130, onion 30, tomato 30, oil 14
+aloo_matar|Aloo matar|sabzi|330|katori:150|potato peas|potato 130, peas 70, tomato 60, onion 30, oil 12
+jeera_aloo|Jeera aloo|sabzi|190|katori:120|potato fry|potato 200, oil 14
+aloo_bhaji|Aloo bhaji|sabzi|220|katori:120|potato masala|potato 200, onion 40, oil 12
+bhindi|Bhindi masala|sabzi|210|katori:120|okra ladyfinger|bhindi 220, onion 50, tomato 20, oil 16
+baingan_bharta|Baingan bharta|sabzi|260|katori:130|brinjal eggplant|baingan 250, onion 50, tomato 60, oil 13
+mixed_veg|Mixed vegetable sabzi|sabzi|280|katori:130|subzi|potato 60, carrot 50, beans 40, peas 40, cauli 50, onion 40, oil 14
+lauki_sabzi|Lauki sabzi|sabzi|260|katori:140|bottle gourd dudhi ghiya|lauki 280, tomato 30, onion 20, oil 9
+tori_sabzi|Tori sabzi|sabzi|230|katori:140|ridge gourd turai|tori 270, onion 30, tomato 20, oil 9
+karela_sabzi|Karela sabzi|sabzi|190|katori:100|bitter gourd|karela 200, onion 60, oil 16
+cabbage_sabzi|Cabbage sabzi|sabzi|210|katori:120|patta gobhi|cabbage 220, peas 20, oil 10
+beans_poriyal|Beans poriyal|sabzi|190|katori:110|thoran|beans 180, coconut 20, oil 7
+sarson_saag|Sarson ka saag|sabzi|330|katori:150|mustard greens|sarson 250, spinach 100, makki 12, ghee 12, onion 20
+aloo_palak|Aloo palak|sabzi|250|katori:130|potato spinach|potato 120, spinach 150, onion 20, oil 12
+mushroom_matar|Mushroom matar|sabzi|300|katori:150||mushroom 150, peas 60, tomato 70, onion 40, oil 13
+kaddu_sabzi|Kaddu sabzi|sabzi|220|katori:130|pumpkin|pumpkin 250, oil 10, jaggery 5
+gajar_matar|Gajar matar|sabzi|210|katori:120|carrot peas|carrot 160, peas 60, oil 10
+avial|Avial|sabzi|320|katori:150|kerala|carrot 50, beans 50, pumpkin 60, drumstick 50, coconut 40, curd 40, oil 7
+soya_curry|Soya chunk curry|sabzi|330|katori:150,bowl:250|nutrela|soya 50, onion 50, tomato 70, oil 12
+soya_keema|Soya keema|sabzi|240|katori:120|nutrela mince|soya 50, peas 40, onion 40, tomato 40, oil 10
+tofu_bhurji|Tofu bhurji|sabzi|220|katori:120|scramble|tofu 170, onion 40, tomato 40, oil 8
+veg_korma|Vegetable korma|sabzi|330|katori:150|kurma|potato 60, carrot 50, beans 40, peas 40, coconut 20, cashew 12, curd 30, onion 40, oil 14
+chicken_curry|Chicken curry|meat|360|katori:150,bowl:250|home style|thigh 200, onion 80, tomato 70, oil 16
+butter_chicken|Butter chicken|meat|380|katori:150,bowl:250|murgh makhani|thigh 200, tomato 130, butter 20, cream 30, curd 30, cashew 10
+chicken_tikka|Chicken tikka|meat|170|plate:170,piece:28|grilled tandoori|chicken 200, curd 30, oil 6
+tandoori_chicken|Tandoori chicken|meat|165|piece:80,plate:165|grilled|thigh 200, curd 30, oil 6
+chicken_tikka_masala|Chicken tikka masala|meat|380|katori:150,bowl:250||chicken 200, curd 30, tomato 110, onion 60, cream 25, oil 16
+chilli_chicken|Chilli chicken|meat|300|katori:130,plate:220|chinese|thigh 200, cornstarch 20, egg 15, capsicum 40, onion 40, soysauce 10, oil 22
+chicken_65|Chicken 65|meat|190|plate:150|fried|thigh 200, cornstarch 15, curd 15, oil 22
+grilled_chicken|Grilled chicken breast|meat|146|piece:120|bbq|chicken 200, oil 4
+mutton_curry|Mutton curry|meat|370|katori:150,bowl:250|rogan josh goat lamb|mutton 220, onion 80, tomato 50, curd 30, oil 22
+keema|Mutton keema|meat|280|katori:130|mince|mutton 200, peas 40, onion 60, tomato 40, oil 18
+fish_curry|Fish curry|meat|360|katori:150,bowl:250|macher jhol|fish 200, onion 50, tomato 60, oil 16
+kerala_fish|Fish curry with coconut|meat|370|katori:150,bowl:250|meen kerala goan|fish 200, coconutmilk 100, onion 40, tamarind 6, oil 10
+fish_fry|Fish fry|meat|170|piece:85||fish 200, besan 10, oil 14
+prawn_masala|Prawn masala|meat|280|katori:130|shrimp jhinga|prawn 200, onion 70, tomato 60, oil 16
+egg_curry|Egg curry|egg|330|bowl:250,katori:150|anda|egg 110, onion 60, tomato 70, oil 13
+egg_bhurji|Egg bhurji|egg|150|2 eggs:130|scrambled anda|egg 115, onion 30, tomato 25, oil 8
+omelette|Masala omelette|egg|125|2 eggs:125|anda|egg 110, onion 20, tomato 10, oil 6
+fried_egg|Fried egg|egg|50|egg:50|half fry anda|egg 52, oil 3
+egg_white_omelette|Egg white omelette|egg|115|4 whites:115||eggwhite 130, onion 15, oil 4
+poha|Poha|breakfast|200|bowl:170,katori:110|aval flattened rice|ricer 50, onion 30, potato 25, peanut 8, oil 8
+upma|Upma|breakfast|280|bowl:200,katori:130|rava|suji 60, onion 30, carrot 15, peas 15, oil 10
+idli|Idli|breakfast|45|piece:45|steamed|ricer 11, urad 4
+rava_idli|Rava idli|breakfast|65|piece:65||suji 24, curd 18, oil 2, cashew 1
+dosa|Plain dosa|breakfast|85|piece:85|dosai|ricer 30, urad 9, oil 4
+masala_dosa|Masala dosa|breakfast|180|piece:180|dosai potato|ricer 35, urad 10, potato 75, onion 15, oil 11
+rava_dosa|Rava dosa|breakfast|90|piece:90||suji 22, ricer 12, maida 6, oil 8
+uttapam|Onion uttapam|breakfast|140|piece:140||ricer 35, urad 10, onion 25, tomato 12, oil 6
+medu_vada|Medu vada|breakfast|45|piece:45|urad wada|urad 20, oil 6
+besan_chilla|Besan chilla|breakfast|80|piece:80|cheela pancake|besan 35, onion 12, tomato 8, oil 4
+moong_chilla|Moong dal chilla|breakfast|80|piece:80|cheela pesarattu|moong 32, onion 10, oil 4
+dhokla|Dhokla|breakfast|180|piece:35,plate:140|khaman|besan 60, curd 25, sugar 6, oil 7
+sabudana_khichdi|Sabudana khichdi|breakfast|230|bowl:180,katori:120|tapioca fasting vrat|sabudana 70, potato 50, peanut 25, ghee 10
+oats_milk|Oats with milk|breakfast|290|bowl:290|porridge|oats 40, tmilk 200, sugar 5
+oats_water|Oats porridge, no milk|breakfast|240|bowl:240||oats 40
+masala_oats|Masala oats|breakfast|280|bowl:280||oats 40, carrot 20, peas 20, onion 20, tomato 20, oil 5
+dalia|Vegetable dalia|breakfast|330|bowl:250,katori:150|broken wheat|bulgur 50, carrot 25, peas 25, onion 20, oil 7
+sweet_dalia|Milk dalia|breakfast|330|bowl:250|broken wheat porridge|bulgur 45, milk 200, sugar 12
+appam|Appam|breakfast|60|piece:60|kerala|ricer 28, coconut 5, sugar 1
+puttu|Puttu|breakfast|170|piece:170|kerala|ricer 65, coconut 20
+vermicelli_upma|Vermicelli upma|breakfast|250|bowl:200|semiya|vermicelli 60, onion 25, carrot 15, peas 15, oil 9
+chole_bhature|Chole bhature|breakfast|330|plate:330|2 bhatura|maida 96, curd 24, chana 38, onion 25, tomato 30, oil 30
+puri_bhaji|Puri bhaji|breakfast|230|plate:230|4 poori aloo|atta 72, potato 110, onion 15, oil 27
+bread_omelette|Bread omelette|breakfast|185|plate:185|sandwich egg|bread 56, egg 105, onion 15, oil 8
+butter_toast|Toast with butter|breakfast|33|slice:33|bread|bread 30, butter 5
+veg_sandwich|Vegetable sandwich|breakfast|165|sandwich:165|bombay|bread 60, potato 35, tomato 25, cucumber 25, butter 8, mint 5
+grilled_cheese|Grilled cheese sandwich|breakfast|130|sandwich:130||bread 60, cheese 35, tomato 20, butter 8
+paneer_sandwich|Paneer sandwich|breakfast|165|sandwich:165||bbread 60, paneer 50, onion 15, capsicum 15, butter 6
+egg_sandwich|Egg sandwich|breakfast|150|sandwich:150||bread 56, egg 60, mayo 12, lettuce 10
+chicken_sandwich|Chicken sandwich|breakfast|165|sandwich:165||bread 56, chicken 75, mayo 14, lettuce 15
+samosa|Samosa|snack|95|piece:95,small:50|aloo|maida 28, potato 45, peas 8, oil 13
+kachori|Kachori|snack|65|piece:65|dal|maida 28, moong 10, oil 14
+pakora|Onion pakora|snack|150|plate:120,piece:20|bhajiya bhaji|besan 55, onion 80, oil 22
+bread_pakora|Bread pakora|snack|110|piece:110||bread 28, besan 25, potato 35, oil 14
+aloo_tikki|Aloo tikki|snack|70|piece:70|potato patty|potato 70, cornstarch 4, peas 6, oil 7
+vada_pav|Vada pav|snack|150|piece:150|batata|pav 45, potato 60, besan 16, oil 12, peanut 3
+pav_bhaji|Pav bhaji|snack|420|plate:420|2 pav|pav 90, potato 130, cauli 40, peas 30, tomato 80, onion 40, butter 25
+bhel_puri|Bhel puri|snack|180|plate:180|chaat murmura|ricer 25, besan 15, potato 30, onion 25, tomato 25, tamarind 8, jaggery 8, oil 8
+sev_puri|Sev puri|snack|150|plate:150|chaat|maida 22, besan 15, potato 40, onion 20, tomato 15, tamarind 7, jaggery 7, oil 13
+pani_puri|Pani puri|snack|170|6 pieces:170|golgappa puchka chaat|suji 24, potato 45, chana 10, tamarind 5, jaggery 4, oil 8
+dahi_puri|Dahi puri|snack|210|6 pieces:210|chaat|suji 24, potato 45, curd 70, besan 8, sugar 5, tamarind 5, oil 10
+dahi_vada|Dahi vada|snack|210|2 pieces:210|bhalla|urad 36, curd 120, sugar 6, tamarind 4, oil 11
+papdi_chaat|Papdi chaat|snack|220|plate:220||maida 28, potato 40, chana 12, curd 70, tamarind 6, jaggery 6, oil 12
+veg_momos|Vegetable momos|snack|180|6 pieces:180|dumpling steamed|maida 55, cabbage 60, carrot 25, onion 20, oil 5
+chicken_momos|Chicken momos|snack|190|6 pieces:190|dumpling steamed|maida 55, chicken 75, onion 25, oil 5
+spring_roll|Vegetable spring roll|snack|70|piece:70|chinese|maida 20, cabbage 25, carrot 12, oil 9
+veg_noodles|Vegetable noodles|snack|290|plate:290,bowl:200|chowmein hakka chinese|vermicelli 75, cabbage 40, carrot 30, capsicum 25, onion 25, soysauce 8, oil 15
+chicken_noodles|Chicken noodles|snack|320|plate:320,bowl:200|chowmein chinese|vermicelli 75, chicken 70, cabbage 35, carrot 25, onion 25, soysauce 8, oil 15
+manchurian|Gobi manchurian|snack|280|plate:220,katori:140|vegetable chinese|cauli 130, cabbage 40, maida 20, cornstarch 15, soysauce 12, onion 20, oil 24
+paneer_roll|Paneer kathi roll|snack|190|roll:190|frankie wrap|maida 50, paneer 55, onion 25, capsicum 20, curd 10, oil 13
+egg_roll|Egg roll|snack|180|roll:180|kathi frankie wrap|maida 50, egg 55, onion 30, oil 15
+chicken_roll|Chicken kathi roll|snack|200|roll:200|frankie wrap|maida 50, chicken 80, onion 30, curd 10, oil 14
+veg_cutlet|Vegetable cutlet|snack|70|piece:70||potato 40, carrot 10, peas 10, bread 8, oil 8
+seekh_kebab|Seekh kebab|snack|75|piece:75|mutton|mutton 85, onion 12, oil 6
+hara_bhara|Hara bhara kebab|snack|50|piece:50||potato 25, spinach 20, peas 12, besan 5, oil 4
+corn_cup|Sweet corn cup|snack|160|cup:160|bhutta masala|corn 150, butter 6, lemon 4
+sprout_salad|Sprout salad|snack|200|bowl:200|moong|sprouts 120, onion 25, tomato 30, cucumber 25, lemon 5
+peanut_chaat|Peanut chaat|snack|130|bowl:130|masala|peanut 45, onion 30, tomato 30, cucumber 20, lemon 5
+roasted_makhana|Roasted makhana|snack|33|bowl:30|fox nuts lotus|makhana 30, ghee 4
+chivda|Chivda|snack|110|katori:35|namkeen mixture|ricer 60, peanut 18, oil 20, cashew 6, raisin 4
+sev|Sev|snack|100|katori:30|bhujia namkeen|besan 72, oil 32
+chakli|Chakli|snack|100|piece:15|murukku|ricer 55, urad 15, oil 30
+mathri|Mathri|snack|100|piece:15||maida 66, oil 33
+roast_papad|Roasted papad|snack|9|piece:9||papad 10
+fried_papad|Fried papad|snack|12|piece:12||papad 10, oil 3
+pasta_red|Pasta in tomato sauce|snack|300|plate:300,bowl:200|arrabbiata|vermicelli 80, tomato 130, onion 25, oil 12
+pasta_white|Pasta in white sauce|snack|320|plate:320,bowl:200|alfredo|vermicelli 80, milk 130, maida 8, butter 14, cheese 18
+raita|Cucumber raita|side|190|katori:150|kheera dahi|curd 140, cucumber 50
+boondi_raita|Boondi raita|side|180|katori:150|dahi|curd 150, besan 9, oil 6
+kachumber|Kachumber salad|side|160|bowl:150,katori:100|onion tomato cucumber|cucumber 70, tomato 50, onion 35, lemon 5
+green_salad|Green salad|side|150|bowl:150|cucumber carrot|cucumber 60, tomato 40, carrot 30, onion 20
+green_chutney|Green chutney|side|60|tbsp:15|mint coriander pudina dhania|coriander 35, mint 15, chilli 4, lemon 6
+coconut_chutney|Coconut chutney|side|110|tbsp:15,katori:60|nariyal|coconut 50, chana 8, oil 4
+peanut_chutney|Peanut chutney|side|100|tbsp:15,katori:60|groundnut|peanut 45, onion 10, oil 4
+tomato_chutney|Tomato chutney|side|110|tbsp:15|onion|tomato 110, onion 40, oil 8
+tamarind_chutney|Tamarind chutney|side|100|tbsp:15|imli meethi|tamarind 30, jaggery 45
+mango_pickle|Mango pickle|side|100|tsp:8,tbsp:15|achaar achar|mango 60, oil 26
+paneer_salad|Paneer salad bowl|side|260|bowl:260|protein|paneer 90, cucumber 70, tomato 60, lettuce 35, oil 4
+chicken_salad|Chicken salad bowl|side|270|bowl:270|protein|chicken 130, cucumber 70, tomato 60, lettuce 40, oil 5
+chana_salad|Chana salad|side|230|bowl:230|chickpea protein|chana 45, cucumber 50, tomato 45, onion 25, lemon 5
+tomato_soup|Tomato soup|side|260|bowl:260||tomato 250, onion 20, butter 6, sugar 4
+veg_soup|Vegetable soup|side|270|bowl:270|clear|carrot 35, cabbage 35, beans 25, onion 15, cornstarch 4, oil 3
+chicken_soup|Chicken soup|side|280|bowl:280|clear|chicken 70, carrot 25, onion 20, cornstarch 4, oil 3
+sweetcorn_soup|Sweet corn soup|side|280|bowl:280||corn 80, carrot 15, cornstarch 8, oil 3
+chai|Chai with milk and sugar|drink|150|cup:150,mug:240|tea masala|tmilk 75, sugar 8
+chai_nosugar|Chai with milk, no sugar|drink|150|cup:150,mug:240|tea|tmilk 75
+milk_coffee|Milk coffee with sugar|drink|150|cup:150,mug:240|filter kaapi|tmilk 90, sugar 8
+coffee_nosugar|Milk coffee, no sugar|drink|150|cup:150,mug:240||tmilk 90
+sweet_lassi|Sweet lassi|drink|250|glass:250||curd 170, sugar 20
+salted_lassi|Salted lassi|drink|250|glass:250||curd 170
+mango_lassi|Mango lassi|drink|270|glass:270||curd 140, mango 90, sugar 12
+chaas|Chaas|drink|250|glass:250|buttermilk mattha|curd 60
+nimbu_pani|Nimbu pani, sweet|drink|250|glass:250|lemonade shikanji|lemon 20, sugar 18
+banana_shake|Banana milkshake|drink|300|glass:300||tmilk 200, banana 100, sugar 8
+mango_shake|Mango milkshake|drink|300|glass:300||tmilk 180, mango 110, sugar 12
+badam_milk|Badam milk|drink|230|glass:230|almond|milk 200, almond 12, sugar 12
+haldi_milk|Haldi milk|drink|205|glass:205|turmeric golden|tmilk 200
+cold_coffee|Cold coffee|drink|270|glass:270||milk 180, sugar 18, cream 12
+hot_chocolate|Hot chocolate|drink|215|mug:215|cocoa|milk 190, cocoa 7, sugar 15
+gulab_jamun|Gulab jamun|sweet|45|piece:45|mithai|khoya 11, maida 4, sugar 16, ghee 4
+rasgulla|Rasgulla|sweet|50|piece:50|mithai bengali|paneer 11, sugar 17
+rasmalai|Rasmalai|sweet|90|piece:90|mithai|paneer 13, milk 75, sugar 12
+jalebi|Jalebi|sweet|100|piece:30|mithai|maida 32, sugar 45, ghee 11
+besan_ladoo|Besan ladoo|sweet|40|piece:40|laddu mithai|besan 15, sugar 13, ghee 11
+boondi_ladoo|Boondi ladoo|sweet|45|piece:45|motichoor laddu|besan 13, sugar 21, ghee 9
+til_ladoo|Til ladoo|sweet|25|piece:25|sesame laddu|sesame 13, jaggery 11
+dry_fruit_ladoo|Dry fruit ladoo|sweet|30|piece:30|dates nuts energy|dates 16, almond 6, cashew 5, ghee 2
+kaju_katli|Kaju katli|sweet|15|piece:15|barfi cashew|cashew 8, sugar 6
+barfi|Milk barfi|sweet|35|piece:35|burfi mithai|khoya 18, sugar 10, ghee 2
+gajar_halwa|Gajar halwa|sweet|220|katori:110|carrot|carrot 200, milk 180, sugar 35, ghee 14, cashew 6
+suji_halwa|Suji halwa|sweet|190|katori:110|sheera rava|suji 45, sugar 45, ghee 28
+moong_halwa|Moong dal halwa|sweet|190|katori:100||moong 50, ghee 40, sugar 50, milk 60
+kheer|Rice kheer|sweet|330|katori:150|payasam|ricer 22, milk 400, sugar 35, almond 5
+vermicelli_kheer|Vermicelli kheer|sweet|350|katori:150|seviyan payasam|vermicelli 30, milk 350, sugar 32, ghee 5
+shrikhand|Shrikhand|sweet|130|katori:100||greek 100, sugar 32
+kulfi|Kulfi|sweet|75|piece:75|ice cream|milk 150, condensed 15, sugar 5, almond 4
+peanut_chikki|Peanut chikki|sweet|25|piece:25|gud|peanut 15, jaggery 11
+mysore_pak|Mysore pak|sweet|35|piece:35||besan 8, sugar 14, ghee 13
